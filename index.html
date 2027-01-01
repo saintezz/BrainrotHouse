@@ -1074,29 +1074,33 @@ button,input,textarea,select{
 @keyframes ringExpand{to{transform:translate(-50%,-50%) scale(6);opacity:0}}
 .lottery-reveal-overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(8,4,16,0.82);backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);animation:revealFadeIn .26s ease both}
 @keyframes revealFadeIn{from{opacity:0}to{opacity:1}}
-.lottery-reveal-card{position:relative;overflow:hidden;width:100%;max-width:440px;max-height:86vh;overflow-y:auto;padding:28px 20px 22px;border-radius:30px;background:radial-gradient(circle at 50% 18%,rgba(168,85,247,0.38),transparent 62%),linear-gradient(165deg,rgba(40,24,72,0.94),rgba(12,7,24,0.97));border:1.5px solid rgba(233,213,255,0.46);box-shadow:0 30px 90px rgba(0,0,0,0.8),inset 0 1px 0 rgba(255,255,255,0.38);text-align:center;animation:revealPopIn .48s cubic-bezier(0.18,1.25,0.34,1) both}
-.lottery-reveal-card.tier-legend{border-color:rgba(253,224,71,0.72);background:radial-gradient(circle at 50% 18%,rgba(250,204,21,0.30),transparent 62%),linear-gradient(165deg,rgba(54,36,20,0.94),rgba(14,8,28,0.97));box-shadow:0 30px 90px rgba(250,204,21,0.28),inset 0 1px 0 rgba(255,255,255,0.4)}
-.lottery-reveal-card.tier-epic{border-color:rgba(216,180,254,0.78);box-shadow:0 30px 90px rgba(168,85,247,0.42),inset 0 1px 0 rgba(255,255,255,0.4)}
+.vortex-mote{position:absolute;width:4px;height:4px;border-radius:50%;background:radial-gradient(circle,#fff 0%,rgba(216,180,254,0.85) 55%,transparent 100%);box-shadow:0 0 8px rgba(216,180,254,0.9);pointer-events:none;z-index:2;will-change:transform,opacity}
+.orb-lock-reticle{position:absolute;width:96px;height:96px;border-radius:50%;border:2px solid rgba(255,255,255,0.95);box-shadow:0 0 22px rgba(216,180,254,0.9),inset 0 0 14px rgba(196,181,253,0.45);transform:translate(-50%,-50%) scale(1.9);opacity:0;pointer-events:none;z-index:17;animation:reticleSnap .38s cubic-bezier(0.2,1.15,0.32,1) forwards}
+.orb-lock-reticle::before,.orb-lock-reticle::after{content:'';position:absolute;inset:-6px;border-radius:50%;border:1.5px dashed rgba(216,180,254,0.8)}
+.orb-lock-reticle::after{inset:10px;border-style:solid;border-color:rgba(255,255,255,0.55) transparent}
+@keyframes reticleSnap{0%{opacity:0;transform:translate(-50%,-50%) scale(1.95) rotate(-45deg)}60%{opacity:1;transform:translate(-50%,-50%) scale(0.92) rotate(12deg)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.22) rotate(30deg)}}
+.orb-drop-streak{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 10px #fff,0 0 18px #C084FC;pointer-events:none;z-index:15;will-change:transform,opacity}
+.lottery-reveal-card{position:relative;overflow:hidden;width:100%;max-width:440px;max-height:86vh;overflow-y:auto;padding:28px 20px 22px;border-radius:30px;background:radial-gradient(circle at 50% 18%,rgba(168,85,247,0.34),transparent 62%),linear-gradient(165deg,rgba(40,24,72,0.94),rgba(12,7,24,0.97));border:1.5px solid rgba(233,213,255,0.44);box-shadow:0 30px 90px rgba(0,0,0,0.8),inset 0 1px 0 rgba(255,255,255,0.36);text-align:center;animation:revealPopIn .48s cubic-bezier(0.18,1.25,0.34,1) both}
 @keyframes revealPopIn{0%{opacity:0;transform:scale(0.32) translateY(72px)}100%{opacity:1;transform:scale(1) translateY(0)}}
-.lottery-reveal-rays{position:absolute;top:92px;left:50%;width:320px;height:320px;transform:translate(-50%,-50%);background:repeating-conic-gradient(from 0deg,rgba(255,255,255,0.09) 0deg 12deg,transparent 12deg 28deg);border-radius:50%;mask-image:radial-gradient(circle,rgba(0,0,0,0.9) 0%,transparent 70%);-webkit-mask-image:radial-gradient(circle,rgba(0,0,0,0.9) 0%,transparent 70%);animation:raysRotate 14s linear infinite;pointer-events:none;z-index:0}
+.lottery-reveal-rays{position:absolute;top:50%;left:50%;width:210px;height:210px;transform:translate(-50%,-50%);background:repeating-conic-gradient(from 0deg,rgba(255,255,255,0.13) 0deg 10deg,transparent 10deg 30deg);border-radius:50%;mask-image:radial-gradient(circle,rgba(0,0,0,0.92) 0%,transparent 68%);-webkit-mask-image:radial-gradient(circle,rgba(0,0,0,0.92) 0%,transparent 68%);animation:raysRotate 16s linear infinite;pointer-events:none;z-index:0}
+.lottery-reveal-rays.rays-sm{width:104px;height:104px;background:repeating-conic-gradient(from 0deg,rgba(233,213,255,0.19) 0deg 12deg,transparent 12deg 36deg);animation-duration:12s}
 @keyframes raysRotate{to{transform:translate(-50%,-50%) rotate(360deg)}}
-.lottery-reveal-title{position:relative;z-index:2;font-size:12px;font-weight:700;color:#D8B4FE;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
-.lottery-reveal-card.tier-legend .lottery-reveal-title{color:#FDE047}
-.lottery-reveal-hero{position:relative;z-index:2;width:172px;height:172px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center}
-.lottery-reveal-hero::before{content:'';position:absolute;inset:-14px;border-radius:50%;background:radial-gradient(circle,rgba(216,180,254,0.68) 0%,rgba(139,92,246,0.3) 45%,transparent 72%);filter:blur(10px);animation:orbFloatA 3s ease-in-out infinite}
-.lottery-reveal-card.tier-legend .lottery-reveal-hero::before{background:radial-gradient(circle,rgba(253,224,71,0.62) 0%,rgba(245,158,11,0.28) 45%,transparent 72%)}
-.lottery-reveal-hero img{position:relative;z-index:2;width:154px;height:154px;object-fit:contain;filter:drop-shadow(0 18px 34px rgba(0,0,0,0.68));animation:heroBounce .62s cubic-bezier(0.18,1.42,0.34,1) both}
+.reveal-sparkle{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 10px #fff,0 0 18px #D8B4FE;pointer-events:none;z-index:1;opacity:0;animation:sparkleTwinkle 2.4s ease-in-out infinite}
+@keyframes sparkleTwinkle{0%,100%{opacity:0;transform:scale(0.4)}50%{opacity:0.9;transform:scale(1.15)}}
+.lottery-reveal-title{position:relative;z-index:2;font-size:12px;font-weight:700;color:#D8B4FE;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
+.lottery-reveal-hero{position:relative;z-index:2;width:184px;height:184px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center}
+.lottery-reveal-hero::before{content:'';position:absolute;inset:-6px;border-radius:50%;background:radial-gradient(circle,rgba(216,180,254,0.52) 0%,rgba(139,92,246,0.22) 45%,transparent 72%);filter:blur(10px);animation:orbFloatA 3s ease-in-out infinite;z-index:0}
+.lottery-reveal-hero img{position:relative;z-index:2;width:146px;height:146px;object-fit:contain;filter:drop-shadow(0 18px 34px rgba(0,0,0,0.68));animation:heroBounce .62s cubic-bezier(0.18,1.42,0.34,1) both}
 @keyframes heroBounce{0%{transform:scale(0.18) translateY(58px) rotate(-10deg)}100%{transform:scale(1) translateY(0) rotate(0deg)}}
 .lottery-reveal-name{position:relative;z-index:2;font-size:20px;font-weight:800;color:#FFFFFF;letter-spacing:-0.02em;margin-bottom:6px}
 .lottery-reveal-price{position:relative;z-index:2;display:inline-flex;align-items:center;gap:6px;padding:7px 16px;border-radius:999px;background:rgba(16,10,28,0.82);border:1px solid rgba(216,198,255,0.44);font-size:14px;font-weight:800;color:#F3E8FF;margin-bottom:18px}
 .lottery-reveal-grid{position:relative;z-index:2;display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:10px;margin:10px 0 18px}
-.lottery-reveal-item{padding:12px 8px;border-radius:18px;background:rgba(255,255,255,0.06);border:1px solid rgba(216,198,255,0.28);display:flex;flex-direction:column;align-items:center;gap:5px;animation:revealPopIn .45s cubic-bezier(0.18,1.25,0.34,1) both}
-.lottery-reveal-item img{width:64px;height:64px;object-fit:contain;filter:drop-shadow(0 6px 12px rgba(0,0,0,0.5))}
-.lottery-reveal-item-name{font-size:10px;font-weight:700;color:#fff;line-height:1.2}
-.lottery-reveal-item-price{font-size:11px;font-weight:800;color:#E9D5FF}
-.lottery-reveal-actions{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.lottery-reveal-cta{width:100%;padding:14px 16px;border-radius:16px;border:1px solid rgba(233,213,255,0.5);background:linear-gradient(180deg,#BC9EFF 0%,#814AF8 100%);color:#fff;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 12px 28px rgba(124,58,237,0.5),inset 0 1px 0 rgba(255,255,255,0.4)}
-.lottery-reveal-cta.secondary{background:rgba(255,255,255,0.08);border-color:rgba(216,198,255,0.3);box-shadow:none}
+.lottery-reveal-item{position:relative;overflow:hidden;padding:12px 8px;border-radius:18px;background:rgba(255,255,255,0.06);border:1px solid rgba(216,198,255,0.28);display:flex;flex-direction:column;align-items:center;gap:5px;animation:revealPopIn .45s cubic-bezier(0.18,1.25,0.34,1) both}
+.lottery-item-media{position:relative;width:76px;height:76px;display:flex;align-items:center;justify-content:center}
+.lottery-item-media img{position:relative;z-index:2;width:62px;height:62px;object-fit:contain;filter:drop-shadow(0 6px 12px rgba(0,0,0,0.5))}
+.lottery-reveal-item-name{position:relative;z-index:2;font-size:10px;font-weight:700;color:#fff;line-height:1.2}
+.lottery-reveal-item-price{position:relative;z-index:2;font-size:11px;font-weight:800;color:#E9D5FF}
+.lottery-reveal-cta{position:relative;z-index:2;width:100%;padding:14px 16px;border-radius:16px;border:1px solid rgba(233,213,255,0.5);background:linear-gradient(180deg,#BC9EFF 0%,#814AF8 100%);color:#fff;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 12px 28px rgba(124,58,237,0.5),inset 0 1px 0 rgba(255,255,255,0.4)}
 .lottery-reveal-cta:hover{filter:brightness(1.09)}
 
 .case-controls-stack{display:flex;flex-direction:column;gap:9px;max-width:460px;width:100%;margin:0 auto}
@@ -1769,21 +1773,20 @@ function closeLotteryRevealOverlay(){const ov=$('lottery-reveal-overlay');if(ov)
 function showLotteryRevealOverlay(items,isCoin=false){
 closeLotteryRevealOverlay();
 const sc=escapeHtml(sanitizeUrl(COIN_IMG));
-const maxPrice=isCoin?0:Math.max(...items.map(x=>Number(x.price)||0));
-const tierCls=!isCoin?(maxPrice>=500?'tier-legend':maxPrice>=150?'tier-epic':''):'';
 const ov=document.createElement('div');ov.className='lottery-reveal-overlay';ov.id='lottery-reveal-overlay';
 ov.onclick=e=>{if(e.target===ov)closeLotteryRevealOverlay()};
-const actionsHtml=isCoin?`<button class="lottery-reveal-cta" onclick="closeLotteryRevealOverlay()">Забрать</button>`:`<div class="lottery-reveal-actions"><button class="lottery-reveal-cta secondary" onclick="closeLotteryRevealOverlay()">Забрать</button><button class="lottery-reveal-cta" onclick="closeLotteryRevealOverlay();setTimeout(()=>spinActiveCase(),120)">Ещё раз</button></div>`;
+const sparklesHtml=`<span class="reveal-sparkle" style="top:14%;left:18%;animation-delay:0s"></span><span class="reveal-sparkle" style="top:22%;right:16%;animation-delay:0.6s"></span><span class="reveal-sparkle" style="bottom:32%;left:12%;animation-delay:1.1s"></span><span class="reveal-sparkle" style="bottom:26%;right:14%;animation-delay:1.7s"></span>`;
+const btnLabel=(!isCoin&&items.length>1)?'Забрать все':'Забрать';
+const actionsHtml=`<button class="lottery-reveal-cta" onclick="closeLotteryRevealOverlay()">${btnLabel}</button>`;
 if(isCoin){
 const reward=Number(items[0]?.reward)||2;
-ov.innerHTML=`<div class="lottery-reveal-card"><div class="lottery-reveal-rays"></div><div class="lottery-reveal-title">Бонус из стеклянного шара</div><div class="lottery-reveal-hero"><img src="${sc}" alt="Монеты"></div><div class="lottery-reveal-name">+${reward} монет!</div><div class="lottery-reveal-price"><span class="aero-coin" style="width:16px;height:16px"><img src="${sc}" alt="C"></span><span>Зачислено на баланс</span></div>${actionsHtml}</div>`;
+ov.innerHTML=`<div class="lottery-reveal-card">${sparklesHtml}<div class="lottery-reveal-title">Бонус из стеклянного шара</div><div class="lottery-reveal-hero"><div class="lottery-reveal-rays"></div><img src="${sc}" alt="Монеты"></div><div class="lottery-reveal-name">+${reward} монет!</div><div class="lottery-reveal-price"><span class="aero-coin" style="width:16px;height:16px"><img src="${sc}" alt="C"></span><span>Зачислено на баланс</span></div>${actionsHtml}</div>`;
 }else if(items.length===1){
 const b=items[0],sf=escapeHtml(sanitizeUrl(b.fallbackImg||''));
-const title=maxPrice>=500?'ЛЕГЕНДАРНЫЙ ДРОП!':maxPrice>=150?'ЭПИЧЕСКИЙ ДРОП!':'Выпало из автомата';
-ov.innerHTML=`<div class="lottery-reveal-card ${tierCls}"><div class="lottery-reveal-rays"></div><div class="lottery-reveal-title">${title}</div><div class="lottery-reveal-hero"><img src="${escapeHtml(sanitizeUrl(b.img))}" alt="${escapeHtml(b.name)}" onerror="if('${sf}')this.src='${sf}'"></div><div class="lottery-reveal-name">${escapeHtml(b.name)}</div><div class="lottery-reveal-price"><span class="aero-coin" style="width:16px;height:16px"><img src="${sc}" alt="C"></span><span>${Number(b.price)||0}</span></div>${actionsHtml}</div>`;
+ov.innerHTML=`<div class="lottery-reveal-card">${sparklesHtml}<div class="lottery-reveal-title">Выпало из автомата</div><div class="lottery-reveal-hero"><div class="lottery-reveal-rays"></div><img src="${escapeHtml(sanitizeUrl(b.img))}" alt="${escapeHtml(b.name)}" onerror="if('${sf}')this.src='${sf}'"></div><div class="lottery-reveal-name">${escapeHtml(b.name)}</div><div class="lottery-reveal-price"><span class="aero-coin" style="width:16px;height:16px"><img src="${sc}" alt="C"></span><span>${Number(b.price)||0}</span></div>${actionsHtml}</div>`;
 }else{
 const total=items.reduce((s,x)=>s+(Number(x.price)||0),0);
-ov.innerHTML=`<div class="lottery-reveal-card ${tierCls}"><div class="lottery-reveal-rays"></div><div class="lottery-reveal-title">Выпало: ${items.length} шт.</div><div class="lottery-reveal-grid">${items.map((b,i)=>{const sf=escapeHtml(sanitizeUrl(b.fallbackImg||''));return`<div class="lottery-reveal-item" style="animation-delay:${(i*0.05).toFixed(2)}s"><img src="${escapeHtml(sanitizeUrl(b.img))}" alt="${escapeHtml(b.name)}" onerror="if('${sf}')this.src='${sf}'"><div class="lottery-reveal-item-name">${escapeHtml(b.name)}</div><div class="lottery-reveal-item-price">${Number(b.price)||0} м.</div></div>`}).join('')}</div><div class="lottery-reveal-price"><span class="aero-coin" style="width:15px;height:15px"><img src="${sc}" alt="C"></span><span>Итого: ${total} монет</span></div>${actionsHtml}</div>`;
+ov.innerHTML=`<div class="lottery-reveal-card">${sparklesHtml}<div class="lottery-reveal-title">Выпало: ${items.length} шт.</div><div class="lottery-reveal-grid">${items.map((b,i)=>{const sf=escapeHtml(sanitizeUrl(b.fallbackImg||''));return`<div class="lottery-reveal-item" style="animation-delay:${(i*0.05).toFixed(2)}s"><div class="lottery-item-media"><div class="lottery-reveal-rays rays-sm"></div><img src="${escapeHtml(sanitizeUrl(b.img))}" alt="${escapeHtml(b.name)}" onerror="if('${sf}')this.src='${sf}'"></div><div class="lottery-reveal-item-name">${escapeHtml(b.name)}</div><div class="lottery-reveal-item-price">${Number(b.price)||0} м.</div></div>`}).join('')}</div><div class="lottery-reveal-price"><span class="aero-coin" style="width:15px;height:15px"><img src="${sc}" alt="C"></span><span>Итого: ${total} монет</span></div>${actionsHtml}</div>`;
 }
 document.body.appendChild(ov);
 }
@@ -1791,6 +1794,35 @@ let activeVortexRaf=null,activeLotteryTimers=[];
 function clearLotteryRun(){
 if(activeVortexRaf){cancelAnimationFrame(activeVortexRaf);activeVortexRaf=null}
 activeLotteryTimers.forEach(t=>clearTimeout(t));activeLotteryTimers=[];
+}
+function spawnVortexMote(chamber,cx,cy,rx,ry){
+if(!chamber)return;
+const m=document.createElement('div');m.className='vortex-mote';
+const ang=Math.random()*Math.PI*2,r0=0.25+Math.random()*0.4,r1=0.95+Math.random()*0.45;
+const x0=cx+Math.cos(ang)*rx*r0,y0=cy+Math.sin(ang)*ry*r0;
+const x1=cx+Math.cos(ang+1.25)*rx*r1,y1=cy+Math.sin(ang+1.25)*ry*r1;
+m.style.left='0';m.style.top='0';
+chamber.appendChild(m);
+try{
+m.animate([
+{transform:`translate(${x0.toFixed(1)}px,${y0.toFixed(1)}px) scale(0.4)`,opacity:0},
+{opacity:0.95,offset:0.3},
+{transform:`translate(${x1.toFixed(1)}px,${y1.toFixed(1)}px) scale(1.25)`,opacity:0}
+],{duration:420+Math.random()*280,easing:'ease-out',fill:'forwards'}).onfinish=()=>m.remove();
+}catch{m.remove()}
+}
+function spawnDropStreak(chamber,x,y){
+if(!chamber)return;
+const s=document.createElement('div');s.className='orb-drop-streak';
+const ox=(Math.random()-0.5)*22,oy=(Math.random()-0.5)*14;
+s.style.left=(x+ox)+'px';s.style.top=(y+oy)+'px';
+chamber.appendChild(s);
+try{
+s.animate([
+{transform:'translate(-50%,-50%) scale(1.1)',opacity:0.95},
+{transform:`translate(calc(-50% + ${(ox*0.4).toFixed(1)}px),calc(-50% - ${(24+Math.random()*26).toFixed(1)}px)) scale(0)`,opacity:0}
+],{duration:360+Math.random()*180,easing:'ease-out',fill:'forwards'}).onfinish=()=>s.remove();
+}catch{s.remove()}
 }
 function runLotteryAnimation({chamberId,pool,wonItems,isCoin=false,fast=false,onDone}){
 clearLotteryRun();
@@ -1801,6 +1833,7 @@ if(!orbs.length){onDone?.();return}
 const resetChamber=()=>{
 chamber.classList.remove('energized','vortex-active','shaking');
 if(spot)spot.style.transform='';
+chamber.querySelectorAll('.vortex-mote,.orb-lock-reticle,.orb-drop-streak').forEach(el=>el.remove());
 orbs.forEach((o,i)=>{
 try{o.getAnimations?.().forEach(a=>a.cancel())}catch{}
 const[hx,hy]=LOTTERY_ORB_SLOTS[i%LOTTERY_ORB_SLOTS.length];
@@ -1820,7 +1853,7 @@ while(pickedIdxs.length<winCount){const r=Math.floor(Math.random()*orbs.length);
 orbs.forEach(o=>{try{o.getAnimations?.().forEach(a=>a.cancel())}catch{};o.classList.remove('dimmed','falling-winner','scan-lit');o.style.opacity=''});
 chamber.classList.add('energized','vortex-active');
 if(lbl)lbl.textContent='Раскручиваем вихрь...';
-let angleBase=0,lastTickStep=-1,lastLit=-1,vortexDone=false;
+let angleBase=0,lastTickStep=-1,lastLit=-1,lastMoteT=0,vortexDone=false;
 const finishVortex=()=>{
 if(vortexDone)return;vortexDone=true;
 if(activeVortexRaf){cancelAnimationFrame(activeVortexRaf);activeVortexRaf=null}
@@ -1830,23 +1863,44 @@ try{SoundFX.click(1080,.04,.09)}catch{}
 try{triggerHaptic('medium')}catch{}
 orbs.forEach((o,i)=>{if(!pickedIdxs.includes(i)){o.classList.add('dimmed');o.classList.remove('user-picked')}});
 const dropY=chH-46;
+const dropDelayBase=fast?110:210;
+pickedIdxs.forEach((oidx,k)=>{
+const orb=orbs[oidx];
+const curX=orb.offsetLeft||cx,curY=orb.offsetTop||cy;
+const ret=document.createElement('div');ret.className='orb-lock-reticle';
+ret.style.left=curX+'px';ret.style.top=curY+'px';
+chamber.appendChild(ret);
+activeLotteryTimers.push(setTimeout(()=>ret.remove(),420));
+});
+activeLotteryTimers.push(setTimeout(()=>{
 pickedIdxs.forEach((oidx,k)=>{
 const orb=orbs[oidx],item=wonItems[k]||wonItems[0];
 orb.classList.remove('dimmed','user-picked');orb.classList.add('falling-winner');
 const img=orb.querySelector('img');
 if(img&&!isCoin){const b=(item&&getBrainrotById(item.id))||item||pool[0];if(b?.img){img.src=sanitizeUrl(b.img);img.alt=b.name||''}}
-const curX=orb.offsetLeft,curY=orb.offsetTop;
+const curX=orb.offsetLeft||cx,curY=orb.offsetTop||cy;
 const targetX=winCount===1?cx:Math.max(40,Math.min(chW-40,chW*0.18+((chW*0.64)/(Math.max(1,winCount-1)))*k));
 orb.style.left=targetX+'px';orb.style.top=dropY+'px';
+const dDelay=k*(fast?35:65),dDur=fast?520:880;
 try{orb.animate([
-{left:curX+'px',top:curY+'px',transform:'translate(-50%,-50%) scale(1.18)'},
-{left:targetX+'px',top:(cy-52)+'px',transform:'translate(-50%,-50%) scale(1.42)',offset:0.28},
-{left:targetX+'px',top:(dropY-4)+'px',transform:'translate(-50%,-50%) scale(1.36,0.78)',offset:0.74},
-{left:targetX+'px',top:(dropY-28)+'px',transform:'translate(-50%,-50%) scale(1.16,1.2)',offset:0.87},
-{left:targetX+'px',top:dropY+'px',transform:'translate(-50%,-50%) scale(1.48)'}
-],{duration:fast?520:880,delay:k*(fast?35:65),easing:'cubic-bezier(0.28,0.04,0.68,0.96)',fill:'forwards'})}catch{}
+{left:curX+'px',top:curY+'px',transform:'translate(-50%,-50%) scale(1.18) rotate(0deg)'},
+{left:targetX+'px',top:(cy-58)+'px',transform:'translate(-50%,-50%) scale(1.44) rotate(-8deg)',offset:0.28},
+{left:targetX+'px',top:(dropY-4)+'px',transform:'translate(-50%,-50%) scale(1.38,0.76) rotate(4deg)',offset:0.74},
+{left:targetX+'px',top:(dropY-28)+'px',transform:'translate(-50%,-50%) scale(1.16,1.22) rotate(-2deg)',offset:0.87},
+{left:targetX+'px',top:dropY+'px',transform:'translate(-50%,-50%) scale(1.48) rotate(0deg)'}
+],{duration:dDur,delay:dDelay,easing:'cubic-bezier(0.28,0.04,0.68,0.96)',fill:'forwards'})}catch{}
+const streakSteps=fast?3:6;
+for(let s=1;s<=streakSteps;s++){
+const st=dDelay+(dDur*0.72*s)/streakSteps;
+activeLotteryTimers.push(setTimeout(()=>{
+const frac=s/streakSteps;
+const sy=(cy-52)+(dropY-(cy-52))*frac;
+try{spawnDropStreak(chamber,targetX,sy)}catch{}
+},st));
+}
 });
-const shatterAt=(fast?520:880)+Math.max(0,winCount-1)*(fast?35:65)+40;
+},dropDelayBase));
+const shatterAt=dropDelayBase+(fast?520:880)+Math.max(0,winCount-1)*(fast?35:65)+40;
 activeLotteryTimers.push(setTimeout(()=>{
 if(lbl)lbl.textContent='Раскалывается!';
 try{playGlassShatterSound()}catch{}
@@ -1867,20 +1921,26 @@ resetChamber();
 const stepVortex=()=>{
 if(vortexDone)return;
 const elapsed=Math.max(0,performance.now()-startT),p=Math.max(0,Math.min(1,elapsed/vortexDur));
-const speed=Math.sin(p*Math.PI)*0.11+0.015*(1-p);
+const speed=Math.sin(p*Math.PI)*0.115+0.015*(1-p);
 angleBase+=speed;
-const radiusMul=p<0.75?1:(1-(p-0.75)*0.45);
+const radiusMul=p<0.75?1:(1-(p-0.75)*0.48);
 orbs.forEach((o,i)=>{
 const a=angleBase+(Math.PI*2*i)/orbs.length;
+const waveY=Math.sin(a*2+elapsed*0.004)*10*(1-p*0.4);
 const x=cx+Math.cos(a)*rx*radiusMul;
-const y=cy+Math.sin(a)*ry*radiusMul;
+const y=cy+Math.sin(a)*ry*radiusMul+waveY;
 const depth=(Math.sin(a)+1)/2;
-const sc=0.72+depth*0.44;
+const sc=0.72+depth*0.46;
+const tilt=(Math.cos(a)*10).toFixed(1);
 o.style.left=x+'px';o.style.top=y+'px';
 o.style.zIndex=String(Math.round(3+depth*8));
-o.style.transform=`translate(-50%,-50%) scale(${sc.toFixed(2)})`;
+o.style.transform=`translate(-50%,-50%) scale(${sc.toFixed(2)}) rotate(${tilt}deg)`;
 });
-if(spot){spot.style.transform=`translateX(-50%) rotate(${(Math.sin(elapsed*0.006)*28*(1-p*0.6)).toFixed(1)}deg)`}
+if(elapsed-lastMoteT>(fast?85:58)){
+lastMoteT=elapsed;
+try{spawnVortexMote(chamber,cx,cy,rx,ry)}catch{}
+}
+if(spot){spot.style.transform=`translateX(-50%) rotate(${(Math.sin(elapsed*0.0065)*32*(1-p*0.55)).toFixed(1)}deg)`}
 const tickStep=Math.floor(Math.pow(p,0.65)*(fast?8:16));
 if(tickStep!==lastTickStep){
 lastTickStep=tickStep;
