@@ -168,6 +168,37 @@
         });
     }
 
+    function defaultAdminAbuse() {
+        return {
+            active: false,
+            startedAt: 0,
+            endedAt: 0,
+            activeEvent: null,
+            eventStartedAt: 0,
+            depositMult: 1,
+            depositBannerId: 0,
+            stats: { cases: 0, upgrader: 0, bonuses: 0, promos: 0, deposits: 0, inventory_sell: 0, admin_give: 0 },
+            lastReport: null
+        };
+    }
+
+    function ensureAbuseStore() {
+        if (!store.adminAbuse || typeof store.adminAbuse !== 'object') {
+            store.adminAbuse = defaultAdminAbuse();
+        }
+        if (!store.adminAbuse.stats || typeof store.adminAbuse.stats !== 'object') {
+            store.adminAbuse.stats = defaultAdminAbuse().stats;
+        }
+        return store.adminAbuse;
+    }
+
+    function recordAbuseCoins(mode, amount) {
+        const ab = ensureAbuseStore();
+        const n = Math.round(Number(amount) || 0);
+        if (!ab.active || n <= 0) return;
+        ab.stats[mode] = (Number(ab.stats[mode]) || 0) + n;
+    }
+
     function hydrateStore(v) {
         store = {
             users: v.users || {},
@@ -178,7 +209,8 @@
             arenaEnabled: v.arenaEnabled !== false,
             consoleLogs: Array.isArray(v.consoleLogs) ? v.consoleLogs : [],
             botVisits: Number(v.botVisits) || 0,
-            announcement: typeof v.announcement === 'string' ? v.announcement : ''
+            announcement: typeof v.announcement === 'string' ? v.announcement : '',
+            adminAbuse: v.adminAbuse && typeof v.adminAbuse === 'object' ? v.adminAbuse : defaultAdminAbuse()
         };
     }
 
@@ -574,6 +606,8 @@
                 wonItems.push({ uid, id: drop.id, name: drop.name, price: drop.price });
                 if (!u.bestDrop || drop.price > u.bestDrop.price) u.bestDrop = { id: drop.id, name: drop.name, price: drop.price };
             }
+            const wonValue = wonItems.reduce((s, it) => s + (Number(it.price) || 0), 0);
+            recordAbuseCoins('cases', wonValue);
             addLog(`@${u.username || u.id} открыл ${caseObj.name} x${count}`);
             scheduleSave();
             res.json({ ...buildPublicState(u), wonItems });
@@ -602,6 +636,7 @@
                 if (!(await checkChannelSubscription(u.id))) return res.status(400).json({ error: `Подпишитесь на канал ${BONUS_CHANNEL} для получения` });
                 const reward = 2 + crypto.randomInt(0, 4);
                 u.balance += reward;
+                recordAbuseCoins('bonuses', reward);
                 u.tgBonusLastAt = now;
                 u.tgShareCount = 0;
                 addLog(`@${u.username || u.id} забрал ТГК кейс (+${reward} м.)`);
@@ -614,6 +649,7 @@
                 if (!displayStr.includes('@brainrotaero')) return res.status(400).json({ error: 'Добавьте @BrainrotAero в имя профиля Telegram' });
                 const reward = 2 + crypto.randomInt(0, 4);
                 u.balance += reward;
+                recordAbuseCoins('bonuses', reward);
                 u.nickBonusLastAt = now;
                 addLog(`@${u.username || u.id} забрал Юзернейм кейс (+${reward} м.)`);
                 scheduleSave();
@@ -695,6 +731,7 @@
                 if (hits >= 6) {
                     bonusCoins = Math.round(st.basePrice * (finalMult - 1));
                     u.balance = Math.round((Number(u.balance) || 0) + bonusCoins);
+                    recordAbuseCoins('upgrader', bonusCoins);
                     addLog(`@${u.username || u.id} СЕРИЯ МАКС 6/6 (x${finalMult})! Бонус +${bonusCoins} м. (${st.baseName})`);
                     u.goldStreak = null;
                     streakEnded = true;
@@ -705,6 +742,7 @@
                 if (hits > 0) {
                     bonusCoins = Math.round(st.basePrice * (finalMult - 1));
                     u.balance = Math.round((Number(u.balance) || 0) + bonusCoins);
+                    recordAbuseCoins('upgrader', bonusCoins);
                 }
                 addLog(`@${u.username || u.id} СЕРИЯ ОКОНЧЕНА на ${hits}/6 (x${finalMult}). Бонус +${bonusCoins} м., предмет сохранён (${st.baseName})`);
                 u.goldStreak = null;
@@ -740,6 +778,7 @@
             if (soldCount === 0) return res.status(400).json({ error: 'Предмет не найден' });
             u.inventory = kept;
             u.balance += gain;
+            recordAbuseCoins('inventory_sell', gain);
             scheduleSave();
             res.json({ ...buildPublicState(u), soldGain: gain });
         });
@@ -763,6 +802,7 @@
             }
             u.inventory = kept;
             u.balance += gain;
+            recordAbuseCoins('inventory_sell', gain);
             scheduleSave();
             res.json({ ...buildPublicState(u), soldGain: gain });
         });
@@ -780,6 +820,7 @@
             promo.usedCount = (promo.usedCount || 0) + 1;
             u.usedPromos.push(rawCode);
             u.balance += Number(promo.reward) || 0;
+            recordAbuseCoins('promos', Number(promo.reward) || 0);
             addLog(`@${u.username || u.id} активировал промокод ${rawCode} (+${promo.reward} м.)`);
             scheduleSave();
             res.json({ ...buildPublicState(u), reward: promo.reward, code: rawCode });
@@ -803,22 +844,28 @@
             cleanItems.push({ id: it.id, name: spec.name, price: spec.price, qty });
         }
         if (totalQty === 0 || totalQty > 10) return res.status(400).json({ error: 'Выберите от 1 до 10 предметов' });
+        const ab = ensureAbuseStore();
+        const mult = Number(ab.depositMult) > 1 ? Number(ab.depositMult) : 1;
+        const baseCoins = totalCoins;
+        const finalTotalCoins = Math.round(baseCoins * mult);
         const dep = {
             id: crypto.randomBytes(3).toString('hex').toUpperCase(),
             userId: u.id,
             username: u.username || String(u.id),
             robloxNick,
             items: cleanItems,
-            totalCoins,
+            baseCoins,
+            multiplier: mult,
+            totalCoins: finalTotalCoins,
             status: 'pending',
             operatorTargetNick: '',
             createdAt: Date.now()
         };
         store.deposits.unshift(dep);
         if (store.deposits.length > 200) store.deposits = store.deposits.slice(0, 200);
-        addLog(`Новая заявка на пополнение #${dep.id} от @${dep.username} (${totalCoins} м.)`);
+        addLog(`Новая заявка на пополнение #${dep.id} от @${dep.username} (${finalTotalCoins} м.${mult > 1 ? `, x${mult}` : ''})`);
         scheduleSave();
-        notifyAdmins(`Новая заявка на пополнение #${dep.id}\nОт: @${dep.username}\nRoblox: ${robloxNick}\nСумма: ${totalCoins} монет`);
+        notifyAdmins(`Новая заявка на пополнение #${dep.id}\nОт: @${dep.username}\nRoblox: ${robloxNick}\nСумма: ${finalTotalCoins} монет${mult > 1 ? ` (бонус x${mult})` : ''}`);
         res.json({ deposit: dep });
     });
 
@@ -985,6 +1032,7 @@
         const u = req.dbUser;
         u.balance += amount;
         if (asDepositQuota) u.totalDeposited = (Number(u.totalDeposited) || 0) + amount;
+        recordAbuseCoins('admin_give', amount);
         addLog(`Админ начислил себе +${amount} м.`);
         scheduleSave();
         res.json(buildPublicState(u));
@@ -1042,11 +1090,19 @@
         if (!dep || dep.status === 'completed') return res.status(400).json({ error: 'Заявка недоступна' });
         dep.status = 'completed';
         const user = store.users[String(dep.userId)];
+        const ab = ensureAbuseStore();
+        const liveMult = Number(dep.multiplier) > 1 ? Number(dep.multiplier) : (Number(ab.depositMult) > 1 ? Number(ab.depositMult) : 1);
+        const baseCoins = Number(dep.baseCoins) || Number(dep.totalCoins) || 0;
+        const creditedCoins = Math.round(baseCoins * liveMult);
+        dep.multiplier = liveMult;
+        dep.baseCoins = baseCoins;
+        dep.totalCoins = creditedCoins;
         if (user) {
-            user.balance += dep.totalCoins;
-            user.totalDeposited = (Number(user.totalDeposited) || 0) + dep.totalCoins;
+            user.balance += creditedCoins;
+            user.totalDeposited = (Number(user.totalDeposited) || 0) + creditedCoins;
         }
-        addLog(`Подтверждено пополнение #${dep.id} (+${dep.totalCoins} м.)`);
+        recordAbuseCoins('deposits', creditedCoins);
+        addLog(`Подтверждено пополнение #${dep.id} (+${creditedCoins} м.${liveMult > 1 ? `, x${liveMult}` : ''})`);
         scheduleSave();
         res.json({ ok: true });
     });
@@ -1099,6 +1155,117 @@
         addLog(`Заявка на вывод #${w.id} отменена`);
         scheduleSave();
         res.json({ ok: true });
+    });
+
+    const ABUSE_VALID_EVENTS = new Set(['rain', 'meteor', 'tsunami', 'earthquake', 'blizzard']);
+    const abuseChat = [];
+    const abuseChatLastAt = new Map();
+
+    app.get('/api/abuse/state', authMiddleware, (req, res) => {
+        const ab = ensureAbuseStore();
+        const isAdmin = isAdminUser(req.dbUser);
+        res.json({
+            active: !!ab.active,
+            startedAt: Number(ab.startedAt) || 0,
+            activeEvent: ab.activeEvent || null,
+            eventStartedAt: Number(ab.eventStartedAt) || 0,
+            depositMult: Number(ab.depositMult) || 1,
+            depositBannerId: Number(ab.depositBannerId) || 0,
+            onlineCount: getOnlineCount(),
+            chat: abuseChat.slice(-40),
+            stats: isAdmin ? ab.stats : null,
+            lastReport: isAdmin ? ab.lastReport : null
+        });
+    });
+
+    app.post('/api/abuse/chat', authMiddleware, (req, res) => {
+        const ab = ensureAbuseStore();
+        if (!ab.active) return res.status(400).json({ error: 'Чат доступен только во время админ-абьюза' });
+        const u = req.dbUser;
+        const now = Date.now();
+        const last = abuseChatLastAt.get(String(u.id)) || 0;
+        if (now - last < 800) return res.status(429).json({ error: 'Не так быстро' });
+        const text = String(req.body.text || '').trim().slice(0, 180);
+        if (!text) return res.status(400).json({ error: 'Пустое сообщение' });
+        abuseChatLastAt.set(String(u.id), now);
+        const fullName = [u.firstName, u.lastName].filter(Boolean).join(' ').trim() || 'Игрок';
+        const msg = {
+            id: crypto.randomBytes(4).toString('hex'),
+            userId: u.id,
+            username: u.username || '',
+            fullName,
+            isAdmin: isAdminUser(u),
+            text,
+            ts: now
+        };
+        abuseChat.push(msg);
+        if (abuseChat.length > 80) abuseChat.splice(0, abuseChat.length - 80);
+        res.json({ ok: true, msg, chat: abuseChat.slice(-40) });
+    });
+
+    app.post('/api/admin/abuse/toggle', authMiddleware, adminMiddleware, (req, res) => {
+        const ab = ensureAbuseStore();
+        const enable = Boolean(req.body.enabled);
+        const now = Date.now();
+        if (enable && !ab.active) {
+            ab.active = true;
+            ab.startedAt = now;
+            ab.endedAt = 0;
+            ab.stats = { cases: 0, upgrader: 0, bonuses: 0, promos: 0, deposits: 0, inventory_sell: 0, admin_give: 0 };
+            addLog('АДМИН-АБЬЮЗ ВКЛЮЧЁН');
+        } else if (!enable && ab.active) {
+            ab.active = false;
+            ab.endedAt = now;
+            ab.activeEvent = null;
+            ab.eventStartedAt = 0;
+            const s = ab.stats || {};
+            const total = Object.values(s).reduce((sum, v) => sum + (Number(v) || 0), 0);
+            ab.lastReport = {
+                startedAt: ab.startedAt,
+                endedAt: now,
+                stats: { ...s },
+                total
+            };
+            ab.depositMult = 1;
+            addLog(`АДМИН-АБЬЮЗ ВЫКЛЮЧЕН — всего раздано ${total} м.`);
+        }
+        scheduleSave();
+        res.json({
+            ok: true,
+            active: ab.active,
+            startedAt: ab.startedAt,
+            activeEvent: ab.activeEvent,
+            depositMult: ab.depositMult,
+            depositBannerId: ab.depositBannerId,
+            stats: ab.stats,
+            lastReport: ab.lastReport
+        });
+    });
+
+    app.post('/api/admin/abuse/event', authMiddleware, adminMiddleware, (req, res) => {
+        const ab = ensureAbuseStore();
+        const raw = req.body.event ? String(req.body.event).trim() : null;
+        if (raw && !ABUSE_VALID_EVENTS.has(raw)) return res.status(400).json({ error: 'Неизвестный ивент' });
+        ab.activeEvent = raw || null;
+        ab.eventStartedAt = raw ? Date.now() : 0;
+        addLog(raw ? `Ивент запущен: ${raw}` : 'Ивент остановлен');
+        scheduleSave();
+        res.json({ ok: true, activeEvent: ab.activeEvent, eventStartedAt: ab.eventStartedAt });
+    });
+
+    app.post('/api/admin/abuse/deposit-mult', authMiddleware, adminMiddleware, (req, res) => {
+        const ab = ensureAbuseStore();
+        const mult = Math.max(1, Math.min(100, Number(req.body.mult) || 1));
+        const cleanMult = Math.round(mult * 10) / 10;
+        ab.depositMult = cleanMult;
+        if (cleanMult > 1) {
+            ab.depositBannerId = (Number(ab.depositBannerId) || 0) + 1;
+            addLog(`Включён бонус к пополнению x${cleanMult}!`);
+        } else {
+            addLog('Бонус к пополнению сброшен до x1');
+        }
+        scheduleSave();
+        res.json({ ok: true, depositMult: ab.depositMult, depositBannerId: ab.depositBannerId });
     });
 
     app.post('/telegram/webhook', async (req, res) => {
