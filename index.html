@@ -1253,10 +1253,14 @@ button,input,textarea,select{
   .top-wrapper{padding:10px 12px 6px}
   .upgrader-layout,.cases-empty-view,.profile-view,.mines-view{padding-left:12px;padding-right:12px}
   .burger-btn{display:inline-flex}
-  .upg-top-stage{grid-template-columns:1fr 1fr;grid-template-areas:"wheel wheel" "source target" "actions actions";gap:12px;padding:18px 14px}
-  .upg-center-col{grid-area:wheel;gap:10px}
-  .upg-action-bar{grid-area:actions;width:100%;flex-direction:column;gap:8px}
+  .upg-top-stage{grid-template-columns:1fr 1fr;grid-template-areas:"wheel wheel" "source target" "actions actions";gap:10px;padding:14px 10px;overflow:hidden}
+  .upg-center-col{grid-area:wheel;gap:6px;padding:2px 0}
+  .upg-action-bar{grid-area:actions;display:flex;flex-direction:column;align-items:stretch;width:100%;min-width:0;gap:8px}
+  .upg-bal-panel{width:100%;min-width:0;height:44px;padding:0 12px;gap:8px}
+  .upg-bal-slider{min-width:0}
+  .upg-bal-max{font-size:10px}
   .center-action-row{width:100%;max-width:none}
+  .upgrade-cta{width:100%;height:46px}
   #source-pedestal{grid-area:source}
   #target-pedestal{grid-area:target}
   .wheel-wrap,.wheel-chassis{width:262px;height:262px}
@@ -1264,14 +1268,17 @@ button,input,textarea,select{
   .wheel-tick{transform-origin:50% 145px}
   .wheel-hub{width:158px;height:158px}
   .hub-chance{font-size:22px}
-  .pedestal-card{padding:14px 10px;border-radius:20px;gap:8px}
-  .orbit-stage{width:102px;height:102px}
-  .pedestal-sprite{width:84px;height:84px}
+  .pedestal-card{padding:0 10px 10px;height:auto;min-height:224px;border-radius:14px;gap:6px;min-width:0}
+  .pedestal-head-bar{width:calc(100% + 20px);padding:9px 12px}
+  .orbit-stage{width:100%;min-height:112px}
+  .pedestal-sprite{width:100%;height:100%}
+  .pedestal-sprite img{width:92px;height:92px}
   .multi-source-item img{width:30px;height:30px}
-  .pedestal-name{font-size:11px;min-height:26px;display:flex;align-items:center;justify-content:center}
-  .center-action-row{max-width:100%}
-  .preset-strip{max-width:100%;display:grid;grid-template-columns:repeat(8,1fr);gap:3px;padding:0 6px}
-  .p-opt{padding:8px 1px;font-size:9px;text-align:center}
+  .pedestal-name{font-size:10.5px;min-height:26px;display:flex;align-items:center;justify-content:center}
+  .preset-strip{width:100%;max-width:100%;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:2px;padding:0 4px;height:44px}
+  .p-opt{padding:0 1px;height:34px;font-size:9px;text-align:center}
+  .turbo-icon-btn{width:100%;height:34px;min-width:0;padding:0}
+  .upg-gear-btn{margin-left:0}
   .mobile-subtabs{display:grid}
   .upg-bottom-grid,.profile-layout{grid-template-columns:1fr}
   .bottom-box.mobile-hidden{display:none}
@@ -1384,7 +1391,6 @@ button,input,textarea,select{
 </div>
 </div>
 <div class="upg-center-col">
-<img src="BrainHouseLogo.png" alt="Brainrot House" class="upg-stage-logo" onerror="this.style.display='none'">
 <div class="wheel-wrap">
 <div class="wheel-halo"></div>
 <img src="assets/gold_halo.png" alt="" class="wheel-gold-halo-img" aria-hidden="true" onerror="this.style.display='none'">
@@ -2460,15 +2466,8 @@ if(el&&(!e.relatedTarget||!el.contains(e.relatedTarget)))el.style.transform='';
 },{passive:true});
 }
 const UPG_DEFAULT_CUSTOM={
-wheelScale:1,
-arcWidth:24,
-cardScale:1,
-showLogo:true,
 showZoneHandles:true,
-showTicks:false,
 zoneOffset:0,
-theme:'purple',
-pointerStyle:'triangle',
 spinSpeed:'normal',
 presets:[
 {mode:'mult',val:2},
@@ -2479,25 +2478,17 @@ presets:[
 {mode:'chance',val:75}
 ]
 };
-const UPG_THEMES={
-purple:{label:'Лаванда',stops:['#FFFFFF','#F3E8FF','#D8B4FE','#A855F7','#E9D5FF'],glow:'rgba(129,74,248,0.22)',arcGlow:'rgba(216,180,254,0.75)',bar:'#FFFFFF'},
-emerald:{label:'Изумруд',stops:['#FFFFFF','#D1FAE5','#6EE7B7','#10B981','#A7F3D0'],glow:'rgba(16,185,129,0.22)',arcGlow:'rgba(110,231,183,0.75)',bar:'#A7F3D0'},
-fire:{label:'Огонь',stops:['#FFFBEB','#FED7AA','#FB923C','#EA580C','#FDE68A'],glow:'rgba(249,115,22,0.24)',arcGlow:'rgba(251,146,60,0.78)',bar:'#FEF08A'},
-neon:{label:'Неон',stops:['#FFFFFF','#FCE7F3','#F472B6','#DB2777','#E879F9'],glow:'rgba(236,72,153,0.24)',arcGlow:'rgba(244,114,182,0.78)',bar:'#FBCFE8'},
-ice:{label:'Лёд',stops:['#FFFFFF','#E0F2FE','#7DD3FC','#0284C7','#BAE6FD'],glow:'rgba(14,165,233,0.24)',arcGlow:'rgba(125,211,252,0.78)',bar:'#E0F2FE'}
-};
 function loadUpgCustom(){
 try{
 const raw=localStorage.getItem('bh_upg_custom_v1');
 if(!raw)return JSON.parse(JSON.stringify(UPG_DEFAULT_CUSTOM));
 const p=JSON.parse(raw);
-const out=Object.assign(JSON.parse(JSON.stringify(UPG_DEFAULT_CUSTOM)),p);
-if(!Array.isArray(out.presets)||out.presets.length!==6)out.presets=JSON.parse(JSON.stringify(UPG_DEFAULT_CUSTOM.presets));
-out.zoneOffset=((Number(out.zoneOffset)||0)%360+360)%360;
-out.wheelScale=Math.max(0.75,Math.min(1.22,Number(out.wheelScale)||1));
-out.arcWidth=Math.max(12,Math.min(34,Number(out.arcWidth)||24));
-out.cardScale=Math.max(0.84,Math.min(1.16,Number(out.cardScale)||1));
-if(!UPG_THEMES[out.theme])out.theme='purple';
+const out=Object.assign(JSON.parse(JSON.stringify(UPG_DEFAULT_CUSTOM)),{
+showZoneHandles:typeof p.showZoneHandles==='boolean'?p.showZoneHandles:true,
+zoneOffset:((Number(p.zoneOffset)||0)%360+360)%360,
+spinSpeed:['normal','smooth','fast'].includes(p.spinSpeed)?p.spinSpeed:'normal',
+presets:Array.isArray(p.presets)&&p.presets.length===6?p.presets:JSON.parse(JSON.stringify(UPG_DEFAULT_CUSTOM.presets))
+});
 return out;
 }catch{return JSON.parse(JSON.stringify(UPG_DEFAULT_CUSTOM))}
 }
@@ -2535,30 +2526,16 @@ function applyUpgraderCustom(){
 const sec=$('section-upgrader');
 const root=document.documentElement;
 if(root){
-root.style.setProperty('--upg-wheel-scale',String(upgCustom.wheelScale));
-root.style.setProperty('--upg-arc-width',`${upgCustom.arcWidth}px`);
-root.style.setProperty('--upg-card-scale',String(upgCustom.cardScale));
-const th=UPG_THEMES[upgCustom.theme]||UPG_THEMES.purple;
-root.style.setProperty('--upg-halo-color',th.glow);
-root.style.setProperty('--upg-arc-glow',th.arcGlow);
-root.style.setProperty('--upg-bar-color',th.bar);
-const grad=$('aeroSectorGrad');
-if(grad){
-const stops=grad.querySelectorAll('stop');
-th.stops.forEach((c,i)=>{if(stops[i])stops[i].setAttribute('stop-color',c)});
-}
+root.style.removeProperty('--upg-wheel-scale');
+root.style.removeProperty('--upg-arc-width');
+root.style.removeProperty('--upg-card-scale');
+root.style.removeProperty('--upg-halo-color');
+root.style.removeProperty('--upg-arc-glow');
+root.style.removeProperty('--upg-bar-color');
 }
 if(sec){
-sec.classList.toggle('hide-upg-logo',!upgCustom.showLogo);
 sec.classList.toggle('hide-zone-handles',!upgCustom.showZoneHandles);
-sec.classList.toggle('show-dial-ticks',!!upgCustom.showTicks);
-sec.classList.toggle('pointer-needle',upgCustom.pointerStyle==='needle');
-}
-const dt=$('upg-dial-ticks');
-if(dt&&!dt.children.length){
-let h='';
-for(let i=0;i<40;i++){const major=i%5===0;h+=`<span class="dial-tick${major?' major':''}" style="transform:translateX(-50%) rotate(${i*9}deg)"></span>`}
-dt.innerHTML=h;
+sec.classList.remove('show-dial-ticks','pointer-needle','hide-upg-logo');
 }
 applyZoneRotationVisual();
 }
@@ -2635,19 +2612,11 @@ window.addEventListener('pointerup',onUp);
 window.addEventListener('pointercancel',onUp);
 }
 function updateUpgSetField(key,val){
-if(key==='wheelScale'){upgCustom.wheelScale=Number(val)||1;const v=$('upg-set-wheel-val');if(v)v.textContent=`${Math.round(upgCustom.wheelScale*100)}%`}
-else if(key==='arcWidth'){upgCustom.arcWidth=Number(val)||24;const v=$('upg-set-arc-val');if(v)v.textContent=`${upgCustom.arcWidth} px`}
-else if(key==='cardScale'){upgCustom.cardScale=Number(val)||1;const v=$('upg-set-card-val');if(v)v.textContent=`${Math.round(upgCustom.cardScale*100)}%`}
-else if(key==='zoneOffset'){upgCustom.zoneOffset=((Number(val)||0)%360+360)%360;const v=$('upg-set-zone-val');if(v)v.textContent=`${Math.round(upgCustom.zoneOffset)}°`}
-else if(key==='showLogo')upgCustom.showLogo=!!val;
-else if(key==='showZoneHandles')upgCustom.showZoneHandles=!!val;
-else if(key==='showTicks')upgCustom.showTicks=!!val;
-else if(key==='theme')upgCustom.theme=UPG_THEMES[val]?val:'purple';
-else if(key==='pointerStyle')upgCustom.pointerStyle=val==='needle'?'needle':'triangle';
+if(key==='showZoneHandles')upgCustom.showZoneHandles=!!val;
 else if(key==='spinSpeed')upgCustom.spinSpeed=['normal','smooth','fast'].includes(val)?val:'normal';
 saveUpgCustom();
 applyUpgraderCustom();
-if(key==='theme'||key==='pointerStyle'||key==='spinSpeed')renderUpgraderSettingsBody();
+if(key==='spinSpeed')renderUpgraderSettingsBody();
 }
 function updateUpgPresetSlot(idx,val){
 const num=Number(String(val).replace(',','.'));
@@ -2669,46 +2638,11 @@ SoundFX.click(640,.03,.06);
 }
 function renderUpgraderSettingsBody(){
 const body=$('modal-body');if(!body)return;
-const themeBtns=Object.entries(UPG_THEMES).map(([k,t])=>`<button class="upg-chip-btn${upgCustom.theme===k?' active':''}" onclick="updateUpgSetField('theme','${k}')"><span class="upg-theme-dot" style="background:${t.stops[2]}"></span>${t.label}</button>`).join('');
 const presetInputs=upgCustom.presets.map((p,i)=>`<label class="upg-preset-edit"><span>${p.mode==='mult'?'X':'%'}</span><input type="number" step="${p.mode==='mult'?'0.5':'1'}" min="${p.mode==='mult'?'1.1':'1'}" max="${p.mode==='mult'?'100':'95'}" value="${p.val}" oninput="updateUpgPresetSlot(${i},this.value)"></label>`).join('');
 body.innerHTML=`<div class="upg-settings-wrap">
 <div class="upg-set-group">
-<div class="upg-set-row"><span class="upg-set-lbl">Размер колеса</span><span class="upg-set-val" id="upg-set-wheel-val">${Math.round(upgCustom.wheelScale*100)}%</span></div>
-<input type="range" class="upg-set-range" min="0.75" max="1.20" step="0.01" value="${upgCustom.wheelScale}" oninput="updateUpgSetField('wheelScale',this.value)">
-</div>
-<div class="upg-set-group">
-<div class="upg-set-row"><span class="upg-set-lbl">Толщина дуги</span><span class="upg-set-val" id="upg-set-arc-val">${upgCustom.arcWidth} px</span></div>
-<input type="range" class="upg-set-range" min="12" max="34" step="1" value="${upgCustom.arcWidth}" oninput="updateUpgSetField('arcWidth',this.value)">
-</div>
-<div class="upg-set-group">
-<div class="upg-set-row"><span class="upg-set-lbl">Размер карточек</span><span class="upg-set-val" id="upg-set-card-val">${Math.round(upgCustom.cardScale*100)}%</span></div>
-<input type="range" class="upg-set-range" min="0.84" max="1.14" step="0.01" value="${upgCustom.cardScale}" oninput="updateUpgSetField('cardScale',this.value)">
-</div>
-<div class="upg-set-group">
-<div class="upg-set-row"><span class="upg-set-lbl">Позиция зоны апгрейда</span><span class="upg-set-val" id="upg-set-zone-val">${Math.round(upgCustom.zoneOffset)}°</span></div>
-<input type="range" class="upg-set-range" id="upg-set-zone" min="0" max="359" step="1" value="${Math.round(upgCustom.zoneOffset)}" oninput="updateUpgSetField('zoneOffset',this.value)">
-<div class="upg-chip-row" style="margin-top:6px">
-<button class="upg-chip-btn" onclick="updateUpgSetField('zoneOffset',0);renderUpgraderSettingsBody()">Сверху</button>
-<button class="upg-chip-btn" onclick="updateUpgSetField('zoneOffset',90);renderUpgraderSettingsBody()">Справа</button>
-<button class="upg-chip-btn" onclick="updateUpgSetField('zoneOffset',180);renderUpgraderSettingsBody()">Снизу</button>
-<button class="upg-chip-btn" onclick="updateUpgSetField('zoneOffset',270);renderUpgraderSettingsBody()">Слева</button>
-</div>
-<div class="upg-set-hint">Также можно двигать зону прямо за полоски на кольце колеса.</div>
-</div>
-<div class="upg-set-group">
 <div class="upg-set-lbl" style="margin-bottom:6px">Пресеты (X и %)</div>
 <div class="upg-presets-grid">${presetInputs}</div>
-</div>
-<div class="upg-set-group">
-<div class="upg-set-lbl" style="margin-bottom:6px">Цвет дуги</div>
-<div class="upg-chip-row">${themeBtns}</div>
-</div>
-<div class="upg-set-group">
-<div class="upg-set-lbl" style="margin-bottom:6px">Стиль стрелки</div>
-<div class="upg-chip-row">
-<button class="upg-chip-btn${upgCustom.pointerStyle==='triangle'?' active':''}" onclick="updateUpgSetField('pointerStyle','triangle')">Треугольник</button>
-<button class="upg-chip-btn${upgCustom.pointerStyle==='needle'?' active':''}" onclick="updateUpgSetField('pointerStyle','needle')">Луч</button>
-</div>
 </div>
 <div class="upg-set-group">
 <div class="upg-set-lbl" style="margin-bottom:6px">Скорость спина</div>
@@ -2720,8 +2654,6 @@ body.innerHTML=`<div class="upg-settings-wrap">
 </div>
 <div class="upg-set-toggles">
 <label class="upg-toggle-row"><span>Полоски перемещения зоны</span><input type="checkbox" ${upgCustom.showZoneHandles?'checked':''} onchange="updateUpgSetField('showZoneHandles',this.checked)"></label>
-<label class="upg-toggle-row"><span>Деления шкалы на колесе</span><input type="checkbox" ${upgCustom.showTicks?'checked':''} onchange="updateUpgSetField('showTicks',this.checked)"></label>
-<label class="upg-toggle-row"><span>Логотип над колесом</span><input type="checkbox" ${upgCustom.showLogo?'checked':''} onchange="updateUpgSetField('showLogo',this.checked)"></label>
 </div>
 <button class="upg-reset-btn" onclick="resetUpgCustom()">Сбросить по умолчанию</button>
 </div>`;
