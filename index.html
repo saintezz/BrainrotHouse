@@ -607,34 +607,34 @@ button,input,textarea,select{
 .upg-top-stage{
   position:relative;
   display:grid;
-  grid-template-columns:1fr 310px 1fr;
+  grid-template-columns:1fr 376px 1fr;
   grid-template-areas:
     "source wheel target"
     "actions actions actions";
-  gap:16px 24px;
-  align-items:stretch;
-  padding:20px 22px 18px;
+  gap:20px 26px;
+  align-items:center;
+  padding:22px 24px 20px;
   border-radius:18px;
   background:
-    radial-gradient(ellipse 52% 72% at 50% 42%,rgba(124,58,237,0.22) 0%,transparent 70%),
+    radial-gradient(ellipse 46% 68% at 50% 44%,rgba(129,74,248,0.16) 0%,transparent 72%),
     linear-gradient(180deg,rgba(23,17,40,0.86) 0%,rgba(15,10,28,0.92) 100%);
-  border:1px solid rgba(196,181,253,0.18);
-  box-shadow:0 24px 64px rgba(0,0,0,0.52),inset 0 1px 0 rgba(255,255,255,0.06);
+  border:1px solid rgba(233,213,255,0.14);
+  box-shadow:0 24px 64px rgba(0,0,0,0.5),inset 0 1px 0 rgba(255,255,255,0.06);
 }
 #source-pedestal{grid-area:source}
 #target-pedestal{grid-area:target}
-.upg-center-col{grid-area:wheel;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:4px 0}
+.upg-center-col{grid-area:wheel;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:0}
 .upg-stage-logo{
-  height:52px;
-  max-width:210px;
+  height:48px;
+  max-width:200px;
   object-fit:contain;
-  filter:drop-shadow(0 6px 18px rgba(139,92,246,0.42));
+  filter:drop-shadow(0 6px 18px rgba(139,92,246,0.36));
 }
 .upg-action-bar{
   grid-area:actions;
   display:grid;
-  grid-template-columns:1fr 310px 1fr;
-  gap:24px;
+  grid-template-columns:1fr 376px 1fr;
+  gap:26px;
   align-items:center;
 }
 .upg-bal-panel{
@@ -645,26 +645,59 @@ button,input,textarea,select{
   padding:0 14px;
   border-radius:10px;
   background:rgba(20,14,36,0.78);
-  border:1px solid rgba(196,181,253,0.16);
+  border:1px solid rgba(233,213,255,0.16);
   font-size:11px;
   font-weight:700;
   color:#CFC6DF;
 }
-.upg-bal-lbl{color:#9F8EBF}
-.upg-bal-val{color:#FFFFFF}
-.upg-bal-track{position:relative;flex:1;height:4px;border-radius:999px;background:rgba(196,181,253,0.18)}
-.upg-bal-knob{position:absolute;left:0;top:50%;transform:translateY(-50%);width:12px;height:12px;border-radius:50%;background:#E9D5FF;box-shadow:0 0 10px rgba(188,158,255,0.85)}
-.upg-bal-max{font-size:10.5px;color:#C4B5FD;white-space:nowrap}
+.upg-bal-lbl{color:#9F8EBF;white-space:nowrap}
+.upg-bal-val{color:#FFFFFF;min-width:24px;text-align:right;font-variant-numeric:tabular-nums}
+.upg-bal-slider{
+  -webkit-appearance:none;
+  appearance:none;
+  flex:1;
+  height:5px;
+  border-radius:999px;
+  background:linear-gradient(90deg,#BC9EFF var(--bal-pct,0%),rgba(233,213,255,0.16) var(--bal-pct,0%));
+  outline:none;
+  cursor:pointer;
+}
+.upg-bal-slider:disabled{opacity:.38;cursor:not-allowed}
+.upg-bal-slider::-webkit-slider-thumb{
+  -webkit-appearance:none;
+  appearance:none;
+  width:15px;
+  height:15px;
+  border-radius:50%;
+  background:#FFFFFF;
+  border:2px solid #BC9EFF;
+  box-shadow:0 0 10px rgba(188,158,255,0.65);
+  cursor:pointer;
+  transition:transform .15s var(--ease-apple);
+}
+.upg-bal-slider::-webkit-slider-thumb:hover{transform:scale(1.12)}
+.upg-bal-slider::-moz-range-thumb{
+  width:15px;
+  height:15px;
+  border-radius:50%;
+  background:#FFFFFF;
+  border:2px solid #BC9EFF;
+  box-shadow:0 0 10px rgba(188,158,255,0.65);
+  cursor:pointer;
+}
+.upg-bal-max{font-size:10.5px;color:#C4B5FD;white-space:nowrap;font-variant-numeric:tabular-nums}
 
 .pedestal-card{
   position:relative;
   overflow:hidden;
   width:100%;
-  min-height:316px;
-  background:rgba(22,15,38,0.62);
-  border:1px solid rgba(196,181,253,0.18);
-  border-radius:12px;
-  padding:0 14px 14px;
+  height:276px;
+  min-height:276px;
+  align-self:center;
+  background:rgba(22,15,38,0.58);
+  border:1px solid rgba(233,213,255,0.16);
+  border-radius:14px;
+  padding:0 14px 12px;
   display:flex;
   flex-direction:column;
   align-items:center;
@@ -729,237 +762,111 @@ button,input,textarea,select{
 .pedestal-btn:active:not(:disabled){transform:scale(.95)}
 .pedestal-btn:disabled{opacity:.3;cursor:not-allowed}
 
-.wheel-wrap{position:relative;width:304px;height:304px;display:flex;align-items:center;justify-content:center}
-.wheel-portal-aura-img{
-  position:absolute;
-  inset:-48px;
-  width:calc(100% + 96px);
-  height:calc(100% + 96px);
-  object-fit:contain;
-  mix-blend-mode:screen;
-  opacity:.85;
-  pointer-events:none;
-  animation:portalSpin 26s linear infinite;
-  z-index:0;
-}
-.wheel-portal-css-aura{
-  position:absolute;
-  inset:-24px;
-  border-radius:50%;
-  background:
-    conic-gradient(from 0deg,
-      rgba(129,74,248,0.04) 0deg,
-      rgba(233,213,255,0.48) 38deg,
-      rgba(129,74,248,0.08) 92deg,
-      rgba(188,158,255,0.42) 158deg,
-      rgba(24,16,42,0.04) 215deg,
-      rgba(233,213,255,0.52) 278deg,
-      rgba(129,74,248,0.06) 330deg,
-      rgba(129,74,248,0.04) 360deg);
-  -webkit-mask:radial-gradient(circle,transparent 56%,#000 66%,#000 76%,transparent 92%);
-  mask:radial-gradient(circle,transparent 56%,#000 66%,#000 76%,transparent 92%);
-  filter:blur(10px);
-  opacity:.9;
-  animation:portalSpin 14s linear infinite;
-  pointer-events:none;
-  z-index:0;
-}
-@keyframes portalSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-@keyframes portalSpinRev{from{transform:rotate(360deg)}to{transform:rotate(0deg)}}
+.wheel-wrap{position:relative;width:356px;height:356px;display:flex;align-items:center;justify-content:center}
 .wheel-halo{
   position:absolute;
-  inset:-28px;
+  inset:-18px;
   border-radius:50%;
-  background:radial-gradient(circle,rgba(129,74,248,0.44) 0%,rgba(129,74,248,0.20) 46%,rgba(24,16,42,0) 72%);
-  filter:blur(28px);
+  background:radial-gradient(circle,rgba(129,74,248,0.22) 0%,rgba(24,16,42,0) 68%);
+  filter:blur(26px);
   pointer-events:none;
   z-index:0;
-  animation:portalPulse 4.4s ease-in-out infinite;
 }
-@keyframes portalPulse{0%,100%{transform:scale(.96);opacity:.82}50%{transform:scale(1.06);opacity:1}}
-.wheel-portal-arcs{
-  position:absolute;
-  inset:-14px;
-  width:calc(100% + 28px);
-  height:calc(100% + 28px);
-  pointer-events:none;
-  z-index:1;
-  animation:portalSpinRev 22s linear infinite;
-  filter:drop-shadow(0 0 10px rgba(188,158,255,0.65));
-}
-.wheel-glass-orbit{
+.wheel-orbit-outer{
   position:absolute;
   inset:0;
   border-radius:50%;
-  border:1.5px solid rgba(233,213,255,0.34);
-  background:conic-gradient(from 135deg,rgba(233,213,255,0.18),transparent 24%,rgba(188,158,255,0.12) 50%,transparent 76%,rgba(233,213,255,0.20));
-  -webkit-mask:radial-gradient(circle,transparent 65%,#000 66%,#000 100%);
-  mask:radial-gradient(circle,transparent 65%,#000 66%,#000 100%);
-  box-shadow:0 0 34px rgba(129,74,248,0.42),inset 0 0 24px rgba(233,213,255,0.24);
+  border:1px solid rgba(233,213,255,0.20);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.16);
   pointer-events:none;
   z-index:1;
 }
-.shockwave-ring{position:absolute;inset:14px;border-radius:50%;border:2.5px solid #BC9EFF;opacity:0;pointer-events:none;box-shadow:0 0 28px rgba(188,158,255,0.82);z-index:5}
+.shockwave-ring{position:absolute;inset:14px;border-radius:50%;border:2px solid #BC9EFF;opacity:0;pointer-events:none;box-shadow:0 0 22px rgba(188,158,255,0.55);z-index:5}
 .shockwave-ring.active{animation:shockBlast .85s var(--ease-apple) forwards}
 .shockwave-ring.second.active{animation-delay:.14s;border-color:#E9D5FF}
-@keyframes shockBlast{0%{transform:scale(.84);opacity:.95}100%{transform:scale(1.32);opacity:0}}
+@keyframes shockBlast{0%{transform:scale(.90);opacity:.85}100%{transform:scale(1.18);opacity:0}}
 
 .wheel-chassis{
   position:relative;
-  width:276px;
-  height:276px;
+  width:326px;
+  height:326px;
   border-radius:50%;
   background:
-    radial-gradient(circle at 50% 0%,rgba(233,213,255,0.28) 0%,transparent 42%),
-    radial-gradient(circle at 50% 100%,rgba(129,74,248,0.26) 0%,transparent 48%),
-    radial-gradient(circle,rgba(36,22,64,0.82) 0%,rgba(24,16,42,0.92) 64%,rgba(14,8,26,0.96) 100%);
-  border:2px solid rgba(233,213,255,0.46);
-  backdrop-filter:blur(36px) saturate(240%);
-  -webkit-backdrop-filter:blur(36px) saturate(240%);
+    radial-gradient(circle at 50% 0%,rgba(233,213,255,0.14) 0%,transparent 48%),
+    linear-gradient(180deg,rgba(28,20,48,0.86) 0%,rgba(16,11,29,0.94) 100%);
+  border:1.5px solid rgba(233,213,255,0.26);
+  backdrop-filter:blur(36px) saturate(220%);
+  -webkit-backdrop-filter:blur(36px) saturate(220%);
   box-shadow:
-    0 26px 64px rgba(0,0,0,0.72),
-    0 0 54px rgba(129,74,248,0.52),
-    0 0 18px rgba(233,213,255,0.22),
-    inset 0 2px 0 rgba(255,255,255,0.55),
-    inset 0 -2px 12px rgba(129,74,248,0.42),
-    inset 0 0 0 12px rgba(188,158,255,0.08),
-    inset 0 0 0 13px rgba(233,213,255,0.18),
-    inset 0 0 38px rgba(129,74,248,0.44);
+    0 24px 60px rgba(0,0,0,0.58),
+    0 0 36px rgba(129,74,248,0.18),
+    inset 0 1.5px 0 rgba(255,255,255,0.34),
+    inset 0 -1.5px 0 rgba(188,158,255,0.14);
   display:flex;
   align-items:center;
   justify-content:center;
   z-index:2;
 }
-.wheel-chassis::before{
-  content:'';
+.wheel-ring-img{
   position:absolute;
-  inset:6px;
-  border-radius:50%;
-  background:conic-gradient(from 0deg,
-    transparent 0deg 22deg,
-    rgba(233,213,255,0.22) 22deg 36deg,
-    transparent 36deg 112deg,
-    rgba(188,158,255,0.26) 112deg 132deg,
-    transparent 132deg 202deg,
-    rgba(233,213,255,0.22) 202deg 218deg,
-    transparent 218deg 292deg,
-    rgba(188,158,255,0.28) 292deg 314deg,
-    transparent 314deg 360deg);
-  -webkit-mask:radial-gradient(circle,transparent 68%,#000 70%,#000 74%,transparent 76%);
-  mask:radial-gradient(circle,transparent 68%,#000 70%,#000 74%,transparent 76%);
-  animation:portalSpin 18s linear infinite;
-  pointer-events:none;
-  z-index:2;
-}
-.wheel-reactor-ring-img{
-  position:absolute;
-  inset:-18px;
-  width:calc(100% + 36px);
-  height:calc(100% + 36px);
+  inset:-32px;
+  width:calc(100% + 64px);
+  height:calc(100% + 64px);
   object-fit:contain;
   mix-blend-mode:screen;
-  opacity:.9;
+  opacity:.92;
   pointer-events:none;
   z-index:1;
 }
-.wheel-svg{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);transform:rotate(-90deg);z-index:3}
-.wheel-track{fill:none;stroke:rgba(233,213,255,0.14);stroke-width:11}
-.wheel-arc{fill:none;stroke:url(#aeroSectorGrad);stroke-width:11;stroke-linecap:round;stroke-dasharray:791.7;stroke-dashoffset:791.7;transition:stroke-dashoffset .4s var(--ease-apple);filter:drop-shadow(0 0 14px rgba(233,213,255,0.92)) drop-shadow(0 0 28px rgba(129,74,248,0.85))}
-.wheel-ticks{position:absolute;inset:-4px;border-radius:50%;pointer-events:none;z-index:2}
-.wheel-tick{
-  position:absolute;
-  top:0;
-  left:50%;
-  width:1.5px;
-  height:7px;
-  margin-left:-0.75px;
-  background:rgba(233,213,255,0.34);
-  transform-origin:50% 141px;
-}
-.wheel-tick.major{height:12px;width:2.5px;margin-left:-1.25px;border-radius:2px;background:#E9D5FF;box-shadow:0 0 10px rgba(233,213,255,0.92),0 0 18px rgba(129,74,248,0.75)}
+.wheel-svg{position:absolute;inset:10px;width:calc(100% - 20px);height:calc(100% - 20px);transform:rotate(-90deg);z-index:3}
+.wheel-track{fill:none;stroke:rgba(233,213,255,0.10);stroke-width:24}
+.wheel-arc{fill:none;stroke:url(#aeroSectorGrad);stroke-width:24;stroke-linecap:butt;stroke-dasharray:892.2;stroke-dashoffset:892.2;transition:stroke-dashoffset .45s var(--ease-apple);filter:drop-shadow(0 0 10px rgba(188,158,255,0.45))}
+.wheel-ticks{display:none}
 .rotor-arm{position:absolute;inset:0;pointer-events:none;z-index:6;will-change:transform}
 .rotor-pointer-badge{
   position:absolute;
-  top:-32px;
+  top:-13px;
   left:50%;
   transform:translateX(-50%);
-  width:46px;
-  height:58px;
+  width:32px;
+  height:32px;
   display:flex;
   align-items:center;
   justify-content:center;
-  filter:drop-shadow(0 0 12px rgba(233,213,255,0.95)) drop-shadow(0 0 24px rgba(129,74,248,0.92));
+  filter:drop-shadow(0 4px 10px rgba(0,0,0,0.45)) drop-shadow(0 0 8px rgba(188,158,255,0.5));
 }
-.pointer-crystal-img{
-  width:46px;
-  height:58px;
+.pointer-minimal-img{
+  width:32px;
+  height:32px;
   object-fit:contain;
   mix-blend-mode:screen;
 }
-.pointer-crystal-fallback{display:block;overflow:visible}
+.pointer-minimal-fallback{display:block;overflow:visible}
 .wheel-hub{
   position:relative;
-  overflow:hidden;
   z-index:4;
-  width:176px;
-  height:176px;
+  width:214px;
+  height:214px;
   border-radius:50%;
   background:
-    radial-gradient(circle at 50% 18%,rgba(233,213,255,0.28) 0%,rgba(188,158,255,0.08) 30%,transparent 58%),
-    linear-gradient(168deg,rgba(255,255,255,0.16) 0%,rgba(42,24,78,0.68) 46%,rgba(24,16,42,0.94) 100%);
-  border:1.5px solid rgba(233,213,255,0.52);
-  backdrop-filter:blur(36px) saturate(240%);
-  -webkit-backdrop-filter:blur(36px) saturate(240%);
+    radial-gradient(circle at 50% 12%,rgba(233,213,255,0.14) 0%,transparent 48%),
+    linear-gradient(180deg,rgba(29,21,50,0.72) 0%,rgba(17,11,31,0.90) 100%);
+  border:1px solid rgba(233,213,255,0.22);
+  backdrop-filter:blur(28px) saturate(210%);
+  -webkit-backdrop-filter:blur(28px) saturate(210%);
   box-shadow:
-    0 18px 42px rgba(0,0,0,0.66),
-    0 0 38px rgba(129,74,248,0.44),
-    inset 0 2px 0 rgba(255,255,255,0.62),
-    inset 0 -3px 22px rgba(129,74,248,0.42);
+    inset 0 1px 0 rgba(255,255,255,0.28),
+    0 12px 32px rgba(0,0,0,0.42);
   display:flex;
   flex-direction:column;
   align-items:center;
   justify-content:center;
   text-align:center;
-  gap:4px;
+  gap:6px;
 }
-.wheel-hub::before{
-  content:'';
-  position:absolute;
-  inset:6px;
-  border-radius:50%;
-  border:1px solid rgba(233,213,255,0.20);
-  background:linear-gradient(180deg,rgba(255,255,255,0.16) 0%,transparent 36%);
-  pointer-events:none;
-  z-index:1;
-}
-.wheel-core-img{
-  position:absolute;
-  inset:12px;
-  width:calc(100% - 24px);
-  height:calc(100% - 24px);
-  object-fit:contain;
-  mix-blend-mode:screen;
-  opacity:.28;
-  pointer-events:none;
-  z-index:0;
-}
-.wheel-core-svg{
-  position:absolute;
-  inset:18px;
-  width:calc(100% - 36px);
-  height:calc(100% - 36px);
-  pointer-events:none;
-  z-index:0;
-  opacity:.36;
-  filter:drop-shadow(0 0 12px rgba(188,158,255,0.65));
-  animation:coreFloat 5s ease-in-out infinite;
-}
-@keyframes coreFloat{0%,100%{transform:scale(.96) translateY(0)}50%{transform:scale(1.03) translateY(-2px)}}
-.hub-chance,.hub-kicker,.hub-mult{position:relative;z-index:2}
-.hub-chance{font-size:32px;font-weight:800;letter-spacing:-0.025em;color:#FFFFFF;text-shadow:0 0 22px rgba(233,213,255,0.75),0 0 36px rgba(129,74,248,0.65),0 2px 12px rgba(0,0,0,0.68)}
-.hub-chance .pct-sym{font-size:16px;font-weight:700;color:#E9D5FF;margin-left:2px}
-.hub-kicker{font-size:8.5px;font-weight:700;letter-spacing:.16em;color:#E9D5FF;text-transform:uppercase;opacity:.9}
-.hub-mult{font-size:11px;font-weight:700;color:#BC9EFF;text-shadow:0 0 10px rgba(129,74,248,0.6)}
+.hub-chance{font-size:44px;font-weight:800;letter-spacing:-0.03em;line-height:1;color:#FFFFFF;font-variant-numeric:tabular-nums;text-shadow:0 2px 14px rgba(0,0,0,0.38)}
+.hub-chance .pct-sym{font-size:22px;font-weight:700;color:#E9D5FF;margin-left:2px;opacity:.92}
+.hub-kicker{font-size:10px;font-weight:700;letter-spacing:.2em;color:#C4B5FD;text-transform:uppercase;opacity:.85}
 
 .center-action-row{display:flex;align-items:center;justify-content:center;width:100%}
 .turbo-icon-btn{width:34px;height:36px;border-radius:8px;border:1px solid transparent;background:transparent;color:#9F8EBF;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:all .18s var(--ease-apple)}
@@ -1345,17 +1252,15 @@ button,input,textarea,select{
 <div class="upg-center-col">
 <img src="BrainHouseLogo.png" alt="Brainrot House" class="upg-stage-logo" onerror="this.style.display='none'">
 <div class="wheel-wrap">
-<img src="assets/wheel_portal_aura.png" alt="" class="wheel-portal-aura-img" aria-hidden="true" onerror="this.style.display='none'">
-<div class="wheel-portal-css-aura"></div>
 <div class="wheel-halo"></div>
-<svg class="wheel-portal-arcs" viewBox="0 0 332 332" aria-hidden="true"><defs><linearGradient id="portalArcGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="50%" stop-color="#BC9EFF"/><stop offset="100%" stop-color="#814AF8"/></linearGradient></defs><circle cx="166" cy="166" r="158" fill="none" stroke="rgba(233,213,255,0.16)" stroke-width="1" stroke-dasharray="3 9"/><circle cx="166" cy="166" r="152" fill="none" stroke="url(#portalArcGrad)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="62 178 44 196 84 188" opacity="0.9"/><circle cx="166" cy="166" r="145" fill="none" stroke="#E9D5FF" stroke-width="1" stroke-dasharray="18 110" opacity="0.55"/><circle cx="166" cy="14" r="3" fill="#FFFFFF"/><circle cx="318" cy="166" r="2.5" fill="#BC9EFF"/><circle cx="166" cy="318" r="3" fill="#E9D5FF"/><circle cx="14" cy="166" r="2.5" fill="#814AF8"/></svg>
-<div class="wheel-glass-orbit"></div><div class="shockwave-ring" id="shockwave-ring"></div><div class="shockwave-ring second" id="shockwave-ring-2"></div>
+<div class="wheel-orbit-outer"></div>
+<div class="shockwave-ring" id="shockwave-ring"></div><div class="shockwave-ring second" id="shockwave-ring-2"></div>
 <div class="wheel-chassis">
-<img src="assets/wheel_reactor_ring.png" alt="" class="wheel-reactor-ring-img" aria-hidden="true" onerror="this.style.display='none'">
-<svg class="wheel-svg" viewBox="0 0 296 296"><defs><linearGradient id="aeroSectorGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="28%" stop-color="#E9D5FF"/><stop offset="62%" stop-color="#BC9EFF"/><stop offset="100%" stop-color="#814AF8"/></linearGradient></defs><circle class="wheel-track" cx="148" cy="148" r="126"/><circle class="wheel-arc" id="sector-arc" cx="148" cy="148" r="126"/></svg>
+<img src="assets/wheel_ring_minimal.png" alt="" class="wheel-ring-img" aria-hidden="true" onerror="this.style.display='none'">
+<svg class="wheel-svg" viewBox="0 0 340 340"><defs><linearGradient id="aeroSectorGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="45%" stop-color="#E9D5FF"/><stop offset="100%" stop-color="#9F72FF"/></linearGradient></defs><circle class="wheel-track" cx="170" cy="170" r="142"/><circle class="wheel-arc" id="sector-arc" cx="170" cy="170" r="142"/></svg>
 <div class="wheel-ticks" id="reactor-ticks"></div>
-<div class="rotor-arm" id="rotor-arm"><div class="rotor-pointer-badge"><img src="assets/pointer_crystal.png" alt="" class="pointer-crystal-img" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><svg class="pointer-crystal-fallback" width="32" height="52" viewBox="0 0 32 52" fill="none" style="display:none"><defs><linearGradient id="crysLeft" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="45%" stop-color="#E9D5FF"/><stop offset="100%" stop-color="#BC9EFF"/></linearGradient><linearGradient id="crysRight" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#BC9EFF"/><stop offset="55%" stop-color="#814AF8"/><stop offset="100%" stop-color="#3B1D7A"/></linearGradient><linearGradient id="crysCore" x1="50%" y1="0%" x2="50%" y2="100%"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/><stop offset="100%" stop-color="#E9D5FF" stop-opacity="0.1"/></linearGradient></defs><path d="M16 50L3.5 16L16 2L28.5 16L16 50Z" fill="url(#crysLeft)" stroke="#FFFFFF" stroke-width="1.2" stroke-linejoin="round"/><path d="M16 50L16 2L28.5 16L16 50Z" fill="url(#crysRight)"/><path d="M16 44L8.5 16.5L16 6.5L23.5 16.5L16 44Z" fill="url(#crysCore)"/><path d="M16 2L16 50" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.9"/><path d="M3.5 16L28.5 16" stroke="#FFFFFF" stroke-width="0.7" stroke-opacity="0.55"/><circle cx="16" cy="16" r="2.2" fill="#FFFFFF"/></svg></div></div>
-<div class="wheel-hub"><img src="assets/wheel_core_icon.png" alt="" class="wheel-core-img" aria-hidden="true" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><svg class="wheel-core-svg" viewBox="0 0 120 120" fill="none" style="display:none" aria-hidden="true"><defs><linearGradient id="octaTop" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#BC9EFF"/></linearGradient><linearGradient id="octaBot" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#814AF8"/><stop offset="100%" stop-color="#18102A"/></linearGradient></defs><polygon points="60,8 102,60 60,112 18,60" fill="url(#octaBot)" stroke="#E9D5FF" stroke-width="1.2" stroke-opacity="0.7"/><polygon points="60,8 102,60 60,68 18,60" fill="url(#octaTop)" fill-opacity="0.65"/><polygon points="60,8 102,60 60,68" fill="#814AF8" fill-opacity="0.55"/><line x1="60" y1="8" x2="60" y2="112" stroke="#FFFFFF" stroke-width="0.8" stroke-opacity="0.45"/><line x1="18" y1="60" x2="102" y2="60" stroke="#E9D5FF" stroke-width="0.8" stroke-opacity="0.45"/></svg><div class="hub-chance" id="hub-chance">0.00<span class="pct-sym">%</span></div><div class="hub-kicker">ШАНС АПГРЕЙДА</div><div class="hub-mult" id="hub-mult">x1.00</div></div>
+<div class="rotor-arm" id="rotor-arm"><div class="rotor-pointer-badge"><img src="assets/pointer_minimal.png" alt="" class="pointer-minimal-img" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><svg class="pointer-minimal-fallback" width="24" height="22" viewBox="0 0 24 22" fill="none" style="display:none"><defs><linearGradient id="triGrad" x1="50%" y1="0%" x2="50%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="55%" stop-color="#E9D5FF"/><stop offset="100%" stop-color="#9B6BFF"/></linearGradient></defs><path d="M12 20.5L2.2 3.2C1.7 2.3 2.3 1.2 3.4 1.2H20.6C21.7 1.2 22.3 2.3 21.8 3.2L12 20.5Z" fill="url(#triGrad)" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="1"/></svg></div></div>
+<div class="wheel-hub"><div class="hub-chance" id="hub-chance">0.00<span class="pct-sym">%</span></div><div class="hub-kicker">ШАНС</div></div>
 </div>
 </div>
 </div>
@@ -1375,7 +1280,7 @@ button,input,textarea,select{
 <div class="upg-bal-panel">
 <span class="upg-bal-lbl">Баланс</span>
 <span class="upg-bal-val" id="upg-balance-val">0</span>
-<div class="upg-bal-track"><div class="upg-bal-knob"></div></div>
+<input type="range" id="upg-bal-slider" class="upg-bal-slider" min="0" max="0" step="1" value="0" oninput="onBalanceSliderInput(this.value)" aria-label="Добавить баланс к ставке">
 <span class="upg-bal-max" id="upg-balance-max">Макс. 0</span>
 </div>
 <div class="center-action-row">
@@ -1520,7 +1425,7 @@ const DEPOSIT_CATALOG=[
 ];
 const WITHDRAWABLE_IDS=new Set(['garama','burguro','cerberus','dragon_cannelloni']);
 const WITHDRAWABLE_NAMES=new Set(['Garama and Madundung','Burguro and Fryuro','Cerberus','Dragon Cannelloni']);
-const appState={userProfile:{id:0,username:'',fullName:'Игрок',photoUrl:''},balance:0,totalDeposited:0,hasQualifyingDeposit:false,inventory:[],bestDrop:null,tgBonusLastAt:0,nickBonusLastAt:0,tgShareCount:0,bonusCooldownMs:72e6,selectedUids:[],targetBrainrotId:null,sortMode:'desc',targetSortMode:'asc',mobileListTab:'inv',isSpinning:false,turboMode:false,currentRotation:0,sellAllArmed:false,sellAllTimer:null,isAdmin:false,consoleLogs:[],activeCaseId:null,caseSpinSpeed:'normal',caseOpenMult:1,isCaseOpening:false,depositCart:{},depositStep:'catalog',activeDepositReq:null,adminTab:'general',adminPlayer:null,adminPlayerQuery:'',adminAnnounceStatus:'',withdrawalsEnabled:true,arenaEnabled:true,arenaSubtab:'play',arenaX:50,arenaY:55,arenaDir:'right',arenaPlayers:[],arenaChat:[],arenaTimer:null,arenaIn:false,myWithdrawRequests:[],withdrawQueueLength:0,selectedWithdrawUids:new Set()};
+const appState={userProfile:{id:0,username:'',fullName:'Игрок',photoUrl:''},balance:0,totalDeposited:0,hasQualifyingDeposit:false,inventory:[],bestDrop:null,tgBonusLastAt:0,nickBonusLastAt:0,tgShareCount:0,bonusCooldownMs:72e6,selectedUids:[],targetBrainrotId:null,sortMode:'desc',targetSortMode:'asc',mobileListTab:'inv',isSpinning:false,balanceStake:0,turboMode:false,currentRotation:0,sellAllArmed:false,sellAllTimer:null,isAdmin:false,consoleLogs:[],activeCaseId:null,caseSpinSpeed:'normal',caseOpenMult:1,isCaseOpening:false,depositCart:{},depositStep:'catalog',activeDepositReq:null,adminTab:'general',adminPlayer:null,adminPlayerQuery:'',adminAnnounceStatus:'',withdrawalsEnabled:true,arenaEnabled:true,arenaSubtab:'play',arenaX:50,arenaY:55,arenaDir:'right',arenaPlayers:[],arenaChat:[],arenaTimer:null,arenaIn:false,myWithdrawRequests:[],withdrawQueueLength:0,selectedWithdrawUids:new Set()};
 class AeroParticleField{
 constructor(c){this.canvas=c;this.ctx=c.getContext('2d');this.reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;this.particles=[];this.palette=['168,85,247','192,132,252','124,58,237','139,92,246'];this.resize();addEventListener('resize',()=>this.resize(),{passive:true});const cnt=this.reduced?16:(innerWidth<=860?24:44);for(let i=0;i<cnt;i++)this.particles.push(this.cp(true));if(this.reduced){this.draw()}else{this.loop()}}
 resize(){this.canvas.width=innerWidth;this.canvas.height=innerHeight}
@@ -1786,32 +1691,46 @@ requestAnimationFrame(step);
 }
 const calcChance=(s,t)=>(!s||!t||t<=s)?0:Math.max(1,Math.min(MAX_UPGRADE_CHANCE,(s/t)*RTP_FACTOR*100));
 function renderReactorTicks(){const b=$('reactor-ticks');if(b)b.innerHTML=Array.from({length:60},(_,i)=>`<div class="wheel-tick ${i%5===0?'major':''}" style="transform:rotate(${i*6}deg)"></div>`).join('')}
+function onBalanceSliderInput(val){
+if(appState.isSpinning)return;
+const maxB=Math.max(0,Math.floor(Number(appState.balance)||0));
+const v=Math.max(0,Math.min(maxB,Math.floor(Number(val)||0)));
+appState.balanceStake=v;
+const sl=$('upg-bal-slider');if(sl)sl.style.setProperty('--bal-pct',(maxB>0?(v/maxB)*100:0)+'%');
+syncArenaUI();
+}
 function syncArenaUI(){
-const sel=getSelectedEntries(),ts=sel.reduce((s,x)=>s+x.b.price,0),tgt=getBrainrotById(appState.targetBrainrotId);
+const maxB=Math.max(0,Math.floor(Number(appState.balance)||0));
+if((Number(appState.balanceStake)||0)>maxB)appState.balanceStake=maxB;
+const bs=Math.max(0,Math.floor(Number(appState.balanceStake)||0));
+const sel=getSelectedEntries(),itemsPrice=sel.reduce((s,x)=>s+x.b.price,0),ts=itemsPrice+bs,tgt=getBrainrotById(appState.targetBrainrotId);
 if($('source-pill'))$('source-pill').textContent=`Ставка`;
 if($('source-head-price'))$('source-head-price').textContent=String(ts);
 if($('target-head-price'))$('target-head-price').textContent=tgt?String(tgt.price):'0';
-if($('upg-balance-val'))$('upg-balance-val').textContent=String(Number(appState.balance)||0);
+if($('upg-balance-val'))$('upg-balance-val').textContent=String(bs);
 const balBar=$('upg-balance-max');
-if(balBar)balBar.textContent=ts>0?`Ставка: ${ts}`:`Макс. ${Number(appState.balance)||0}`;
+if(balBar)balBar.textContent=`Макс. ${maxB}`;
+const sl=$('upg-bal-slider');
+if(sl){sl.max=String(maxB);sl.value=String(bs);sl.disabled=maxB<=0||appState.isSpinning;sl.style.setProperty('--bal-pct',(maxB>0?(bs/maxB)*100:0)+'%')}
 const sp=$('source-sprite'),sn=$('source-name'),spr=$('source-price'),sb=$('sell-selected-btn'),cb=$('clear-selected-btn');
 if(sel.length){
 if(sel.length===1){const b=sel[0].b,sf=escapeHtml(sanitizeUrl(b.fallbackImg||''));sp.innerHTML=`<img src="${escapeHtml(sanitizeUrl(b.img))}" alt="${escapeHtml(b.name)}" onerror="if('${sf}')this.src='${sf}'">`;sn.textContent=b.name}
 else{sp.innerHTML=`<div class="multi-source-stack">${sel.map(({b})=>`<div class="multi-source-item"><img src="${escapeHtml(sanitizeUrl(b.img))}" alt="${escapeHtml(b.name)}"><span>${Number(b.price)||0}</span></div>`).join('')}</div>`;sn.textContent=`Выбрано: ${sel.length} шт.`}
-spr.textContent=`${ts} монет`;sb.disabled=false;sb.textContent=`Продать (${ts})`;if(cb)cb.style.display='inline-block';
-}else{sp.innerHTML=`<div class="upg-empty-hint"><span>Выбери брейнротов из инвентаря ниже</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="17 14 12 19 7 14"/></svg></div>`;sn.textContent='';spr.textContent='';sb.disabled=true;sb.textContent='Продать';if(cb)cb.style.display='none'}
+spr.textContent=bs>0?`${itemsPrice} + ${bs} м.`:`${itemsPrice} монет`;sb.disabled=false;sb.textContent=`Продать (${itemsPrice})`;if(cb)cb.style.display='inline-block';
+}else if(bs>0){sp.innerHTML=`<div class="upg-empty-hint" style="color:#E9D5FF"><span style="font-size:26px;font-weight:800">+${bs}</span><span>монет с баланса</span></div>`;sn.textContent='Ставка с баланса';spr.textContent=`${bs} монет`;sb.disabled=true;sb.textContent='Продать';if(cb)cb.style.display='none'}
+else{sp.innerHTML=`<div class="upg-empty-hint"><span>Выбери брейнротов из инвентаря ниже</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="17 14 12 19 7 14"/></svg></div>`;sn.textContent='';spr.textContent='';sb.disabled=true;sb.textContent='Продать';if(cb)cb.style.display='none'}
 const tf=tgt?escapeHtml(sanitizeUrl(tgt.fallbackImg||'')):'';
 $('target-sprite').innerHTML=tgt?`<img src="${escapeHtml(sanitizeUrl(tgt.img))}" alt="${escapeHtml(tgt.name)}" onerror="if('${tf}')this.src='${tf}'">`:`<div class="upg-empty-hint"><span>Выбери цель из списка ниже</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="17 14 12 19 7 14"/></svg></div>`;
 $('target-name').textContent=tgt?tgt.name:'';$('target-price').textContent=tgt?`${tgt.price} монет`:'';
 const elig=ts>0?BRAINROTS.filter(b=>b.price>ts):[];
 $('prev-target-btn').disabled=$('next-target-btn').disabled=elig.length<=1;
-const arc=$('sector-arc'),hc=$('hub-chance'),hm=$('hub-mult'),ub=$('upgrade-btn'),ci=791.7;
-if(ts>0&&tgt&&tgt.price>ts){const ch=calcChance(ts,tgt.price);if(arc)arc.style.strokeDashoffset=(ci*(1-ch/100)).toFixed(1);if(hc)hc.innerHTML=`${ch.toFixed(2)}<span class="pct-sym">%</span>`;if(hm)hm.textContent=`x${(tgt.price/ts).toFixed(2)}`;if(ub)ub.disabled=appState.isSpinning}
-else{if(arc)arc.style.strokeDashoffset=String(ci);if(hc)hc.innerHTML=`0.00<span class="pct-sym">%</span>`;if(hm)hm.textContent='x1.00';if(ub)ub.disabled=true}
+const arc=$('sector-arc'),hc=$('hub-chance'),ub=$('upgrade-btn'),ci=892.2;
+if(ts>0&&tgt&&tgt.price>ts){const ch=calcChance(ts,tgt.price);if(arc)arc.style.strokeDashoffset=(ci*(1-ch/100)).toFixed(1);if(hc)hc.innerHTML=`${ch.toFixed(2)}<span class="pct-sym">%</span>`;if(ub)ub.disabled=appState.isSpinning}
+else{if(arc)arc.style.strokeDashoffset=String(ci);if(hc)hc.innerHTML=`0.00<span class="pct-sym">%</span>`;if(ub)ub.disabled=true}
 }
-function stepTargetBrainrot(d){if(appState.isSpinning)return;const ts=getSelectedTotalPrice();if(ts<=0)return;const l=BRAINROTS.filter(b=>b.price>ts);if(!l.length)return;SoundFX.click(750,.02,.05);const i=l.findIndex(b=>b.id===appState.targetBrainrotId);appState.targetBrainrotId=l[i===-1?0:(i+d+l.length)%l.length].id;renderTargetCatalog();syncArenaUI()}
+function stepTargetBrainrot(d){if(appState.isSpinning)return;const ts=getSelectedTotalPrice()+(Math.max(0,Math.floor(Number(appState.balanceStake)||0)));if(ts<=0)return;const l=BRAINROTS.filter(b=>b.price>ts);if(!l.length)return;SoundFX.click(750,.02,.05);const i=l.findIndex(b=>b.id===appState.targetBrainrotId);appState.targetBrainrotId=l[i===-1?0:(i+d+l.length)%l.length].id;renderTargetCatalog();syncArenaUI()}
 function applyPresetTarget(mode,val){
-if(appState.isSpinning)return;const ts=getSelectedTotalPrice();if(ts<=0){setStatusToast('Сначала выберите хотя бы 1 предмет из инвентаря');return}
+if(appState.isSpinning)return;const ts=getSelectedTotalPrice()+(Math.max(0,Math.floor(Number(appState.balanceStake)||0)));if(ts<=0){setStatusToast('Выберите предмет или добавьте монеты с баланса');return}
 const l=BRAINROTS.filter(b=>b.price>ts);if(!l.length)return;SoundFX.click(760,.02,.05);
 let best=l[0],bd=Infinity;l.forEach(b=>{const df=Math.abs((mode==='mult'?b.price/ts:calcChance(ts,b.price))-val);if(df<bd){bd=df;best=b}});
 appState.targetBrainrotId=best.id;renderTargetCatalog();syncArenaUI();
@@ -1819,11 +1738,11 @@ appState.targetBrainrotId=best.id;renderTargetCatalog();syncArenaUI();
 function toggleTurbo(){SoundFX.click(860,.025,.06);appState.turboMode=!appState.turboMode;$('turbo-btn')?.classList.toggle('active',appState.turboMode);triggerHaptic('light')}
 async function launchUpgrade(){
 if(appState.isSpinning)return;
-const sel=getSelectedEntries(),tgt=getBrainrotById(appState.targetBrainrotId),ts=sel.reduce((s,x)=>s+x.b.price,0);
-if(!sel.length||!tgt||tgt.price<=ts)return;
+const sel=getSelectedEntries(),tgt=getBrainrotById(appState.targetBrainrotId),bs=Math.max(0,Math.floor(Number(appState.balanceStake)||0)),ts=sel.reduce((s,x)=>s+x.b.price,0)+bs;
+if((!sel.length&&bs<=0)||!tgt||tgt.price<=ts)return;
 appState.isSpinning=true;syncArenaUI();setStatusToast('Крутим колесо шанса...');
 let sr=null;
-try{const r=await api('/api/upgrade/spin',{method:'POST',body:JSON.stringify({sourceUids:sel.map(x=>x.entry.uid),targetBrainrotId:tgt.id})});sr=await r.json();if(!r.ok){appState.isSpinning=false;setStatusToast(sr.error||'Ошибка апгрейда','lose');syncArenaUI();return}}
+try{const r=await api('/api/upgrade/spin',{method:'POST',body:JSON.stringify({sourceUids:sel.map(x=>x.entry.uid),targetBrainrotId:tgt.id,balanceStake:bs})});sr=await r.json();if(!r.ok){appState.isSpinning=false;setStatusToast(sr.error||'Ошибка апгрейда','lose');syncArenaUI();return}}
 catch{appState.isSpinning=false;setStatusToast('Ошибка соединения с сервером','lose');syncArenaUI();return}
 const isW=!!sr.isWin,ch=Number(sr.chance)||calcChance(ts,tgt.price),sa=(ch/100)*360;
 const stop=isW?3+Math.random()*Math.max(2,sa-6):sa+3+Math.random()*Math.max(5,360-sa-6);
@@ -1838,8 +1757,9 @@ else{
 appState.currentRotation=eR%360;if(arm)arm.style.transform=`rotate(${appState.currentRotation}deg)`;
 ['shockwave-ring','shockwave-ring-2'].forEach(id=>{const el=$(id);if(el){el.classList.remove('active');void el.offsetWidth;el.classList.add('active')}});
 applyServerState(sr,false);
+appState.balanceStake=0;
 if(isW){SoundFX.win();triggerHaptic('success');appState.selectedUids=sr.newEntry?.uid?[sr.newEntry.uid]:[];setStatusToast(`Успех! Получен ${tgt.name} (${tgt.price} м.)`,'win')}
-else{SoundFX.lose();triggerHaptic('error');appState.selectedUids=[];setStatusToast(`Неудача! Предметы сгорели (шанс был ${ch.toFixed(2)}%)`,'lose')}
+else{SoundFX.lose();triggerHaptic('error');appState.selectedUids=[];setStatusToast(`Неудача! Ставка сгорела (шанс был ${ch.toFixed(2)}%)`,'lose')}
 appState.targetBrainrotId=null;appState.isSpinning=false;renderInventory();renderTargetCatalog();renderProfileView();syncArenaUI();
 }
 };
