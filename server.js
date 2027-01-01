@@ -355,6 +355,8 @@ function buildPublicState(u) {
         tgShareCount: Number(u.tgShareCount) || 0,
         bonusCooldownMs: BONUS_COOLDOWN_MS,
         isAdmin,
+        rigGoldZone: isAdmin ? Boolean(u.rigGoldZone) : false,
+        goldStreak: u.goldStreak && u.goldStreak.active ? u.goldStreak : null,
         withdrawalsEnabled: store.withdrawalsEnabled !== false,
         arenaEnabled: store.arenaEnabled !== false,
         consoleLogs: isAdmin ? store.consoleLogs.slice(-40) : []
@@ -626,14 +628,17 @@ app.post('/api/upgrade/spin', authMiddleware, (req, res) => {
     return withUserLock(String(u.id), () => {
         const rawUids = Array.isArray(req.body.sourceUids) ? req.body.sourceUids : (req.body.sourceUid ? [req.body.sourceUid] : []);
         const uniqueUids = Array.from(new Set(rawUids.map(x => String(x || '').trim()).filter(Boolean)));
-        if (uniqueUids.length === 0 || uniqueUids.length > 3) return res.status(400).json({ error: 'Выберите от 1 до 3 предметов для прокачки' });
+        if (uniqueUids.length > 3) return res.status(400).json({ error: 'Выберите не более 3 предметов для прокачки' });
+        const balanceStake = Math.max(0, Math.floor(Number(req.body.balanceStake) || 0));
+        if (balanceStake > (Number(u.balance) || 0)) return res.status(400).json({ error: 'Недостаточно монет на балансе' });
+        if (uniqueUids.length === 0 && balanceStake <= 0) return res.status(400).json({ error: 'Выберите предмет или добавьте монеты с баланса' });
         const tgt = BRAINROT_MAP.get(String(req.body.targetBrainrotId || ''));
         if (!tgt) return res.status(400).json({ error: 'Некорректная цель прокачки' });
         const activeWithdrawUids = new Set();
         store.withdrawals.forEach(w => {
             if (w.status === 'queued' || w.status === 'waiting_trade') (w.items || []).forEach(it => activeWithdrawUids.add(it.uid));
         });
-        let totalSrcPrice = 0;
+        let totalSrcPrice = balanceStake;
         for (const uid of uniqueUids) {
             if (activeWithdrawUids.has(uid)) return res.status(400).json({ error: 'Один из предметов находится в очереди на вывод' });
             const entry = u.inventory.find(i => i.uid === uid);
@@ -642,9 +647,14 @@ app.post('/api/upgrade/spin', authMiddleware, (req, res) => {
             if (!b) return res.status(400).json({ error: 'Неизвестный предмет в инвентаре' });
             totalSrcPrice += b.price;
         }
-        if (tgt.price <= totalSrcPrice) return res.status(400).json({ error: 'Цель должна быть дороже суммы выбранных предметов' });
+        if (tgt.price <= totalSrcPrice) return res.status(400).json({ error: 'Цель должна быть дороже суммы ставки' });
         const chance = Math.max(1, Math.min(MAX_UPGRADE_CHANCE, Number(((totalSrcPrice / tgt.price) * RTP_FACTOR * 100).toFixed(2))));
-        const isWin = (crypto.randomInt(0, 1000000) / 10000) < chance;
+        const goldChance = Number(Math.max(1.2, Math.min(8, chance * 0.14)).toFixed(2));
+        const riggedGold = isAdminUser(u) && Boolean(u.rigGoldZone);
+        const roll = crypto.randomInt(0, 1000000) / 10000;
+        const isGold = riggedGold || roll < goldChance;
+        const isWin = isGold || roll < chance;
+        if (balanceStake > 0) u.balance = Math.max(0, (Number(u.balance) || 0) - balanceStake);
         const removeSet = new Set(uniqueUids);
         u.inventory = u.inventory.filter(i => !removeSet.has(i.uid));
         let newEntry = null;
@@ -652,12 +662,56 @@ app.post('/api/upgrade/spin', authMiddleware, (req, res) => {
             newEntry = { uid: crypto.randomBytes(6).toString('hex'), brainrotId: tgt.id, obtainedAt: Date.now() };
             u.inventory.push(newEntry);
             if (!u.bestDrop || tgt.price > u.bestDrop.price) u.bestDrop = { id: tgt.id, name: tgt.name, price: tgt.price };
-            addLog(`@${u.username || u.id} апгрейд УСПЕХ (${uniqueUids.length} шт. -> ${tgt.name}, ${chance}%)`);
+            if (isGold) {
+                u.goldStreak = { active: true, hits: 0, basePrice: tgt.price, baseName: tgt.name, baseId: tgt.id, currentMult: 1 };
+                addLog(`@${u.username || u.id} ЗОЛОТАЯ ЗОНА${riggedGold ? ' [RIG]' : ''}! Серия побед начата (${tgt.name}, ${chance}%)`);
+            } else {
+                addLog(`@${u.username || u.id} апгрейд УСПЕХ (${uniqueUids.length} шт. + ${balanceStake} м. -> ${tgt.name}, ${chance}%)`);
+            }
         } else {
-            addLog(`@${u.username || u.id} апгрейд НЕУДАЧА (${uniqueUids.length} шт. -> ${tgt.name}, ${chance}%)`);
+            addLog(`@${u.username || u.id} апгрейд НЕУДАЧА (${uniqueUids.length} шт. + ${balanceStake} м. -> ${tgt.name}, ${chance}%)`);
         }
         scheduleSave();
-        res.json({ ...buildPublicState(u), isWin, chance, newEntry });
+        res.json({ ...buildPublicState(u), isWin, isGold, chance, goldChance, newEntry });
+    });
+});
+
+app.post('/api/upgrade/streak-spin', authMiddleware, (req, res) => {
+    const u = req.dbUser;
+    return withUserLock(String(u.id), () => {
+        const st = u.goldStreak;
+        if (!st || !st.active) return res.status(400).json({ error: 'Серия побед не активна' });
+        const roll = crypto.randomInt(0, 1000000) / 10000;
+        const isWin = roll < 50;
+        let streakEnded = false;
+        let bonusCoins = 0;
+        let finalMult = st.currentMult || 1;
+        let hits = Number(st.hits) || 0;
+        if (isWin) {
+            hits += 1;
+            st.hits = hits;
+            st.currentMult = Math.pow(2, hits);
+            finalMult = st.currentMult;
+            if (hits >= 6) {
+                bonusCoins = Math.round(st.basePrice * (finalMult - 1));
+                u.balance = Math.round((Number(u.balance) || 0) + bonusCoins);
+                addLog(`@${u.username || u.id} СЕРИЯ МАКС 6/6 (x${finalMult})! Бонус +${bonusCoins} м. (${st.baseName})`);
+                u.goldStreak = null;
+                streakEnded = true;
+            } else {
+                addLog(`@${u.username || u.id} СЕРИЯ ПОБЕД ${hits}/6 (x${finalMult}) (${st.baseName})`);
+            }
+        } else {
+            if (hits > 0) {
+                bonusCoins = Math.round(st.basePrice * (finalMult - 1));
+                u.balance = Math.round((Number(u.balance) || 0) + bonusCoins);
+            }
+            addLog(`@${u.username || u.id} СЕРИЯ ОКОНЧЕНА на ${hits}/6 (x${finalMult}). Бонус +${bonusCoins} м., предмет сохранён (${st.baseName})`);
+            u.goldStreak = null;
+            streakEnded = true;
+        }
+        scheduleSave();
+        res.json({ ...buildPublicState(u), isWin, hits, mult: finalMult, streakEnded, bonusCoins });
     });
 });
 
@@ -847,8 +901,18 @@ app.get('/api/admin/stats', authMiddleware, adminMiddleware, (req, res) => {
         totalUsers: Object.keys(store.users).length,
         announcement: store.announcement || '',
         arenaEnabled: store.arenaEnabled !== false,
+        rigGoldZone: Boolean(req.dbUser && req.dbUser.rigGoldZone),
         consoleLogs: store.consoleLogs.slice(-40)
     });
+});
+
+app.post('/api/admin/rig-gold/toggle', authMiddleware, adminMiddleware, (req, res) => {
+    const u = req.dbUser;
+    const next = typeof req.body.enabled === 'boolean' ? req.body.enabled : !Boolean(u.rigGoldZone);
+    u.rigGoldZone = next;
+    addLog(`Админ @${u.username || u.id} ${next ? 'ВКЛЮЧИЛ' : 'ВЫКЛЮЧИЛ'} подкрут золотой зоны`);
+    scheduleSave();
+    res.json({ ok: true, rigGoldZone: Boolean(u.rigGoldZone) });
 });
 
 app.post('/api/admin/announcement', authMiddleware, adminMiddleware, (req, res) => {
