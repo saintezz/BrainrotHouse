@@ -818,14 +818,24 @@ button,input,textarea,select{
   pointer-events:none;
   z-index:1;
 }
-.wheel-svg{position:absolute;inset:10px;width:calc(100% - 20px);height:calc(100% - 20px);transform:rotate(-90deg);z-index:3}
-.wheel-track{fill:none;stroke:rgba(233,213,255,0.10);stroke-width:24}
-.wheel-arc{fill:none;stroke:url(#aeroSectorGrad);stroke-width:24;stroke-linecap:butt;stroke-dasharray:892.2;stroke-dashoffset:892.2;transition:stroke-dashoffset .45s var(--ease-apple);filter:drop-shadow(0 0 10px rgba(188,158,255,0.45))}
-.wheel-gold-arc{fill:none;stroke:url(#goldSectorGrad);stroke-width:24;stroke-linecap:butt;stroke-dasharray:892.2;stroke-dashoffset:892.2;transition:stroke-dashoffset .45s var(--ease-apple),opacity .3s;filter:drop-shadow(0 0 14px rgba(251,191,36,0.75))}
-.wheel-wrap.streak-mode .wheel-halo{background:radial-gradient(circle,rgba(245,158,11,0.34) 0%,rgba(24,16,42,0) 68%)}
-.wheel-wrap.streak-mode .wheel-orbit-outer{border-color:rgba(253,224,71,0.48);box-shadow:0 0 24px rgba(245,158,11,0.28)}
-.wheel-wrap.streak-mode .wheel-chassis{border-color:rgba(253,224,71,0.52);box-shadow:0 24px 60px rgba(0,0,0,0.58),0 0 42px rgba(245,158,11,0.28),inset 0 1.5px 0 rgba(254,240,138,0.45)}
-.wheel-wrap.streak-mode .hub-kicker{color:#FDE047}
+.wheel-svg{position:absolute;inset:10px;width:calc(100% - 20px);height:calc(100% - 20px);transform:rotate(-90deg);z-index:3;overflow:visible}
+.wheel-track{fill:none;stroke:rgba(233,213,255,0.12);stroke-width:24}
+.wheel-arc{fill:none;stroke:url(#aeroSectorGrad);stroke-width:24;stroke-linecap:butt;stroke-dasharray:892.2;stroke-dashoffset:892.2;transition:stroke-dashoffset .45s var(--ease-apple);filter:drop-shadow(0 0 12px rgba(216,180,254,0.75)) drop-shadow(0 0 24px rgba(139,92,246,0.5))}
+.wheel-arc-shine{fill:none;stroke:url(#aeroShineGrad);stroke-width:7;stroke-linecap:butt;stroke-dasharray:892.2;stroke-dashoffset:892.2;transition:stroke-dashoffset .45s var(--ease-apple);opacity:.78;pointer-events:none}
+.wheel-gold-arc{fill:none;stroke:url(#goldSectorGrad);stroke-width:25;stroke-linecap:butt;stroke-dasharray:892.2;stroke-dashoffset:892.2;transition:stroke-dashoffset .45s var(--ease-apple),opacity .3s;filter:drop-shadow(0 0 8px rgba(254,240,138,0.95)) drop-shadow(0 0 20px rgba(250,204,21,0.88)) drop-shadow(0 0 34px rgba(245,158,11,0.62));animation:goldArcPulse 2.4s ease-in-out infinite}
+.wheel-gold-shine{fill:none;stroke:url(#goldShineGrad);stroke-width:8;stroke-linecap:butt;stroke-dasharray:892.2;stroke-dashoffset:892.2;transition:stroke-dashoffset .45s var(--ease-apple),opacity .3s;opacity:.95;filter:drop-shadow(0 0 6px #FFFFFF);pointer-events:none}
+.wheel-gold-rim{fill:none;stroke:rgba(255,251,235,0.92);stroke-width:1.8;stroke-linecap:butt;stroke-dasharray:892.2;stroke-dashoffset:892.2;transition:stroke-dashoffset .45s var(--ease-apple),opacity .3s;pointer-events:none}
+@keyframes goldArcPulse{0%,100%{filter:drop-shadow(0 0 8px rgba(254,240,138,0.92)) drop-shadow(0 0 18px rgba(250,204,21,0.82)) drop-shadow(0 0 30px rgba(245,158,11,0.55))}50%{filter:drop-shadow(0 0 12px rgba(255,251,235,1)) drop-shadow(0 0 26px rgba(250,204,21,0.98)) drop-shadow(0 0 42px rgba(245,158,11,0.78))}}
+.wheel-gold-halo-img{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:contain;mix-blend-mode:screen;opacity:0;pointer-events:none;transition:opacity .4s var(--ease-apple);z-index:1}
+.pointer-gold-img{position:absolute;inset:0;width:32px;height:32px;object-fit:contain;mix-blend-mode:screen;opacity:0;pointer-events:none;transition:opacity .3s var(--ease-apple)}
+.wheel-wrap.streak-mode .wheel-gold-halo-img{opacity:.95}
+.wheel-wrap.streak-mode .pointer-gold-img{opacity:1}
+.wheel-wrap.streak-mode .pointer-minimal-img,.wheel-wrap.streak-mode .pointer-minimal-fallback{opacity:0}
+.wheel-wrap.streak-mode .wheel-halo{background:radial-gradient(circle,rgba(245,158,11,0.36) 0%,rgba(24,16,42,0) 68%)}
+.wheel-wrap.streak-mode .wheel-orbit-outer{border-color:rgba(253,224,71,0.52);box-shadow:0 0 28px rgba(245,158,11,0.34)}
+.wheel-wrap.streak-mode .wheel-chassis{border-color:rgba(253,224,71,0.58);box-shadow:0 24px 60px rgba(0,0,0,0.58),0 0 46px rgba(245,158,11,0.32),inset 0 1.5px 0 rgba(254,240,138,0.55)}
+.wheel-wrap.streak-mode .hub-kicker{color:#FEF08A}
+.wheel-wrap.streak-mode .rotor-pointer-badge{filter:drop-shadow(0 4px 12px rgba(245,158,11,0.75))}
 .upgrade-cta.gold-mode{background:linear-gradient(180deg,#FDE047 0%,#F59E0B 52%,#D97706 100%) !important;border-color:rgba(254,240,138,0.75) !important;color:#1F1300 !important;box-shadow:0 12px 32px rgba(245,158,11,0.46),inset 0 1.5px 0 rgba(255,255,255,0.6) !important}
 .wheel-ticks{display:none}
 .rotor-arm{position:absolute;inset:0;pointer-events:none;z-index:6;will-change:transform}
@@ -1259,13 +1269,14 @@ button,input,textarea,select{
 <img src="BrainHouseLogo.png" alt="Brainrot House" class="upg-stage-logo" onerror="this.style.display='none'">
 <div class="wheel-wrap">
 <div class="wheel-halo"></div>
+<img src="assets/gold_halo.png" alt="" class="wheel-gold-halo-img" aria-hidden="true" onerror="this.style.display='none'">
 <div class="wheel-orbit-outer"></div>
 <div class="shockwave-ring" id="shockwave-ring"></div><div class="shockwave-ring second" id="shockwave-ring-2"></div>
 <div class="wheel-chassis">
 <img src="assets/wheel_ring_minimal.png" alt="" class="wheel-ring-img" aria-hidden="true" onerror="this.style.display='none'">
-<svg class="wheel-svg" viewBox="0 0 340 340"><defs><linearGradient id="aeroSectorGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="45%" stop-color="#E9D5FF"/><stop offset="100%" stop-color="#9F72FF"/></linearGradient><linearGradient id="goldSectorGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FEF08A"/><stop offset="50%" stop-color="#F59E0B"/><stop offset="100%" stop-color="#B45309"/></linearGradient></defs><circle class="wheel-track" cx="170" cy="170" r="142"/><circle class="wheel-arc" id="sector-arc" cx="170" cy="170" r="142"/><circle class="wheel-gold-arc" id="gold-arc" cx="170" cy="170" r="142"/></svg>
+<svg class="wheel-svg" viewBox="0 0 340 340"><defs><linearGradient id="aeroSectorGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="22%" stop-color="#F3E8FF"/><stop offset="52%" stop-color="#D8B4FE"/><stop offset="78%" stop-color="#A855F7"/><stop offset="100%" stop-color="#E9D5FF"/></linearGradient><linearGradient id="aeroShineGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/><stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.35"/><stop offset="100%" stop-color="#F3E8FF" stop-opacity="0.75"/></linearGradient><linearGradient id="goldSectorGrad" gradientUnits="userSpaceOnUse" x1="305" y1="170" x2="292" y2="255"><stop offset="0%" stop-color="#FFFBEB"/><stop offset="18%" stop-color="#FEF08A"/><stop offset="42%" stop-color="#FACC15"/><stop offset="66%" stop-color="#F59E0B"/><stop offset="84%" stop-color="#FEF08A"/><stop offset="100%" stop-color="#EAB308"/></linearGradient><linearGradient id="goldShineGrad" gradientUnits="userSpaceOnUse" x1="312" y1="170" x2="288" y2="255"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/><stop offset="35%" stop-color="#FFFBEB" stop-opacity="0.82"/><stop offset="70%" stop-color="#FEF08A" stop-opacity="0.95"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.7"/></linearGradient></defs><circle class="wheel-track" cx="170" cy="170" r="142"/><circle class="wheel-arc" id="sector-arc" cx="170" cy="170" r="142"/><circle class="wheel-arc-shine" id="sector-arc-shine" cx="170" cy="170" r="147"/><circle class="wheel-gold-arc" id="gold-arc" cx="170" cy="170" r="142"/><circle class="wheel-gold-shine" id="gold-arc-shine" cx="170" cy="170" r="146"/><circle class="wheel-gold-rim" id="gold-arc-rim" cx="170" cy="170" r="154"/></svg>
 <div class="wheel-ticks" id="reactor-ticks"></div>
-<div class="rotor-arm" id="rotor-arm"><div class="rotor-pointer-badge"><img src="assets/pointer_minimal.png" alt="" class="pointer-minimal-img" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><svg class="pointer-minimal-fallback" width="24" height="22" viewBox="0 0 24 22" fill="none" style="display:none"><defs><linearGradient id="triGrad" x1="50%" y1="0%" x2="50%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="55%" stop-color="#E9D5FF"/><stop offset="100%" stop-color="#9B6BFF"/></linearGradient></defs><path d="M12 20.5L2.2 3.2C1.7 2.3 2.3 1.2 3.4 1.2H20.6C21.7 1.2 22.3 2.3 21.8 3.2L12 20.5Z" fill="url(#triGrad)" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="1"/></svg></div></div>
+<div class="rotor-arm" id="rotor-arm"><div class="rotor-pointer-badge"><img src="assets/pointer_minimal.png" alt="" class="pointer-minimal-img" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><svg class="pointer-minimal-fallback" width="24" height="22" viewBox="0 0 24 22" fill="none" style="display:none"><defs><linearGradient id="triGrad" x1="50%" y1="0%" x2="50%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="55%" stop-color="#E9D5FF"/><stop offset="100%" stop-color="#9B6BFF"/></linearGradient></defs><path d="M12 20.5L2.2 3.2C1.7 2.3 2.3 1.2 3.4 1.2H20.6C21.7 1.2 22.3 2.3 21.8 3.2L12 20.5Z" fill="url(#triGrad)" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="1"/></svg><img src="assets/pointer_gold.png" alt="" class="pointer-gold-img" aria-hidden="true" onerror="this.style.display='none'"></div></div>
 <div class="wheel-hub"><div class="hub-chance" id="hub-chance">0.00<span class="pct-sym">%</span></div><div class="hub-kicker">ШАНС</div></div>
 </div>
 </div>
@@ -1733,26 +1744,28 @@ $('target-name').textContent=tgt?tgt.name:'';$('target-price').textContent=tgt?`
 const elig=ts>0?BRAINROTS.filter(b=>b.price>ts):[];
 $('prev-target-btn').disabled=$('next-target-btn').disabled=elig.length<=1;
 const calcGoldChance=ch=>ch>0?Number(Math.max(1.2,Math.min(8,ch*0.14)).toFixed(2)):0;
-const arc=$('sector-arc'),garc=$('gold-arc'),ww=document.querySelector('.wheel-wrap'),hc=$('hub-chance'),hk=document.querySelector('.hub-kicker'),ub=$('upgrade-btn'),ci=892.2;
+const arc=$('sector-arc'),arcs=$('sector-arc-shine'),garc=$('gold-arc'),garcs=$('gold-arc-shine'),garcr=$('gold-arc-rim'),ww=document.querySelector('.wheel-wrap'),hc=$('hub-chance'),hk=document.querySelector('.hub-kicker'),ub=$('upgrade-btn');
+const ci=892.2,cis=923.6,cig=917.3,cir=967.6;
+const setArc=(el,c,pct)=>{if(el){el.style.strokeDasharray=String(c);el.style.strokeDashoffset=(c*(1-pct/100)).toFixed(1)}};
 const gs=appState.goldStreak&&appState.goldStreak.active?appState.goldStreak:null;
 if(ww)ww.classList.toggle('streak-mode',!!gs);
 if(gs){
-  const hits=Number(gs.hits)||0,mult=Number(gs.currentMult)||1;
-  if(arc)arc.style.strokeDashoffset=String(ci);
-  if(garc)garc.style.strokeDashoffset=(ci*(1-0.5)).toFixed(1);
+  const hits=Number(gs.hits)||0,mult=Number(gs.currentMult)||1,totalVal=Math.round((Number(gs.basePrice)||0)*mult);
+  setArc(arc,ci,0);setArc(arcs,cis,0);
+  setArc(garc,ci,50);setArc(garcs,cig,50);setArc(garcr,cir,50);
   if(hc)hc.innerHTML=`50.00<span class="pct-sym">%</span>`;
-  if(hk)hk.textContent=`СЕРИЯ ${hits}/6 • x${mult}`;
-  if(ub){ub.disabled=appState.isSpinning;ub.classList.add('gold-mode');ub.textContent=`КРУТИТЬ СЕРИЮ (${hits}/6)`}
+  if(hk)hk.textContent=hits>0?`СЕРИЯ ${hits}/6 • x${mult} (${totalVal} м.)`:`СЕРИЯ 0/6 • СТАРТ`;
+  if(ub){ub.disabled=true;ub.classList.add('gold-mode');ub.textContent=hits>0?`СЕРИЯ x${mult} (${totalVal} м.)`:`АВТОСПИН СЕРИИ...`}
 }else if(ts>0&&tgt&&tgt.price>ts){
   const ch=calcChance(ts,tgt.price),gc=calcGoldChance(ch);
-  if(arc)arc.style.strokeDashoffset=(ci*(1-ch/100)).toFixed(1);
-  if(garc)garc.style.strokeDashoffset=(ci*(1-gc/100)).toFixed(1);
+  setArc(arc,ci,ch);setArc(arcs,cis,ch);
+  setArc(garc,ci,gc);setArc(garcs,cig,gc);setArc(garcr,cir,gc);
   if(hc)hc.innerHTML=`${ch.toFixed(2)}<span class="pct-sym">%</span>`;
   if(hk)hk.textContent='ШАНС';
   if(ub){ub.disabled=appState.isSpinning;ub.classList.remove('gold-mode');ub.textContent='АПГРЕЙД'}
 }else{
-  if(arc)arc.style.strokeDashoffset=String(ci);
-  if(garc)garc.style.strokeDashoffset=String(ci);
+  setArc(arc,ci,0);setArc(arcs,cis,0);
+  setArc(garc,ci,0);setArc(garcs,cig,0);setArc(garcr,cir,0);
   if(hc)hc.innerHTML=`0.00<span class="pct-sym">%</span>`;
   if(hk)hk.textContent='ШАНС';
   if(ub){ub.disabled=true;ub.classList.remove('gold-mode');ub.textContent='АПГРЕЙД'}
@@ -1770,12 +1783,12 @@ async function launchStreakSpin(){
 if(appState.isSpinning)return;
 const gs=appState.goldStreak&&appState.goldStreak.active?appState.goldStreak:null;
 if(!gs)return;
-appState.isSpinning=true;syncArenaUI();setStatusToast(`Серия побед (${gs.hits||0}/6): крутим 50%...`);
+appState.isSpinning=true;syncArenaUI();setStatusToast(`Автоспин серии (${gs.hits||0}/6): крутим 50%...`);
 let sr=null;
 try{const r=await api('/api/upgrade/streak-spin',{method:'POST'});sr=await r.json();if(!r.ok){appState.isSpinning=false;setStatusToast(sr.error||'Ошибка серии','lose');syncArenaUI();return}}
 catch{appState.isSpinning=false;setStatusToast('Ошибка соединения с сервером','lose');syncArenaUI();return}
 const isW=!!sr.isWin,stop=isW?4+Math.random()*172:184+Math.random()*172;
-const sR=appState.currentRotation,delta=(appState.turboMode?3:5)*360+((stop-((sR%360)+360)%360+360)%360),eR=sR+delta,dur=appState.turboMode?1000:2800,sT=performance.now(),arm=$('rotor-arm');
+const sR=appState.currentRotation,delta=(appState.turboMode?3:4)*360+((stop-((sR%360)+360)%360+360)%360),eR=sR+delta,dur=appState.turboMode?950:2200,sT=performance.now(),arm=$('rotor-arm');
 let lt=Math.floor(sR/18);
 const anim=now=>{
 const t=Math.min(1,(now-sT)/dur),cr=sR+delta*(1-Math.pow(1-t,3.6));
@@ -1786,15 +1799,16 @@ else{
 appState.currentRotation=eR%360;if(arm)arm.style.transform=`rotate(${appState.currentRotation}deg)`;
 ['shockwave-ring','shockwave-ring-2'].forEach(id=>{const el=$(id);if(el){el.classList.remove('active');void el.offsetWidth;el.classList.add('active')}});
 applyServerState(sr,!!sr.bonusCoins);
+const baseP=Number(gs.basePrice)||0,totalVal=Math.round(baseP*(Number(sr.mult)||1));
+appState.isSpinning=false;renderInventory();renderTargetCatalog();renderProfileView();syncArenaUI();
 if(isW){
 SoundFX.win();triggerHaptic('success');
-if(sr.streakEnded)setStatusToast(`МАКС СЕРИЯ 6/6 (x${sr.mult})! +${sr.bonusCoins} м. + предмет сохранён!`,'win');
-else setStatusToast(`ЗАЛЁТ ${sr.hits}/6! Множитель x${sr.mult} — крути дальше!`,'win');
+if(sr.streakEnded){setStatusToast(`МАКС СЕРИЯ 6/6 (x${sr.mult} = ${totalVal} м.)! +${sr.bonusCoins} м. + предмет сохранён!`,'win')}
+else{setStatusToast(`ЗАЛЁТ ${sr.hits}/6! x${sr.mult} к сумме (${totalVal} м.) — крутим дальше...`,'win');setTimeout(()=>{if(appState.goldStreak&&appState.goldStreak.active&&!appState.isSpinning)launchStreakSpin()},950)}
 }else{
 SoundFX.lose();triggerHaptic('warning');
-setStatusToast(`Серия завершена (${sr.hits}/6, x${sr.mult}). Предмет остался${sr.bonusCoins>0?` + бонус ${sr.bonusCoins} м.!`:'!'}`,'win');
+setStatusToast(`Серия окончена (${sr.hits}/6, x${sr.mult}). Предмет остался${sr.bonusCoins>0?` + бонус ${sr.bonusCoins} м.!`:'!'}`,'win');
 }
-appState.isSpinning=false;renderInventory();renderTargetCatalog();renderProfileView();syncArenaUI();
 }
 };
 requestAnimationFrame(anim);
@@ -1822,10 +1836,10 @@ appState.currentRotation=eR%360;if(arm)arm.style.transform=`rotate(${appState.cu
 ['shockwave-ring','shockwave-ring-2'].forEach(id=>{const el=$(id);if(el){el.classList.remove('active');void el.offsetWidth;el.classList.add('active')}});
 applyServerState(sr,false);
 appState.balanceStake=0;
-if(isG){SoundFX.win();triggerHaptic('success');appState.selectedUids=sr.newEntry?.uid?[sr.newEntry.uid]:[];setStatusToast(`ЗОЛОТАЯ ЗОНА! ${tgt.name} уже твой — запускай серию 50% (до x64)!`,'win')}
+appState.targetBrainrotId=null;appState.isSpinning=false;renderInventory();renderTargetCatalog();renderProfileView();syncArenaUI();
+if(isG){SoundFX.win();triggerHaptic('success');appState.selectedUids=sr.newEntry?.uid?[sr.newEntry.uid]:[];setStatusToast(`ЗОЛОТАЯ ЗОНА! ${tgt.name} уже твой — запускаем серию 50% (до x64)!`,'win');setTimeout(()=>{if(appState.goldStreak&&appState.goldStreak.active&&!appState.isSpinning)launchStreakSpin()},1100)}
 else if(isW){SoundFX.win();triggerHaptic('success');appState.selectedUids=sr.newEntry?.uid?[sr.newEntry.uid]:[];setStatusToast(`Успех! Получен ${tgt.name} (${tgt.price} м.)`,'win')}
 else{SoundFX.lose();triggerHaptic('error');appState.selectedUids=[];setStatusToast(`Неудача! Ставка сгорела (шанс был ${ch.toFixed(2)}%)`,'lose')}
-appState.targetBrainrotId=null;appState.isSpinning=false;renderInventory();renderTargetCatalog();renderProfileView();syncArenaUI();
 }
 };
 requestAnimationFrame(anim);
