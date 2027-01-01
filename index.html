@@ -1293,6 +1293,76 @@ button,input,textarea,select{
   .upgrader-layout,.cases-empty-view,.profile-view,.mines-view{padding-left:8px;padding-right:8px}
   .admin-grid,.admin-stats-grid{grid-template-columns:1fr}
 }
+/* Admin Abuse: Report, TikTok Live Chat, 5 Weather Events, X Deposit Banner */
+.abuse-rep-list{display:flex;flex-direction:column;gap:4px}
+.abuse-rep-row{display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#E2E8F0;padding:4px 8px;border-radius:8px;background:rgba(255,255,255,0.04)}
+.abuse-rep-row b{color:#E9D5FF;font-variant-numeric:tabular-nums}
+.abuse-rep-row.total{margin-top:3px;background:rgba(250,204,21,0.14);border:1px solid rgba(250,204,21,0.4);color:#FEF08A;font-weight:800}
+.abuse-rep-row.total b{color:#FDE047}
+
+.abuse-chat-box{position:fixed;left:14px;bottom:14px;width:276px;max-height:330px;z-index:8900;display:none;flex-direction:column;border-radius:18px;background:rgba(14,9,26,0.74);border:1px solid rgba(216,180,254,0.34);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);box-shadow:0 18px 46px rgba(0,0,0,0.58);overflow:hidden}
+.abuse-chat-box.collapsed .abuse-chat-feed,.abuse-chat-box.collapsed .abuse-chat-form{display:none}
+.abuse-chat-head{display:flex;align-items:center;gap:8px;padding:8px 10px;background:rgba(36,22,64,0.78);border-bottom:1px solid rgba(216,180,254,0.2);cursor:pointer;user-select:none}
+.abuse-live-badge{display:inline-flex;align-items:center;gap:5px;padding:2px 7px;border-radius:999px;background:rgba(225,29,72,0.88);color:#fff;font-size:9px;font-weight:800;letter-spacing:.06em}
+.abuse-live-dot{width:6px;height:6px;border-radius:50%;background:#fff;animation:livePulse 1.2s ease-in-out infinite}
+@keyframes livePulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.75)}}
+.abuse-online-pill{font-size:10px;font-weight:700;color:#E9D5FF;flex:1}
+.abuse-chat-toggle{width:22px;height:22px;border-radius:6px;border:1px solid rgba(216,180,254,0.28);background:rgba(255,255,255,0.08);color:#fff;font-size:13px;line-height:1;cursor:pointer}
+.abuse-chat-feed{flex:1;min-height:120px;max-height:210px;overflow-y:auto;padding:8px 10px;display:flex;flex-direction:column;gap:5px;mask-image:linear-gradient(to bottom,transparent 0%,#000 18%,#000 100%);-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 18%,#000 100%)}
+.abuse-msg{font-size:10.5px;line-height:1.32;color:#F8FAFC;background:rgba(255,255,255,0.06);padding:4px 8px;border-radius:10px;word-break:break-word;animation:msgPop .22s ease-out both}
+.abuse-msg.is-admin{background:rgba(124,58,237,0.28);border:1px solid rgba(216,180,254,0.42)}
+.abuse-msg.muted{color:#A89BBF;background:transparent;text-align:center}
+.abuse-adm-tag{display:inline-block;margin-right:4px;padding:1px 5px;border-radius:4px;background:linear-gradient(90deg,#FDE047,#F59E0B);color:#1E1400;font-size:8px;font-weight:900;vertical-align:middle}
+.abuse-msg-nick{font-weight:800;color:#D8B4FE}
+.abuse-msg.is-admin .abuse-msg-nick{color:#FEF08A}
+@keyframes msgPop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.abuse-chat-form{display:flex;gap:5px;padding:7px 8px;border-top:1px solid rgba(216,180,254,0.16);background:rgba(12,7,24,0.65)}
+.abuse-chat-input{flex:1;min-width:0;padding:7px 10px;border-radius:999px;border:1px solid rgba(216,180,254,0.28);background:rgba(255,255,255,0.08);color:#fff;font-size:11px;outline:none}
+.abuse-chat-input::placeholder{color:#9F8EBF}
+.abuse-chat-send{width:30px;height:30px;border-radius:50%;border:none;background:linear-gradient(180deg,#BC9EFF,#814AF8);color:#fff;font-size:12px;cursor:pointer;flex-shrink:0}
+
+.abuse-vfx-layer{position:fixed;inset:0;pointer-events:none;z-index:8750;overflow:hidden}
+.vfx-raindrop{position:absolute;top:-30px;width:2px;background:linear-gradient(to bottom,transparent,rgba(196,181,253,0.9),#E0F2FE);border-radius:99px;animation:rainFall linear infinite}
+@keyframes rainFall{0%{transform:translate(0,-40px) rotate(12deg);opacity:.2}15%{opacity:.95}100%{transform:translate(-110px,112vh) rotate(12deg);opacity:.35}}
+.vfx-meteor{position:absolute;top:-80px;width:5px;height:86px;border-radius:99px;background:linear-gradient(to top,#FEF08A,#FB923C,rgba(168,85,247,0.4),transparent);box-shadow:0 0 18px #FB923C,0 0 34px #FACC15;animation:meteorFall linear infinite}
+@keyframes meteorFall{0%{transform:translate(0,-100px) rotate(32deg);opacity:0}12%{opacity:1}85%{opacity:1}100%{transform:translate(-520px,120vh) rotate(32deg);opacity:0}}
+.vfx-tsunami-wave{position:absolute;left:-15%;right:-15%;bottom:-24px;height:190px;border-radius:46% 54% 0 0 / 54px 62px 0 0;background:linear-gradient(to top,rgba(14,116,144,0.82),rgba(56,189,248,0.52) 60%,rgba(224,242,254,0.75) 95%);box-shadow:0 -10px 44px rgba(56,189,248,0.65);animation:tsunamiSurge 4.6s ease-in-out infinite}
+.vfx-tsunami-wave.back{height:230px;opacity:.55;background:linear-gradient(to top,rgba(76,29,149,0.72),rgba(56,189,248,0.42));animation-duration:5.8s;animation-direction:reverse}
+@keyframes tsunamiSurge{0%,100%{transform:translateX(-4%) translateY(28px)}50%{transform:translateX(4%) translateY(-48px)}}
+body.abuse-quake-active .app-shell{animation:quakeShake .28s linear infinite}
+@keyframes quakeShake{0%,100%{transform:translate(0,0)}20%{transform:translate(-4px,2px)}40%{transform:translate(4px,-2px)}60%{transform:translate(-3px,-2px)}80%{transform:translate(3px,2px)}}
+.vfx-dust{position:absolute;bottom:-10px;border-radius:50%;background:rgba(216,198,255,0.65);box-shadow:0 0 8px rgba(196,181,253,0.6);animation:dustRise linear infinite}
+@keyframes dustRise{0%{transform:translateY(0) scale(.6);opacity:0}25%{opacity:.85}100%{transform:translateY(-95vh) scale(1.4);opacity:0}}
+.vfx-snow{position:absolute;top:-16px;border-radius:50%;background:#FFFFFF;box-shadow:0 0 8px rgba(224,242,254,0.9);animation:blizzardBlow linear infinite}
+@keyframes blizzardBlow{0%{transform:translate(0,-20px);opacity:0}12%{opacity:.95}100%{transform:translate(-260px,110vh);opacity:.2}}
+.vfx-frost-edge{position:absolute;inset:0;box-shadow:inset 0 0 110px rgba(186,230,253,0.46),inset 0 0 42px rgba(255,255,255,0.34)}
+
+.xdep-overlay{position:fixed;inset:0;z-index:10050;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(circle at 50% 50%,rgba(124,58,237,0.92),rgba(18,8,40,0.97) 75%);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);overflow:hidden;animation:revealFadeIn .28s ease both}
+.xdep-marquee{overflow:hidden;white-space:nowrap;padding:10px 0;background:linear-gradient(90deg,#FDE047,#F59E0B,#FDE047);color:#1E1000;font-size:13px;font-weight:900;letter-spacing:.08em;box-shadow:0 0 28px rgba(250,204,21,0.55)}
+.xdep-marquee div{display:inline-block;animation:xdepScroll 16s linear infinite}
+.xdep-marquee.bottom div{animation-direction:reverse}
+@keyframes xdepScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.xdep-stage{position:relative;flex:1;display:flex;align-items:center;justify-content:center;padding:20px;overflow:hidden}
+.xdep-rays{position:absolute;width:150vmax;height:150vmax;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,0.08) 0deg 10deg,transparent 10deg 22deg);animation:xdepSpin 26s linear infinite;pointer-events:none}
+@keyframes xdepSpin{to{transform:rotate(360deg)}}
+.xdep-content{position:relative;z-index:2;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;animation:xdepPop .55s cubic-bezier(0.18,1.35,0.34,1) both}
+@keyframes xdepPop{0%{opacity:0;transform:scale(0.35) translateY(34px)}100%{opacity:1;transform:scale(1) translateY(0)}}
+.xdep-kicker{font-size:13px;font-weight:800;letter-spacing:.18em;color:#E9D5FF;text-shadow:0 2px 16px rgba(0,0,0,0.6)}
+.xdep-giant{font-size:clamp(84px,24vw,196px);font-weight:900;line-height:.92;background:linear-gradient(180deg,#FFFFFF 0%,#FEF08A 38%,#F59E0B 82%,#B45309 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 12px 34px rgba(245,158,11,0.75));animation:xdepPulse 1.8s ease-in-out infinite}
+@keyframes xdepPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+.xdep-sub{font-size:clamp(14px,3.5vw,22px);font-weight:800;color:#FFFFFF;letter-spacing:.08em}
+.xdep-example{display:inline-flex;align-items:center;gap:12px;margin-top:6px;padding:10px 22px;border-radius:999px;background:rgba(16,10,32,0.78);border:1.5px solid rgba(253,224,71,0.6);font-size:clamp(16px,4vw,24px);font-weight:900;color:#FFFFFF;box-shadow:0 10px 30px rgba(0,0,0,0.45)}
+.xdep-arrow{color:#FDE047}
+.xdep-ex-res{color:#FDE047}
+.xdep-actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;justify-content:center}
+.xdep-btn{padding:12px 24px;border-radius:14px;border:1px solid rgba(233,213,255,0.45);background:rgba(255,255,255,0.12);color:#fff;font-size:13px;font-weight:800;cursor:pointer;transition:transform .16s ease,filter .16s ease}
+.xdep-btn.primary{background:linear-gradient(180deg,#FDE047 0%,#F59E0B 100%);color:#1E1000;border-color:#FEF08A;box-shadow:0 10px 28px rgba(245,158,11,0.55)}
+.xdep-btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+
+@media(max-width:640px){
+  .abuse-chat-box{left:8px;right:8px;bottom:8px;width:auto;max-height:240px}
+  .abuse-chat-feed{max-height:130px;min-height:84px}
+}
 </style>
 </head>
 <body>
@@ -2301,9 +2371,54 @@ setInterval(async()=>{const p=getActiveWithdrawUidsSet();await fetchWithdrawalsS
 const switchAdminTab=t=>{appState.adminTab=t;if(t!=='general')appState.adminAnnounceStatus='';renderAdminModal()};
 async function renderAdminModal(){
 const body=$('modal-body');if(!body)return;
-const tabs=[['general','Общее и анонсы'],['players','Игроки'],['promos','Промокоды'],['deposits','Пополнения'],['withdrawals','Выводы']];
+const tabs=[['general','Общее и анонсы'],['abuse','Админ-абьюз'],['players','Игроки'],['promos','Промокоды'],['deposits','Пополнения'],['withdrawals','Выводы']];
 body.innerHTML=`<div style="display:flex;gap:5px;margin-bottom:11px;flex-wrap:wrap">${tabs.map(([k,l])=>`<button class="mini-btn" style="flex:1;padding:7px 6px;${appState.adminTab===k?'border-color:#7C3AED;background:rgba(124,58,237,.35);color:#fff':''}" onclick="switchAdminTab('${k}')">${l}</button>`).join('')}</div><div id="admin-tab-content"></div>`;
 const tc=$('admin-tab-content');if(!tc)return;
+if(appState.adminTab==='abuse'){
+try{const r=await api('/api/abuse/state');if(r.ok)abuseState=await r.json()}catch{}
+const ab=abuseState||{};
+const isOn=!!ab.active;
+const liveStats=ab.stats||{};
+const liveTotal=Object.values(liveStats).reduce((s,v)=>s+(Number(v)||0),0);
+const rep=ab.lastReport;
+const curMult=Number(ab.depositMult)||1;
+const fmtStatsRows=st=>Object.entries(ABUSE_MODE_LABELS).map(([k,lbl])=>`<div class="abuse-rep-row"><span>${lbl}</span><b>${Number(st?.[k])||0} м.</b></div>`).join('');
+tc.innerHTML=`
+<div class="admin-box" style="margin-bottom:10px;border-color:${isOn?'rgba(244,63,94,0.65)':'rgba(196,181,253,0.22)'};display:flex;align-items:center;justify-content:space-between;gap:10px">
+<div>
+<div style="font-size:11.5px;font-weight:800;color:${isOn?'#FDA4AF':'#E9D5FF'}">${isOn?'🔴 Админ-абьюз ВКЛЮЧЁН':'⚪ Админ-абьюз выключен'}</div>
+<div style="font-size:9.5px;color:#CBD5E1;margin-top:2px">${isOn?`Раздано сейчас: <b style="color:#FDE047">${liveTotal} м.</b> • Онлайн: <b>${Number(ab.onlineCount)||0}</b>`:'Включи, чтобы открыть live-чат и начать учёт монет по режимам'}</div>
+</div>
+<button class="mini-btn" style="flex-shrink:0;padding:9px 14px;font-weight:800;border-color:${isOn?'#FB7185':'#A855F7'};background:${isOn?'rgba(225,29,72,0.34)':'rgba(124,58,237,0.38)'};color:#fff" onclick="adminToggleAbuse(${!isOn})">${isOn?'ВЫКЛ':'ВКЛ'}</button>
+</div>
+<div class="admin-box" style="margin-bottom:10px">
+<div style="font-size:10.5px;font-weight:800;color:#C4B5FD;margin-bottom:6px">Ивенты на экране (${ab.activeEvent?`активен: ${ab.activeEvent}`:'нет'})</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(122px,1fr));gap:6px">
+${ABUSE_EVENTS_META.map(([k,lbl])=>`<button class="mini-btn" style="padding:8px 6px;${ab.activeEvent===k?'border-color:#FDE047;background:rgba(245,158,11,0.28);color:#FEF08A':''}" onclick="adminSetAbuseEvent('${k}')">${lbl}</button>`).join('')}
+<button class="mini-btn sell-all" style="padding:8px 6px" onclick="adminSetAbuseEvent(null)">Стоп ивент</button>
+</div>
+</div>
+<div class="admin-box" style="margin-bottom:10px">
+<div style="font-size:10.5px;font-weight:800;color:#FDE047;margin-bottom:6px">Бонус X к пополнению (сейчас: x${curMult})</div>
+<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+<input type="number" id="adm-xdep-input" value="${curMult>1?curMult:2}" min="1" max="100" step="0.5" style="width:82px;padding:8px;border-radius:10px;border:1px solid rgba(250,204,21,0.45);background:rgba(16,10,28,0.9);color:#FEF08A;font-size:12px;font-weight:800">
+<button class="upgrade-cta" style="flex:1;padding:9px;font-size:10px;min-width:130px" onclick="adminSetDepositMult()">Запустить X баннер</button>
+<button class="mini-btn" style="padding:9px 10px" onclick="adminSetDepositMult(1)">Сброс x1</button>
+</div>
+<div style="font-size:9px;color:#CBD5E1;margin-top:5px">Например, при x2 вместо 41 монеты игроку начислится 82 монеты + баннер на весь экран.</div>
+</div>
+${isOn?`
+<div class="admin-box">
+<div style="font-size:10.5px;font-weight:800;color:#E9D5FF;margin-bottom:6px">Текущий счётчик разданных монет</div>
+<div class="abuse-rep-list">${fmtStatsRows(liveStats)}<div class="abuse-rep-row total"><span>ИТОГО</span><b>${liveTotal} м.</b></div></div>
+</div>`:''}
+${!isOn&&rep?`
+<div class="admin-box" style="border-color:rgba(250,204,21,0.45)">
+<div style="font-size:10.5px;font-weight:800;color:#FDE047;margin-bottom:6px">Отчёт прошлого админ-абьюза</div>
+<div class="abuse-rep-list">${fmtStatsRows(rep.stats)}<div class="abuse-rep-row total"><span>ИТОГО РАЗДАНО</span><b>${Number(rep.total)||0} м.</b></div></div>
+</div>`:''}`;
+return;
+}
 if(appState.adminTab==='general'){
 let st={onlineCount:0,botVisits:0,totalUsers:0,announcement:'',arenaEnabled:appState.arenaEnabled!==false,consoleLogs:appState.consoleLogs||[]};
 try{const r=await api('/api/admin/stats');if(r.ok)st=await r.json()}catch{}
@@ -2666,10 +2781,238 @@ ti.textContent='Настройки апгрейдера';
 renderUpgraderSettingsBody();
 m.classList.add('open');
 }
+const ABUSE_EVENTS_META=[
+['rain','🌧️ Дождь'],
+['meteor','☄️ Метеориты'],
+['tsunami','🌊 Цунами'],
+['earthquake','🌋 Землетрясение'],
+['blizzard','❄️ Буран']
+];
+const ABUSE_MODE_LABELS={
+cases:'Кейсы',
+upgrader:'Апгрейдер (бонус серии)',
+bonuses:'Бонус-кейсы',
+promos:'Промокоды',
+deposits:'Пополнения',
+inventory_sell:'Продажа предметов',
+admin_give:'Выдача админа'
+};
+let abuseState={active:false,startedAt:0,activeEvent:null,depositMult:1,depositBannerId:0,onlineCount:0,chat:[],stats:null,lastReport:null};
+let lastSeenBannerId=Number(localStorage.getItem('bh_seen_xdep_banner')||0);
+let abuseChatCollapsed=false,abusePollTimer=null,abuseVfxEvent=null;
+function ensureAbuseChatDom(){
+let box=$('abuse-chat-box');
+if(box)return box;
+box=document.createElement('div');
+box.id='abuse-chat-box';
+box.className='abuse-chat-box';
+box.innerHTML=`
+<div class="abuse-chat-head" onclick="toggleAbuseChatCollapse()">
+<span class="abuse-live-badge"><span class="abuse-live-dot"></span>LIVE</span>
+<span class="abuse-online-pill" id="abuse-online-count">Онлайн: 0</span>
+<button type="button" class="abuse-chat-toggle" id="abuse-chat-toggle-btn" aria-label="Свернуть чат">–</button>
+</div>
+<div class="abuse-chat-feed" id="abuse-chat-feed"></div>
+<form class="abuse-chat-form" onsubmit="event.preventDefault();sendAbuseChat()">
+<input type="text" id="abuse-chat-input" class="abuse-chat-input" placeholder="Написать в чат..." maxlength="180" autocomplete="off">
+<button type="submit" class="abuse-chat-send" aria-label="Отправить">➤</button>
+</form>`;
+document.body.appendChild(box);
+return box;
+}
+function toggleAbuseChatCollapse(){
+abuseChatCollapsed=!abuseChatCollapsed;
+const box=$('abuse-chat-box'),btn=$('abuse-chat-toggle-btn');
+if(box)box.classList.toggle('collapsed',abuseChatCollapsed);
+if(btn)btn.textContent=abuseChatCollapsed?'+':'–';
+}
+function renderAbuseChat(){
+const box=ensureAbuseChatDom();
+box.style.display=abuseState.active?'flex':'none';
+const oc=$('abuse-online-count');
+if(oc)oc.textContent=`Онлайн: ${Number(abuseState.onlineCount)||0}`;
+if(!abuseState.active)return;
+const feed=$('abuse-chat-feed');
+if(!feed)return;
+const atBottom=feed.scrollHeight-feed.scrollTop-feed.clientHeight<48;
+const msgs=Array.isArray(abuseState.chat)?abuseState.chat:[];
+const html=msgs.map(m=>{
+const nick=m.username?`@${m.username}`:(m.fullName||'Игрок');
+const badge=m.isAdmin?`<span class="abuse-adm-tag">ADMIN</span>`:'';
+return `<div class="abuse-msg${m.isAdmin?' is-admin':''}">${badge}<span class="abuse-msg-nick">${escapeHtml(nick)}:</span> <span class="abuse-msg-txt">${escapeHtml(m.text||'')}</span></div>`;
+}).join('')||`<div class="abuse-msg muted">Чат эфира открыт — пиши первым!</div>`;
+if(feed.dataset.lastHash!==String(msgs.length)+'_'+(msgs[msgs.length-1]?.id||'')){
+feed.innerHTML=html;
+feed.dataset.lastHash=String(msgs.length)+'_'+(msgs[msgs.length-1]?.id||'');
+if(atBottom||msgs.length<=5)feed.scrollTop=feed.scrollHeight;
+}
+}
+async function sendAbuseChat(){
+const inp=$('abuse-chat-input');
+const text=(inp?.value||'').trim();
+if(!text)return;
+if(inp)inp.value='';
+try{
+const r=await api('/api/abuse/chat',{method:'POST',body:JSON.stringify({text})});
+if(r.ok){
+const d=await r.json();
+if(Array.isArray(d.chat))abuseState.chat=d.chat;
+renderAbuseChat();
+const feed=$('abuse-chat-feed');
+if(feed)feed.scrollTop=feed.scrollHeight;
+}
+}catch{}
+}
+function applyAbuseEventVfx(ev){
+if(abuseVfxEvent===ev)return;
+abuseVfxEvent=ev;
+const old=$('abuse-vfx-layer');
+if(old)old.remove();
+document.body.classList.remove('abuse-quake-active');
+if(!ev)return;
+if(ev==='earthquake'){
+document.body.classList.add('abuse-quake-active');
+}
+const layer=document.createElement('div');
+layer.id='abuse-vfx-layer';
+layer.className=`abuse-vfx-layer ev-${ev}`;
+let html='';
+if(ev==='rain'){
+for(let i=0;i<56;i++){
+const l=(Math.random()*108-4).toFixed(1),d=(0.55+Math.random()*0.45).toFixed(2),dl=(-Math.random()*1.2).toFixed(2),h=(14+Math.random()*18).toFixed(0);
+html+=`<span class="vfx-raindrop" style="left:${l}%;height:${h}px;animation-duration:${d}s;animation-delay:${dl}s"></span>`;
+}
+}else if(ev==='meteor'){
+for(let i=0;i<14;i++){
+const l=(Math.random()*110).toFixed(1),d=(1.1+Math.random()*0.9).toFixed(2),dl=(-Math.random()*2.2).toFixed(2),s=(1+Math.random()*0.7).toFixed(2);
+html+=`<span class="vfx-meteor" style="left:${l}%;animation-duration:${d}s;animation-delay:${dl}s;transform:scale(${s})"></span>`;
+}
+}else if(ev==='tsunami'){
+html=`<div class="vfx-tsunami-wave back"></div><div class="vfx-tsunami-wave front"></div>`;
+}else if(ev==='earthquake'){
+for(let i=0;i<24;i++){
+const l=(Math.random()*100).toFixed(1),d=(0.8+Math.random()*1.1).toFixed(2),dl=(-Math.random()*1.5).toFixed(2),sz=(3+Math.random()*5).toFixed(0);
+html+=`<span class="vfx-dust" style="left:${l}%;width:${sz}px;height:${sz}px;animation-duration:${d}s;animation-delay:${dl}s"></span>`;
+}
+}else if(ev==='blizzard'){
+for(let i=0;i<64;i++){
+const l=(Math.random()*110-5).toFixed(1),d=(1.4+Math.random()*1.8).toFixed(2),dl=(-Math.random()*2.5).toFixed(2),sz=(2+Math.random()*4.5).toFixed(1);
+html+=`<span class="vfx-snow" style="left:${l}%;width:${sz}px;height:${sz}px;animation-duration:${d}s;animation-delay:${dl}s"></span>`;
+}
+html+=`<div class="vfx-frost-edge"></div>`;
+}
+layer.innerHTML=html;
+document.body.appendChild(layer);
+}
+function closeDepositMultBanner(){
+const el=$('xdep-overlay');
+if(el)el.remove();
+}
+function showDepositMultBanner(mult){
+closeDepositMultBanner();
+const m=Number(mult)||1;
+if(m<=1)return;
+const mStr=Number.isInteger(m)?String(m):m.toFixed(1).replace(/\.0$/,'');
+const exIn=41,exOut=Math.round(exIn*m);
+const ticker=(`x${mStr} ПОПОЛНЕНИЯ • `).repeat(10);
+const ov=document.createElement('div');
+ov.id='xdep-overlay';
+ov.className='xdep-overlay';
+ov.onclick=e=>{if(e.target===ov)closeDepositMultBanner()};
+ov.innerHTML=`
+<div class="xdep-marquee top"><div>${ticker}${ticker}</div></div>
+<div class="xdep-stage">
+<div class="xdep-rays"></div>
+<div class="xdep-content">
+<div class="xdep-kicker">БРЕЙНРОТ ХАУС • АКЦИЯ</div>
+<div class="xdep-giant">x${mStr}</div>
+<div class="xdep-sub">К КАЖДОМУ ПОПОЛНЕНИЮ</div>
+<div class="xdep-example">
+<span>${exIn} м.</span>
+<span class="xdep-arrow">→</span>
+<span class="xdep-ex-res">${exOut.toLocaleString('ru-RU')} м.</span>
+</div>
+<div class="xdep-actions">
+<button type="button" class="xdep-btn primary" onclick="closeDepositMultBanner();openDepositModal()">Пополнить</button>
+<button type="button" class="xdep-btn" onclick="closeDepositMultBanner()">Закрыть</button>
+</div>
+</div>
+</div>
+<div class="xdep-marquee bottom"><div>${ticker}${ticker}</div></div>`;
+document.body.appendChild(ov);
+try{SoundFX.win()}catch{}
+try{triggerHaptic('success')}catch{}
+}
+async function pollAbuseState(){
+try{
+const r=await api('/api/abuse/state');
+if(!r.ok)return;
+const d=await r.json();
+abuseState=d;
+renderAbuseChat();
+applyAbuseEventVfx(d.activeEvent||null);
+const bid=Number(d.depositBannerId)||0;
+if(bid>lastSeenBannerId&&Number(d.depositMult)>1){
+lastSeenBannerId=bid;
+try{localStorage.setItem('bh_seen_xdep_banner',String(bid))}catch{}
+showDepositMultBanner(Number(d.depositMult));
+}
+}catch{}
+}
+function startAbusePolling(){
+if(abusePollTimer)clearInterval(abusePollTimer);
+pollAbuseState();
+abusePollTimer=setInterval(pollAbuseState,2500);
+}
+async function adminToggleAbuse(enabled){
+try{
+const r=await api('/api/admin/abuse/toggle',{method:'POST',body:JSON.stringify({enabled:Boolean(enabled)})});
+if(r.ok){
+const d=await r.json();
+abuseState=Object.assign({},abuseState,d);
+renderAbuseChat();
+applyAbuseEventVfx(d.activeEvent||null);
+SoundFX.click(enabled?880:520,.04,.08);
+renderAdminModal();
+}
+}catch{}
+}
+async function adminSetAbuseEvent(ev){
+try{
+const next=(abuseState.activeEvent===ev)?null:ev;
+const r=await api('/api/admin/abuse/event',{method:'POST',body:JSON.stringify({event:next})});
+if(r.ok){
+const d=await r.json();
+abuseState.activeEvent=d.activeEvent||null;
+applyAbuseEventVfx(abuseState.activeEvent);
+SoundFX.click(780,.03,.06);
+renderAdminModal();
+}
+}catch{}
+}
+async function adminSetDepositMult(val){
+const raw=(val!==undefined)?val:($('adm-xdep-input')?.value||1);
+const mult=Math.max(1,Math.min(100,Number(String(raw).replace(',','.'))||1));
+try{
+const r=await api('/api/admin/abuse/deposit-mult',{method:'POST',body:JSON.stringify({mult})});
+if(r.ok){
+const d=await r.json();
+abuseState.depositMult=Number(d.depositMult)||1;
+abuseState.depositBannerId=Number(d.depositBannerId)||0;
+if(abuseState.depositMult>1){
+lastSeenBannerId=abuseState.depositBannerId;
+try{localStorage.setItem('bh_seen_xdep_banner',String(lastSeenBannerId))}catch{}
+showDepositMultBanner(abuseState.depositMult);
+}
+renderAdminModal();
+}
+}catch{}
+}
 document.addEventListener('DOMContentLoaded',()=>{
 initLiquidGlassMotion();renderReactorTicks();renderCompactProfileCards();
 renderPresetStripButtons();applyUpgraderCustom();initZoneHandleDrag();
 initTelegramAndState();
+startAbusePolling();
 });
 </script>
 <script src="liquid-glass.js"></script>
