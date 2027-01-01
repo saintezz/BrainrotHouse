@@ -1787,11 +1787,29 @@ ov.innerHTML=`<div class="lottery-reveal-card ${tierCls}"><div class="lottery-re
 }
 document.body.appendChild(ov);
 }
+let activeVortexRaf=null,activeLotteryTimers=[];
+function clearLotteryRun(){
+if(activeVortexRaf){cancelAnimationFrame(activeVortexRaf);activeVortexRaf=null}
+activeLotteryTimers.forEach(t=>clearTimeout(t));activeLotteryTimers=[];
+}
 function runLotteryAnimation({chamberId,pool,wonItems,isCoin=false,fast=false,onDone}){
+clearLotteryRun();
 const chamber=$(chamberId),lbl=chamber?.querySelector('.lottery-stage-label'),spot=chamber?.querySelector('.lottery-spotlight');
 if(!chamber||!wonItems?.length){onDone?.();return}
 const orbs=Array.from(chamber.querySelectorAll('.glass-orb'));
 if(!orbs.length){onDone?.();return}
+const resetChamber=()=>{
+chamber.classList.remove('energized','vortex-active','shaking');
+if(spot)spot.style.transform='';
+orbs.forEach((o,i)=>{
+try{o.getAnimations?.().forEach(a=>a.cancel())}catch{}
+const[hx,hy]=LOTTERY_ORB_SLOTS[i%LOTTERY_ORB_SLOTS.length];
+o.classList.remove('dimmed','falling-winner','user-picked','scan-lit');
+o.style.opacity='';o.style.left=hx+'%';o.style.top=hy+'%';o.style.zIndex='';o.style.transform='';
+});
+lotteryPickedOrbIdx=null;
+if(lbl)lbl.textContent='Нажми на шар или жми «Открыть»';
+};
 const chW=chamber.clientWidth||360,chH=chamber.clientHeight||330,cx=chW/2,cy=chH*0.50;
 const rx=Math.min(chW*0.37,220),ry=Math.min(chH*0.26,90);
 const vortexDur=fast?950:2200,startT=performance.now();
@@ -1799,12 +1817,56 @@ const winCount=Math.min(wonItems.length,orbs.length);
 const pickedIdxs=[];
 if(lotteryPickedOrbIdx!==null&&orbs[lotteryPickedOrbIdx])pickedIdxs.push(lotteryPickedOrbIdx);
 while(pickedIdxs.length<winCount){const r=Math.floor(Math.random()*orbs.length);if(!pickedIdxs.includes(r))pickedIdxs.push(r)}
+orbs.forEach(o=>{try{o.getAnimations?.().forEach(a=>a.cancel())}catch{};o.classList.remove('dimmed','falling-winner','scan-lit');o.style.opacity=''});
 chamber.classList.add('energized','vortex-active');
 if(lbl)lbl.textContent='Раскручиваем вихрь...';
-let angleBase=0,lastTickStep=-1,lastLit=-1;
-const homeCoords=orbs.map((o,i)=>LOTTERY_ORB_SLOTS[i%LOTTERY_ORB_SLOTS.length]);
-const stepVortex=now=>{
-const elapsed=now-startT,p=Math.min(1,elapsed/vortexDur);
+let angleBase=0,lastTickStep=-1,lastLit=-1,vortexDone=false;
+const finishVortex=()=>{
+if(vortexDone)return;vortexDone=true;
+if(activeVortexRaf){cancelAnimationFrame(activeVortexRaf);activeVortexRaf=null}
+if(lastLit>=0&&orbs[lastLit])orbs[lastLit].classList.remove('scan-lit');
+if(lbl)lbl.textContent=winCount>1?'Шары зафиксированы!':'Шар зафиксирован!';
+try{SoundFX.click(1080,.04,.09)}catch{}
+try{triggerHaptic('medium')}catch{}
+orbs.forEach((o,i)=>{if(!pickedIdxs.includes(i)){o.classList.add('dimmed');o.classList.remove('user-picked')}});
+const dropY=chH-46;
+pickedIdxs.forEach((oidx,k)=>{
+const orb=orbs[oidx],item=wonItems[k]||wonItems[0];
+orb.classList.remove('dimmed','user-picked');orb.classList.add('falling-winner');
+const img=orb.querySelector('img');
+if(img&&!isCoin){const b=(item&&getBrainrotById(item.id))||item||pool[0];if(b?.img){img.src=sanitizeUrl(b.img);img.alt=b.name||''}}
+const curX=orb.offsetLeft,curY=orb.offsetTop;
+const targetX=winCount===1?cx:Math.max(40,Math.min(chW-40,chW*0.18+((chW*0.64)/(Math.max(1,winCount-1)))*k));
+orb.style.left=targetX+'px';orb.style.top=dropY+'px';
+try{orb.animate([
+{left:curX+'px',top:curY+'px',transform:'translate(-50%,-50%) scale(1.18)'},
+{left:targetX+'px',top:(cy-52)+'px',transform:'translate(-50%,-50%) scale(1.42)',offset:0.28},
+{left:targetX+'px',top:(dropY-4)+'px',transform:'translate(-50%,-50%) scale(1.36,0.78)',offset:0.74},
+{left:targetX+'px',top:(dropY-28)+'px',transform:'translate(-50%,-50%) scale(1.16,1.2)',offset:0.87},
+{left:targetX+'px',top:dropY+'px',transform:'translate(-50%,-50%) scale(1.48)'}
+],{duration:fast?520:880,delay:k*(fast?35:65),easing:'cubic-bezier(0.28,0.04,0.68,0.96)',fill:'forwards'})}catch{}
+});
+const shatterAt=(fast?520:880)+Math.max(0,winCount-1)*(fast?35:65)+40;
+activeLotteryTimers.push(setTimeout(()=>{
+if(lbl)lbl.textContent='Раскалывается!';
+try{playGlassShatterSound()}catch{}
+try{triggerHaptic('success')}catch{}
+pickedIdxs.forEach((oidx,k)=>{
+const orb=orbs[oidx];
+const targetX=winCount===1?cx:Math.max(40,Math.min(chW-40,chW*0.18+((chW*0.64)/(Math.max(1,winCount-1)))*k));
+orb.style.opacity='0';
+try{spawnGlassShatter(chamber,targetX,dropY)}catch{}
+});
+activeLotteryTimers.push(setTimeout(()=>{
+try{showLotteryRevealOverlay(isCoin?wonItems:wonItems.map(x=>getBrainrotById(x.id)||x),isCoin)}catch{}
+try{onDone?.()}catch{}
+resetChamber();
+},fast?280:460));
+},shatterAt));
+};
+const stepVortex=()=>{
+if(vortexDone)return;
+const elapsed=Math.max(0,performance.now()-startT),p=Math.max(0,Math.min(1,elapsed/vortexDur));
 const speed=Math.sin(p*Math.PI)*0.11+0.015*(1-p);
 angleBase+=speed;
 const radiusMul=p<0.75?1:(1-(p-0.75)*0.45);
@@ -1824,57 +1886,16 @@ if(tickStep!==lastTickStep){
 lastTickStep=tickStep;
 if(lastLit>=0&&orbs[lastLit])orbs[lastLit].classList.remove('scan-lit');
 const litIdx=(p>0.82)?pickedIdxs[0]:Math.floor(Math.random()*orbs.length);
-orbs[litIdx].classList.add('scan-lit');lastLit=litIdx;
-SoundFX.reelTick(tickStep);triggerHaptic('light');
+if(orbs[litIdx])orbs[litIdx].classList.add('scan-lit');lastLit=litIdx;
+try{SoundFX.reelTick(tickStep)}catch{}
+try{triggerHaptic('light')}catch{}
 if(p>0.72&&lbl)lbl.textContent='Захват шара...';
 }
-if(p<1){requestAnimationFrame(stepVortex);return}
-if(lastLit>=0&&orbs[lastLit])orbs[lastLit].classList.remove('scan-lit');
-if(lbl)lbl.textContent=winCount>1?'Шары зафиксированы!':'Шар зафиксирован!';
-SoundFX.click(1080,.04,.09);triggerHaptic('medium');
-orbs.forEach((o,i)=>{if(!pickedIdxs.includes(i)){o.classList.add('dimmed');o.classList.remove('user-picked')}});
-const dropY=chH-46;
-pickedIdxs.forEach((oidx,k)=>{
-const orb=orbs[oidx],item=wonItems[k]||wonItems[0];
-orb.classList.remove('dimmed','user-picked');orb.classList.add('falling-winner');
-const img=orb.querySelector('img');
-if(img&&!isCoin){const b=(item&&getBrainrotById(item.id))||item||pool[0];if(b?.img){img.src=sanitizeUrl(b.img);img.alt=b.name||''}}
-const curX=orb.offsetLeft,curY=orb.offsetTop;
-const targetX=winCount===1?cx:Math.max(40,Math.min(chW-40,chW*0.18+((chW*0.64)/(Math.max(1,winCount-1)))*k));
-orb.style.left=targetX+'px';orb.style.top=dropY+'px';
-orb.animate([
-{left:curX+'px',top:curY+'px',transform:'translate(-50%,-50%) scale(1.18)'},
-{left:targetX+'px',top:(cy-52)+'px',transform:'translate(-50%,-50%) scale(1.42)',offset:0.28},
-{left:targetX+'px',top:(dropY-4)+'px',transform:'translate(-50%,-50%) scale(1.36,0.78)',offset:0.74},
-{left:targetX+'px',top:(dropY-28)+'px',transform:'translate(-50%,-50%) scale(1.16,1.2)',offset:0.87},
-{left:targetX+'px',top:dropY+'px',transform:'translate(-50%,-50%) scale(1.48)'}
-],{duration:fast?520:880,delay:k*(fast?35:65),easing:'cubic-bezier(0.28,0.04,0.68,0.96)',fill:'forwards'});
-});
-const shatterAt=(fast?520:880)+Math.max(0,winCount-1)*(fast?35:65)+40;
-setTimeout(()=>{
-if(lbl)lbl.textContent='Раскалывается!';
-playGlassShatterSound();triggerHaptic('success');
-pickedIdxs.forEach((oidx,k)=>{
-const orb=orbs[oidx];
-const targetX=winCount===1?cx:Math.max(40,Math.min(chW-40,chW*0.18+((chW*0.64)/(Math.max(1,winCount-1)))*k));
-orb.style.opacity='0';
-spawnGlassShatter(chamber,targetX,dropY);
-});
-setTimeout(()=>{
-showLotteryRevealOverlay(isCoin?wonItems:wonItems.map(x=>getBrainrotById(x.id)||x),isCoin);
-onDone?.();
-chamber.classList.remove('energized','vortex-active','shaking');
-orbs.forEach((o,i)=>{
-const[hx,hy]=homeCoords[i];
-o.classList.remove('dimmed','falling-winner','user-picked');o.style.opacity='';
-o.style.left=hx+'%';o.style.top=hy+'%';o.style.zIndex='';o.style.transform='';
-});
-lotteryPickedOrbIdx=null;
-if(lbl)lbl.textContent='Нажми на шар или жми «Открыть»';
-},fast?280:460);
-},shatterAt);
+if(p<1){activeVortexRaf=requestAnimationFrame(stepVortex);return}
+finishVortex();
 };
-requestAnimationFrame(stepVortex);
+activeVortexRaf=requestAnimationFrame(stepVortex);
+activeLotteryTimers.push(setTimeout(finishVortex,vortexDur+220));
 }
 async function shareTgCaseMessage(){
 const shareUrl=`https://t.me/share/url?url=${encodeURIComponent('https://t.me/BrainrotAero')}&text=${encodeURIComponent('Привет, нашел кейсы по Steal a Brainrot\nЗаходи тоже!')}`;
