@@ -1034,15 +1034,25 @@ button,input,textarea,select{
 .case-roulette-box.compact .roulette-slot img{width:38px;height:38px}
 .roulette-slot-name{font-size:8.5px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:90px}
 .roulette-slot-price{font-size:9px;font-weight:700;color:#E9D5FF}
-.lottery-chamber{position:relative;width:100%;height:300px;overflow:hidden;border-radius:28px;background:radial-gradient(ellipse at 50% 0%,rgba(196,181,253,0.18),transparent 54%),radial-gradient(circle at 50% 100%,rgba(124,58,237,0.22),transparent 58%),linear-gradient(175deg,rgba(26,15,48,0.86),rgba(10,6,20,0.96));border:1.5px solid rgba(216,198,255,0.34);box-shadow:inset 0 1px 0 rgba(255,255,255,0.28),inset 0 -24px 48px rgba(109,40,217,0.18),0 20px 50px rgba(0,0,0,0.55);backdrop-filter:blur(22px)}
-.lottery-chamber::before{content:'';position:absolute;top:0;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.75),transparent);pointer-events:none;z-index:6}
-.lottery-chamber::after{content:'';position:absolute;bottom:0;left:0;right:0;height:44px;background:linear-gradient(180deg,transparent,rgba(139,92,246,0.18));border-top:1px solid rgba(196,181,253,0.12);pointer-events:none;z-index:2}
-.lottery-stage-label{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:8;padding:4px 12px;border-radius:999px;background:rgba(16,10,28,0.72);border:1px solid rgba(196,181,253,0.26);font-size:10px;font-weight:700;color:#E9D5FF;letter-spacing:.03em;pointer-events:none;white-space:nowrap}
-.lottery-orb-field{position:absolute;inset:0;z-index:3;pointer-events:none}
-.glass-orb{position:absolute;width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 30% 24%,rgba(255,255,255,0.55) 0%,rgba(233,213,255,0.20) 24%,rgba(124,58,237,0.16) 66%,rgba(25,12,48,0.48) 100%);border:1.5px solid rgba(243,232,255,0.55);box-shadow:inset 0 2px 8px rgba(255,255,255,0.55),inset 0 -8px 14px rgba(139,92,246,0.34),0 8px 22px rgba(0,0,0,0.46),0 0 14px rgba(168,85,247,0.18);transform:translate(-50%,-50%);transition:box-shadow .18s,border-color .18s,filter .18s;will-change:transform,opacity}
-.glass-orb::before{content:'';position:absolute;top:8px;left:12px;width:16px;height:9px;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,0.92),rgba(255,255,255,0.12));transform:rotate(-28deg);pointer-events:none;z-index:3}
-.glass-orb::after{content:'';position:absolute;bottom:7px;right:12px;width:7px;height:5px;border-radius:50%;background:rgba(233,213,255,0.65);pointer-events:none;z-index:3}
-.glass-orb img{width:38px;height:38px;object-fit:contain;position:relative;z-index:2;filter:drop-shadow(0 3px 6px rgba(0,0,0,0.45));pointer-events:none}
+.lottery-chamber{position:relative;width:100%;height:330px;overflow:hidden;border-radius:30px;background:radial-gradient(ellipse at 50% 0%,rgba(216,180,254,0.24),transparent 54%),radial-gradient(circle at 50% 100%,rgba(124,58,237,0.28),transparent 60%),linear-gradient(175deg,rgba(28,16,52,0.9),rgba(9,5,18,0.97));border:1.5px solid rgba(226,210,255,0.38);box-shadow:inset 0 1px 0 rgba(255,255,255,0.34),inset 0 -28px 56px rgba(109,40,217,0.22),0 24px 60px rgba(0,0,0,0.6);backdrop-filter:blur(26px);transition:box-shadow .3s}
+.lottery-chamber.energized{box-shadow:inset 0 1px 0 rgba(255,255,255,0.5),inset 0 0 60px rgba(168,85,247,0.35),0 24px 64px rgba(124,58,237,0.42)}
+.lottery-chamber.shaking{animation:chamberShake .34s cubic-bezier(0.36,0.07,0.19,0.97) both}
+@keyframes chamberShake{10%,90%{transform:translate3d(-2px,1px,0)}20%,80%{transform:translate3d(3px,-2px,0)}30%,50%,70%{transform:translate3d(-4px,2px,0)}40%,60%{transform:translate3d(4px,-1px,0)}}
+.lottery-chamber::before{content:'';position:absolute;top:0;left:10%;right:10%;height:1.5px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.88),transparent);pointer-events:none;z-index:7}
+.lottery-chamber::after{content:'';position:absolute;bottom:0;left:0;right:0;height:52px;background:linear-gradient(180deg,transparent,rgba(168,85,247,0.24));border-top:1px solid rgba(216,198,255,0.16);pointer-events:none;z-index:2}
+.lottery-vortex-glow{position:absolute;left:50%;top:50%;width:210px;height:210px;border-radius:50%;transform:translate(-50%,-50%) scale(0.6);background:conic-gradient(from 0deg,rgba(196,181,253,0),rgba(196,181,253,0.42),rgba(103,232,249,0.28),rgba(244,114,182,0.24),rgba(196,181,253,0));filter:blur(18px);opacity:0;pointer-events:none;z-index:1;transition:opacity .35s,transform .45s}
+.lottery-chamber.energized .lottery-vortex-glow{opacity:1;transform:translate(-50%,-50%) scale(1.15);animation:vortexSpin 1.3s linear infinite}
+@keyframes vortexSpin{to{transform:translate(-50%,-50%) scale(1.15) rotate(360deg)}}
+.lottery-spotlight{position:absolute;top:-20px;left:50%;width:130px;height:360px;transform:translateX(-50%) rotate(0deg);transform-origin:50% 0%;background:linear-gradient(180deg,rgba(255,255,255,0.26) 0%,rgba(216,180,254,0.14) 55%,transparent 100%);clip-path:polygon(40% 0%,60% 0%,100% 100%,0% 100%);filter:blur(6px);opacity:0;pointer-events:none;z-index:2;transition:opacity .3s}
+.lottery-chamber.energized .lottery-spotlight{opacity:1}
+.lottery-stage-label{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:9;padding:5px 14px;border-radius:999px;background:rgba(16,10,28,0.78);border:1px solid rgba(216,198,255,0.32);font-size:10px;font-weight:700;color:#F3E8FF;letter-spacing:.03em;pointer-events:none;white-space:nowrap;backdrop-filter:blur(12px)}
+.lottery-orb-field{position:absolute;inset:0;z-index:4;pointer-events:auto}
+.glass-orb{position:absolute;width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 30% 24%,rgba(255,255,255,0.62) 0%,rgba(233,213,255,0.22) 24%,rgba(124,58,237,0.18) 66%,rgba(22,10,44,0.52) 100%);border:1.5px solid rgba(243,232,255,0.58);box-shadow:inset 0 2px 9px rgba(255,255,255,0.6),inset 0 -8px 14px rgba(139,92,246,0.38),0 10px 24px rgba(0,0,0,0.48),0 0 14px rgba(168,85,247,0.22);transform:translate(-50%,-50%);cursor:pointer;transition:box-shadow .2s,border-color .2s,filter .2s;will-change:transform,left,top,opacity}
+.glass-orb::before{content:'';position:absolute;top:8px;left:12px;width:16px;height:9px;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,0.95),rgba(255,255,255,0.14));transform:rotate(-28deg);pointer-events:none;z-index:3}
+.glass-orb::after{content:'';position:absolute;bottom:7px;right:12px;width:7px;height:5px;border-radius:50%;background:rgba(233,213,255,0.7);pointer-events:none;z-index:3}
+.glass-orb:hover{z-index:10;border-color:#FFFFFF;box-shadow:inset 0 2px 12px rgba(255,255,255,0.8),0 0 24px rgba(216,180,254,0.85),0 12px 26px rgba(0,0,0,0.55);filter:brightness(1.15)}
+.glass-orb.user-picked{z-index:11;border-color:#FDE047;box-shadow:inset 0 2px 12px rgba(255,255,255,0.85),0 0 0 3px rgba(253,224,71,0.38),0 0 26px rgba(253,224,71,0.75)}
+.glass-orb img{width:38px;height:38px;object-fit:contain;position:relative;z-index:2;filter:drop-shadow(0 3px 6px rgba(0,0,0,0.48));pointer-events:none}
 .glass-orb.orb-sm{width:52px;height:52px}
 .glass-orb.orb-sm img{width:31px;height:31px}
 .glass-orb.orb-float-0{animation:orbFloatA 4.2s ease-in-out infinite}
@@ -1051,33 +1061,43 @@ button,input,textarea,select{
 @keyframes orbFloatA{0%,100%{transform:translate(-50%,-50%) translateY(0px) rotate(0deg)}50%{transform:translate(-50%,-50%) translateY(-9px) rotate(3deg)}}
 @keyframes orbFloatB{0%,100%{transform:translate(-50%,-50%) translateY(3px) rotate(-2deg)}50%{transform:translate(-50%,-50%) translateY(-7px) rotate(2deg)}}
 @keyframes orbFloatC{0%,100%{transform:translate(-50%,-50%) translateY(-3px) rotate(2deg)}50%{transform:translate(-50%,-50%) translateY(7px) rotate(-3deg)}}
-.lottery-chamber.mixing .glass-orb{animation:orbMix .36s ease-in-out infinite alternate}
-@keyframes orbMix{0%{transform:translate(-50%,-50%) translate(-4px,-8px) scale(0.96)}100%{transform:translate(-50%,-50%) translate(4px,8px) scale(1.03)}}
-.glass-orb.scan-lit{border-color:#FFFFFF;box-shadow:inset 0 2px 12px rgba(255,255,255,0.85),0 0 26px rgba(216,180,254,0.95),0 0 42px rgba(139,92,246,0.75);filter:brightness(1.2)}
-.glass-orb.falling-winner{animation:none !important;z-index:12;border-color:#FFFFFF;box-shadow:inset 0 2px 14px rgba(255,255,255,0.95),0 0 34px rgba(233,213,255,1),0 0 60px rgba(139,92,246,0.9)}
-.glass-orb.dimmed{opacity:0.24;filter:blur(1px);transition:opacity .35s,filter .35s}
-.lottery-crack-svg{position:absolute;inset:0;width:100%;height:100%;z-index:15;pointer-events:none}
-.glass-shard{position:absolute;z-index:16;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,0.95),rgba(216,180,254,0.72),rgba(124,58,237,0.45));border:1px solid rgba(255,255,255,0.85);box-shadow:0 0 10px rgba(233,213,255,0.8);clip-path:polygon(50% 0%,100% 38%,76% 100%,14% 88%,0% 30%);will-change:transform,opacity}
-.shatter-ring{position:absolute;width:24px;height:24px;border-radius:50%;border:2.5px solid rgba(255,255,255,0.95);box-shadow:0 0 22px rgba(196,181,253,0.9);transform:translate(-50%,-50%) scale(0.4);opacity:1;pointer-events:none;z-index:14;animation:ringExpand .55s cubic-bezier(0.16,1,0.3,1) forwards}
-@keyframes ringExpand{to{transform:translate(-50%,-50%) scale(5.2);opacity:0}}
-.lottery-reveal-overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(8,4,16,0.78);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);animation:revealFadeIn .26s ease both}
+.lottery-chamber.vortex-active .glass-orb{animation:none !important;pointer-events:none}
+.glass-orb.scan-lit{z-index:14;border-color:#FFFFFF;box-shadow:inset 0 2px 14px rgba(255,255,255,0.95),0 0 30px rgba(233,213,255,1),0 0 48px rgba(139,92,246,0.9);filter:brightness(1.28)}
+.glass-orb.falling-winner{animation:none !important;z-index:16;border-color:#FFFFFF;box-shadow:inset 0 2px 16px rgba(255,255,255,1),0 0 40px rgba(233,213,255,1),0 0 72px rgba(139,92,246,0.95);filter:brightness(1.18)}
+.glass-orb.dimmed{opacity:0.18;filter:blur(1.5px);transition:opacity .38s,filter .38s}
+.lottery-flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 82%,rgba(255,255,255,0.9),rgba(216,180,254,0.45) 35%,transparent 70%);pointer-events:none;z-index:17;opacity:0;animation:flashBang .42s ease-out forwards}
+@keyframes flashBang{0%{opacity:0.95}100%{opacity:0}}
+.lottery-crack-svg{position:absolute;inset:0;width:100%;height:100%;z-index:18;pointer-events:none}
+.glass-shard{position:absolute;z-index:19;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,0.98),rgba(216,180,254,0.78),rgba(124,58,237,0.5));border:1px solid rgba(255,255,255,0.92);box-shadow:0 0 12px rgba(233,213,255,0.9);clip-path:polygon(50% 0%,100% 38%,76% 100%,14% 88%,0% 30%);will-change:transform,opacity}
+.glass-spark{position:absolute;width:5px;height:5px;border-radius:50%;background:#FFFFFF;box-shadow:0 0 10px #FFFFFF,0 0 18px #D8B4FE;pointer-events:none;z-index:19;will-change:transform,opacity}
+.shatter-ring{position:absolute;width:24px;height:24px;border-radius:50%;border:2.5px solid rgba(255,255,255,0.96);box-shadow:0 0 26px rgba(216,180,254,0.95);transform:translate(-50%,-50%) scale(0.35);opacity:1;pointer-events:none;z-index:15;animation:ringExpand .62s cubic-bezier(0.16,1,0.3,1) forwards}
+@keyframes ringExpand{to{transform:translate(-50%,-50%) scale(6);opacity:0}}
+.lottery-reveal-overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(8,4,16,0.82);backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);animation:revealFadeIn .26s ease both}
 @keyframes revealFadeIn{from{opacity:0}to{opacity:1}}
-.lottery-reveal-card{position:relative;width:100%;max-width:440px;max-height:86vh;overflow-y:auto;padding:26px 20px 22px;border-radius:30px;background:radial-gradient(circle at 50% 18%,rgba(168,85,247,0.34),transparent 62%),linear-gradient(165deg,rgba(40,24,72,0.92),rgba(14,8,28,0.96));border:1.5px solid rgba(233,213,255,0.44);box-shadow:0 28px 80px rgba(0,0,0,0.75),inset 0 1px 0 rgba(255,255,255,0.36);text-align:center;animation:revealPopIn .48s cubic-bezier(0.18,1.25,0.34,1) both}
-@keyframes revealPopIn{0%{opacity:0;transform:scale(0.35) translateY(70px)}100%{opacity:1;transform:scale(1) translateY(0)}}
-.lottery-reveal-title{font-size:12px;font-weight:700;color:#D8B4FE;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
-.lottery-reveal-hero{position:relative;width:168px;height:168px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center}
-.lottery-reveal-hero::before{content:'';position:absolute;inset:-14px;border-radius:50%;background:radial-gradient(circle,rgba(216,180,254,0.62) 0%,rgba(139,92,246,0.28) 45%,transparent 72%);filter:blur(10px);animation:orbFloatA 3s ease-in-out infinite}
-.lottery-reveal-hero img{position:relative;z-index:2;width:152px;height:152px;object-fit:contain;filter:drop-shadow(0 16px 32px rgba(0,0,0,0.65));animation:heroBounce .6s cubic-bezier(0.18,1.4,0.34,1) both}
-@keyframes heroBounce{0%{transform:scale(0.2) translateY(50px) rotate(-8deg)}100%{transform:scale(1) translateY(0) rotate(0deg)}}
-.lottery-reveal-name{font-size:20px;font-weight:800;color:#FFFFFF;letter-spacing:-0.02em;margin-bottom:6px}
-.lottery-reveal-price{display:inline-flex;align-items:center;gap:6px;padding:7px 16px;border-radius:999px;background:rgba(16,10,28,0.8);border:1px solid rgba(216,198,255,0.42);font-size:14px;font-weight:800;color:#F3E8FF;margin-bottom:18px}
-.lottery-reveal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:10px;margin:10px 0 18px}
+.lottery-reveal-card{position:relative;overflow:hidden;width:100%;max-width:440px;max-height:86vh;overflow-y:auto;padding:28px 20px 22px;border-radius:30px;background:radial-gradient(circle at 50% 18%,rgba(168,85,247,0.38),transparent 62%),linear-gradient(165deg,rgba(40,24,72,0.94),rgba(12,7,24,0.97));border:1.5px solid rgba(233,213,255,0.46);box-shadow:0 30px 90px rgba(0,0,0,0.8),inset 0 1px 0 rgba(255,255,255,0.38);text-align:center;animation:revealPopIn .48s cubic-bezier(0.18,1.25,0.34,1) both}
+.lottery-reveal-card.tier-legend{border-color:rgba(253,224,71,0.72);background:radial-gradient(circle at 50% 18%,rgba(250,204,21,0.30),transparent 62%),linear-gradient(165deg,rgba(54,36,20,0.94),rgba(14,8,28,0.97));box-shadow:0 30px 90px rgba(250,204,21,0.28),inset 0 1px 0 rgba(255,255,255,0.4)}
+.lottery-reveal-card.tier-epic{border-color:rgba(216,180,254,0.78);box-shadow:0 30px 90px rgba(168,85,247,0.42),inset 0 1px 0 rgba(255,255,255,0.4)}
+@keyframes revealPopIn{0%{opacity:0;transform:scale(0.32) translateY(72px)}100%{opacity:1;transform:scale(1) translateY(0)}}
+.lottery-reveal-rays{position:absolute;top:92px;left:50%;width:320px;height:320px;transform:translate(-50%,-50%);background:repeating-conic-gradient(from 0deg,rgba(255,255,255,0.09) 0deg 12deg,transparent 12deg 28deg);border-radius:50%;mask-image:radial-gradient(circle,rgba(0,0,0,0.9) 0%,transparent 70%);-webkit-mask-image:radial-gradient(circle,rgba(0,0,0,0.9) 0%,transparent 70%);animation:raysRotate 14s linear infinite;pointer-events:none;z-index:0}
+@keyframes raysRotate{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.lottery-reveal-title{position:relative;z-index:2;font-size:12px;font-weight:700;color:#D8B4FE;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+.lottery-reveal-card.tier-legend .lottery-reveal-title{color:#FDE047}
+.lottery-reveal-hero{position:relative;z-index:2;width:172px;height:172px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center}
+.lottery-reveal-hero::before{content:'';position:absolute;inset:-14px;border-radius:50%;background:radial-gradient(circle,rgba(216,180,254,0.68) 0%,rgba(139,92,246,0.3) 45%,transparent 72%);filter:blur(10px);animation:orbFloatA 3s ease-in-out infinite}
+.lottery-reveal-card.tier-legend .lottery-reveal-hero::before{background:radial-gradient(circle,rgba(253,224,71,0.62) 0%,rgba(245,158,11,0.28) 45%,transparent 72%)}
+.lottery-reveal-hero img{position:relative;z-index:2;width:154px;height:154px;object-fit:contain;filter:drop-shadow(0 18px 34px rgba(0,0,0,0.68));animation:heroBounce .62s cubic-bezier(0.18,1.42,0.34,1) both}
+@keyframes heroBounce{0%{transform:scale(0.18) translateY(58px) rotate(-10deg)}100%{transform:scale(1) translateY(0) rotate(0deg)}}
+.lottery-reveal-name{position:relative;z-index:2;font-size:20px;font-weight:800;color:#FFFFFF;letter-spacing:-0.02em;margin-bottom:6px}
+.lottery-reveal-price{position:relative;z-index:2;display:inline-flex;align-items:center;gap:6px;padding:7px 16px;border-radius:999px;background:rgba(16,10,28,0.82);border:1px solid rgba(216,198,255,0.44);font-size:14px;font-weight:800;color:#F3E8FF;margin-bottom:18px}
+.lottery-reveal-grid{position:relative;z-index:2;display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:10px;margin:10px 0 18px}
 .lottery-reveal-item{padding:12px 8px;border-radius:18px;background:rgba(255,255,255,0.06);border:1px solid rgba(216,198,255,0.28);display:flex;flex-direction:column;align-items:center;gap:5px;animation:revealPopIn .45s cubic-bezier(0.18,1.25,0.34,1) both}
 .lottery-reveal-item img{width:64px;height:64px;object-fit:contain;filter:drop-shadow(0 6px 12px rgba(0,0,0,0.5))}
 .lottery-reveal-item-name{font-size:10px;font-weight:700;color:#fff;line-height:1.2}
 .lottery-reveal-item-price{font-size:11px;font-weight:800;color:#E9D5FF}
-.lottery-reveal-cta{width:100%;padding:14px 20px;border-radius:16px;border:1px solid rgba(233,213,255,0.5);background:linear-gradient(180deg,#BC9EFF 0%,#814AF8 100%);color:#fff;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 12px 28px rgba(124,58,237,0.5),inset 0 1px 0 rgba(255,255,255,0.4)}
-.lottery-reveal-cta:hover{filter:brightness(1.08)}
+.lottery-reveal-actions{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lottery-reveal-cta{width:100%;padding:14px 16px;border-radius:16px;border:1px solid rgba(233,213,255,0.5);background:linear-gradient(180deg,#BC9EFF 0%,#814AF8 100%);color:#fff;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 12px 28px rgba(124,58,237,0.5),inset 0 1px 0 rgba(255,255,255,0.4)}
+.lottery-reveal-cta.secondary{background:rgba(255,255,255,0.08);border-color:rgba(216,198,255,0.3);box-shadow:none}
+.lottery-reveal-cta:hover{filter:brightness(1.09)}
 
 .case-controls-stack{display:flex;flex-direction:column;gap:9px;max-width:460px;width:100%;margin:0 auto}
 .case-seg-row{display:grid;grid-template-columns:1fr 1fr;gap:7px}
@@ -1706,98 +1726,155 @@ function setCaseSpeed(s){if(appState.isCaseOpening)return;SoundFX.click(700,.02,
 function setCaseMult(m){if(appState.isCaseOpening)return;SoundFX.click(740,.02,.05);appState.caseOpenMult=m;renderCaseOpenerView()}
 const LOTTERY_ORB_SLOTS=[[14,32],[28,24],[44,30],[60,23],[76,30],[88,42],[20,52],[36,48],[52,50],[68,46],[82,58],[12,68],[28,70],[45,71],[62,69],[78,72],[38,26],[64,62]];
 function playGlassShatterSound(){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;const ctx=SoundFX.ctx||(SoundFX.ctx=new AC());if(ctx.state==='suspended')ctx.resume().catch(()=>{});const now=ctx.currentTime;const len=Math.floor(ctx.sampleRate*0.24),buf=ctx.createBuffer(1,len,ctx.sampleRate),data=buf.getChannelData(0);for(let i=0;i<len;i++){data[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}const src=ctx.createBufferSource();src.buffer=buf;const hp=ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=2200;const ng=ctx.createGain();ng.gain.setValueAtTime(0.24,now);ng.gain.exponentialRampToValueAtTime(0.001,now+0.24);src.connect(hp);hp.connect(ng);ng.connect(ctx.destination);src.start(now);[2400,3200,4150,5100].forEach((freq,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.setValueAtTime(freq+Math.random()*250,now+i*0.025);o.frequency.exponentialRampToValueAtTime(freq*0.65,now+0.22+i*0.03);g.gain.setValueAtTime(0.07,now+i*0.025);g.gain.exponentialRampToValueAtTime(0.0008,now+0.24+i*0.03);o.connect(g);g.connect(ctx.destination);o.start(now+i*0.025);o.stop(now+0.26+i*0.03)})}catch{}}
+let lotteryPickedOrbIdx=null;
+function pickLuckyOrb(idx,el){
+if(appState.isCaseOpening)return;
+const chamber=el?.closest('.lottery-chamber');if(!chamber)return;
+SoundFX.click(940,.018,.04);triggerHaptic('light');
+chamber.querySelectorAll('.glass-orb.user-picked').forEach(o=>o.classList.remove('user-picked'));
+if(lotteryPickedOrbIdx===idx){lotteryPickedOrbIdx=null;const l=chamber.querySelector('.lottery-stage-label');if(l)l.textContent='Нажми на шар или жми «Открыть»';return}
+lotteryPickedOrbIdx=idx;el.classList.add('user-picked');
+const l=chamber.querySelector('.lottery-stage-label');if(l)l.textContent=`Выбран шар #${idx+1} — жми «Открыть»`;
+}
 function buildLotteryOrbsHtml(pool,isCoin=false){
+lotteryPickedOrbIdx=null;
 const sc=escapeHtml(sanitizeUrl(COIN_IMG));
-if(isCoin){return LOTTERY_ORB_SLOTS.slice(0,14).map(([x,y],i)=>`<div class="glass-orb orb-sm orb-float-${i%3}" data-oidx="${i}" style="left:${x}%;top:${y}%;animation-delay:${-(i*0.37).toFixed(2)}s"><img src="${sc}" alt="Монета"></div>`).join('')}
+if(isCoin){return LOTTERY_ORB_SLOTS.slice(0,14).map(([x,y],i)=>`<div class="glass-orb orb-sm orb-float-${i%3}" data-oidx="${i}" onclick="pickLuckyOrb(${i},this)" style="left:${x}%;top:${y}%;animation-delay:${-(i*0.37).toFixed(2)}s"><img src="${sc}" alt="Монета"></div>`).join('')}
 if(!pool?.length)return'';
 const count=Math.min(LOTTERY_ORB_SLOTS.length,Math.max(12,pool.length));
-return Array.from({length:count},(_,i)=>{const[x,y]=LOTTERY_ORB_SLOTS[i%LOTTERY_ORB_SLOTS.length],b=pool[i%pool.length],sm=i%3===1?'orb-sm':'';return`<div class="glass-orb ${sm} orb-float-${i%3}" data-oidx="${i}" style="left:${x}%;top:${y}%;animation-delay:${-(i*0.41).toFixed(2)}s"><img src="${escapeHtml(sanitizeUrl(b.img))}" alt="${escapeHtml(b.name)}"></div>`}).join('');
+return Array.from({length:count},(_,i)=>{const[x,y]=LOTTERY_ORB_SLOTS[i%LOTTERY_ORB_SLOTS.length],b=pool[i%pool.length],sm=i%3===1?'orb-sm':'';return`<div class="glass-orb ${sm} orb-float-${i%3}" data-oidx="${i}" title="${escapeHtml(b.name)}" onclick="pickLuckyOrb(${i},this)" style="left:${x}%;top:${y}%;animation-delay:${-(i*0.41).toFixed(2)}s"><img src="${escapeHtml(sanitizeUrl(b.img))}" alt="${escapeHtml(b.name)}"></div>`}).join('');
 }
 function spawnGlassShatter(chamber,cx,cy){
 if(!chamber)return;
-const ring=document.createElement('div');ring.className='shatter-ring';ring.style.left=cx+'px';ring.style.top=cy+'px';chamber.appendChild(ring);setTimeout(()=>ring.remove(),600);
-const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('class','lottery-crack-svg');svg.innerHTML=`<g stroke="rgba(255,255,255,0.92)" stroke-width="1.8" stroke-linecap="round"><line x1="${cx}" y1="${cy}" x2="${cx-34}" y2="${cy-26}"/><line x1="${cx}" y1="${cy}" x2="${cx+36}" y2="${cy-20}"/><line x1="${cx}" y1="${cy}" x2="${cx-26}" y2="${cy+28}"/><line x1="${cx}" y1="${cy}" x2="${cx+30}" y2="${cy+24}"/><line x1="${cx}" y1="${cy}" x2="${cx+4}" y2="${cy-40}"/></g>`;chamber.appendChild(svg);setTimeout(()=>svg.remove(),320);
-for(let i=0;i<16;i++){
-const sh=document.createElement('div');sh.className='glass-shard';const sz=6+Math.random()*11;sh.style.width=sz+'px';sh.style.height=(sz*1.25)+'px';sh.style.left=cx+'px';sh.style.top=cy+'px';
-const ang=(Math.PI*2*i)/16+(Math.random()-0.5)*0.4,dist=48+Math.random()*105,dx=Math.cos(ang)*dist,dy=Math.sin(ang)*dist-34,rot=(Math.random()-0.5)*680;
+chamber.classList.remove('shaking');void chamber.offsetWidth;chamber.classList.add('shaking');
+const fl=document.createElement('div');fl.className='lottery-flash';chamber.appendChild(fl);setTimeout(()=>fl.remove(),440);
+[0,110].forEach(delay=>setTimeout(()=>{const ring=document.createElement('div');ring.className='shatter-ring';ring.style.left=cx+'px';ring.style.top=cy+'px';chamber.appendChild(ring);setTimeout(()=>ring.remove(),650)},delay));
+const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('class','lottery-crack-svg');
+svg.innerHTML=`<g stroke="rgba(255,255,255,0.96)" stroke-width="2" stroke-linecap="round"><path d="M${cx} ${cy} L${cx-20} ${cy-18} L${cx-46} ${cy-30}" fill="none"/><path d="M${cx} ${cy} L${cx+24} ${cy-16} L${cx+52} ${cy-28}" fill="none"/><path d="M${cx} ${cy} L${cx-22} ${cy+18} L${cx-40} ${cy+42}" fill="none"/><path d="M${cx} ${cy} L${cx+20} ${cy+22} L${cx+46} ${cy+38}" fill="none"/><path d="M${cx} ${cy} L${cx+4} ${cy-28} L${cx-6} ${cy-54}" fill="none"/><path d="M${cx-20} ${cy-18} L${cx-36} ${cy+2}" fill="none"/><path d="M${cx+24} ${cy-16} L${cx+44} ${cy+8}" fill="none"/></g>`;
+chamber.appendChild(svg);setTimeout(()=>svg.remove(),380);
+for(let i=0;i<24;i++){
+const sh=document.createElement('div');sh.className='glass-shard';const sz=5+Math.random()*13;sh.style.width=sz+'px';sh.style.height=(sz*1.3)+'px';sh.style.left=cx+'px';sh.style.top=cy+'px';
+const ang=(Math.PI*2*i)/24+(Math.random()-0.5)*0.35,dist=58+Math.random()*135,dx=Math.cos(ang)*dist,dy=Math.sin(ang)*dist-46,rot=(Math.random()-0.5)*860;
 chamber.appendChild(sh);
-sh.animate([{transform:'translate(-50%,-50%) scale(1) rotate(0deg)',opacity:1},{transform:`translate(calc(-50% + ${dx.toFixed(1)}px),calc(-50% + ${dy.toFixed(1)}px)) scale(0.45) rotate(${rot.toFixed(0)}deg)`,opacity:0}],{duration:520+Math.random()*240,easing:'cubic-bezier(0.16,1,0.3,1)',fill:'forwards'}).onfinish=()=>sh.remove();
+sh.animate([{transform:'translate(-50%,-50%) scale(1) rotate(0deg)',opacity:1},{transform:`translate(calc(-50% + ${(dx*0.65).toFixed(1)}px),calc(-50% + ${(dy*0.75).toFixed(1)}px)) scale(0.85) rotate(${(rot*0.6).toFixed(0)}deg)`,opacity:0.95,offset:0.5},{transform:`translate(calc(-50% + ${dx.toFixed(1)}px),calc(-50% + ${(dy+34).toFixed(1)}px)) scale(0.3) rotate(${rot.toFixed(0)}deg)`,opacity:0}],{duration:560+Math.random()*280,easing:'cubic-bezier(0.16,1,0.3,1)',fill:'forwards'}).onfinish=()=>sh.remove();
+}
+for(let i=0;i<16;i++){
+const sp=document.createElement('div');sp.className='glass-spark';sp.style.left=cx+'px';sp.style.top=cy+'px';
+const ang=Math.random()*Math.PI*2,dist=35+Math.random()*115,dx=Math.cos(ang)*dist,dy=Math.sin(ang)*dist-54;
+chamber.appendChild(sp);
+sp.animate([{transform:'translate(-50%,-50%) scale(1.2)',opacity:1},{transform:`translate(calc(-50% + ${dx.toFixed(1)}px),calc(-50% + ${dy.toFixed(1)}px)) scale(0)`,opacity:0}],{duration:640+Math.random()*320,easing:'cubic-bezier(0.12,0.8,0.24,1)',fill:'forwards'}).onfinish=()=>sp.remove();
 }
 }
 function closeLotteryRevealOverlay(){const ov=$('lottery-reveal-overlay');if(ov)ov.remove()}
 function showLotteryRevealOverlay(items,isCoin=false){
 closeLotteryRevealOverlay();
 const sc=escapeHtml(sanitizeUrl(COIN_IMG));
+const maxPrice=isCoin?0:Math.max(...items.map(x=>Number(x.price)||0));
+const tierCls=!isCoin?(maxPrice>=500?'tier-legend':maxPrice>=150?'tier-epic':''):'';
 const ov=document.createElement('div');ov.className='lottery-reveal-overlay';ov.id='lottery-reveal-overlay';
 ov.onclick=e=>{if(e.target===ov)closeLotteryRevealOverlay()};
+const actionsHtml=isCoin?`<button class="lottery-reveal-cta" onclick="closeLotteryRevealOverlay()">Забрать</button>`:`<div class="lottery-reveal-actions"><button class="lottery-reveal-cta secondary" onclick="closeLotteryRevealOverlay()">Забрать</button><button class="lottery-reveal-cta" onclick="closeLotteryRevealOverlay();setTimeout(()=>spinActiveCase(),120)">Ещё раз</button></div>`;
 if(isCoin){
 const reward=Number(items[0]?.reward)||2;
-ov.innerHTML=`<div class="lottery-reveal-card"><div class="lottery-reveal-title">Бонус из стеклянного шара</div><div class="lottery-reveal-hero"><img src="${sc}" alt="Монеты"></div><div class="lottery-reveal-name">+${reward} монет!</div><div class="lottery-reveal-price"><span class="aero-coin" style="width:16px;height:16px"><img src="${sc}" alt="C"></span><span>Зачислено на баланс</span></div><button class="lottery-reveal-cta" onclick="closeLotteryRevealOverlay()">Забрать</button></div>`;
+ov.innerHTML=`<div class="lottery-reveal-card"><div class="lottery-reveal-rays"></div><div class="lottery-reveal-title">Бонус из стеклянного шара</div><div class="lottery-reveal-hero"><img src="${sc}" alt="Монеты"></div><div class="lottery-reveal-name">+${reward} монет!</div><div class="lottery-reveal-price"><span class="aero-coin" style="width:16px;height:16px"><img src="${sc}" alt="C"></span><span>Зачислено на баланс</span></div>${actionsHtml}</div>`;
 }else if(items.length===1){
 const b=items[0],sf=escapeHtml(sanitizeUrl(b.fallbackImg||''));
-ov.innerHTML=`<div class="lottery-reveal-card"><div class="lottery-reveal-title">Выпало из кейса</div><div class="lottery-reveal-hero"><img src="${escapeHtml(sanitizeUrl(b.img))}" alt="${escapeHtml(b.name)}" onerror="if('${sf}')this.src='${sf}'"></div><div class="lottery-reveal-name">${escapeHtml(b.name)}</div><div class="lottery-reveal-price"><span class="aero-coin" style="width:16px;height:16px"><img src="${sc}" alt="C"></span><span>${Number(b.price)||0}</span></div><button class="lottery-reveal-cta" onclick="closeLotteryRevealOverlay()">Забрать</button></div>`;
+const title=maxPrice>=500?'ЛЕГЕНДАРНЫЙ ДРОП!':maxPrice>=150?'ЭПИЧЕСКИЙ ДРОП!':'Выпало из автомата';
+ov.innerHTML=`<div class="lottery-reveal-card ${tierCls}"><div class="lottery-reveal-rays"></div><div class="lottery-reveal-title">${title}</div><div class="lottery-reveal-hero"><img src="${escapeHtml(sanitizeUrl(b.img))}" alt="${escapeHtml(b.name)}" onerror="if('${sf}')this.src='${sf}'"></div><div class="lottery-reveal-name">${escapeHtml(b.name)}</div><div class="lottery-reveal-price"><span class="aero-coin" style="width:16px;height:16px"><img src="${sc}" alt="C"></span><span>${Number(b.price)||0}</span></div>${actionsHtml}</div>`;
 }else{
 const total=items.reduce((s,x)=>s+(Number(x.price)||0),0);
-ov.innerHTML=`<div class="lottery-reveal-card"><div class="lottery-reveal-title">Выпало: ${items.length} шт.</div><div class="lottery-reveal-grid">${items.map((b,i)=>{const sf=escapeHtml(sanitizeUrl(b.fallbackImg||''));return`<div class="lottery-reveal-item" style="animation-delay:${(i*0.06).toFixed(2)}s"><img src="${escapeHtml(sanitizeUrl(b.img))}" alt="${escapeHtml(b.name)}" onerror="if('${sf}')this.src='${sf}'"><div class="lottery-reveal-item-name">${escapeHtml(b.name)}</div><div class="lottery-reveal-item-price">${Number(b.price)||0} м.</div></div>`}).join('')}</div><div class="lottery-reveal-price"><span class="aero-coin" style="width:15px;height:15px"><img src="${sc}" alt="C"></span><span>Итого: ${total} монет</span></div><button class="lottery-reveal-cta" onclick="closeLotteryRevealOverlay()">Забрать все</button></div>`;
+ov.innerHTML=`<div class="lottery-reveal-card ${tierCls}"><div class="lottery-reveal-rays"></div><div class="lottery-reveal-title">Выпало: ${items.length} шт.</div><div class="lottery-reveal-grid">${items.map((b,i)=>{const sf=escapeHtml(sanitizeUrl(b.fallbackImg||''));return`<div class="lottery-reveal-item" style="animation-delay:${(i*0.05).toFixed(2)}s"><img src="${escapeHtml(sanitizeUrl(b.img))}" alt="${escapeHtml(b.name)}" onerror="if('${sf}')this.src='${sf}'"><div class="lottery-reveal-item-name">${escapeHtml(b.name)}</div><div class="lottery-reveal-item-price">${Number(b.price)||0} м.</div></div>`}).join('')}</div><div class="lottery-reveal-price"><span class="aero-coin" style="width:15px;height:15px"><img src="${sc}" alt="C"></span><span>Итого: ${total} монет</span></div>${actionsHtml}</div>`;
 }
 document.body.appendChild(ov);
 }
 function runLotteryAnimation({chamberId,pool,wonItems,isCoin=false,fast=false,onDone}){
-const chamber=$(chamberId),lbl=chamber?.querySelector('.lottery-stage-label');
+const chamber=$(chamberId),lbl=chamber?.querySelector('.lottery-stage-label'),spot=chamber?.querySelector('.lottery-spotlight');
 if(!chamber||!wonItems?.length){onDone?.();return}
 const orbs=Array.from(chamber.querySelectorAll('.glass-orb'));
 if(!orbs.length){onDone?.();return}
-const mixDur=fast?650:1450,scanInterval=fast?75:110;
-chamber.classList.add('mixing');
-if(lbl)lbl.textContent='Перемешиваем шары...';
-let lastLit=-1;
-const scanTimer=setInterval(()=>{
-if(lastLit>=0&&orbs[lastLit])orbs[lastLit].classList.remove('scan-lit');
-const idx=Math.floor(Math.random()*orbs.length);
-orbs[idx].classList.add('scan-lit');
-lastLit=idx;SoundFX.reelTick(idx);triggerHaptic('light');
-},scanInterval);
-setTimeout(()=>{
-clearInterval(scanTimer);chamber.classList.remove('mixing');
-orbs.forEach(o=>{o.classList.remove('scan-lit');o.classList.add('dimmed')});
+const chW=chamber.clientWidth||360,chH=chamber.clientHeight||330,cx=chW/2,cy=chH*0.50;
+const rx=Math.min(chW*0.37,220),ry=Math.min(chH*0.26,90);
+const vortexDur=fast?950:2200,startT=performance.now();
 const winCount=Math.min(wonItems.length,orbs.length);
 const pickedIdxs=[];
+if(lotteryPickedOrbIdx!==null&&orbs[lotteryPickedOrbIdx])pickedIdxs.push(lotteryPickedOrbIdx);
 while(pickedIdxs.length<winCount){const r=Math.floor(Math.random()*orbs.length);if(!pickedIdxs.includes(r))pickedIdxs.push(r)}
-if(lbl)lbl.textContent=winCount>1?'Шары падают...':'Шар падает...';
-const chW=chamber.clientWidth,chH=chamber.clientHeight,dropY=chH-42;
+chamber.classList.add('energized','vortex-active');
+if(lbl)lbl.textContent='Раскручиваем вихрь...';
+let angleBase=0,lastTickStep=-1,lastLit=-1;
+const homeCoords=orbs.map((o,i)=>LOTTERY_ORB_SLOTS[i%LOTTERY_ORB_SLOTS.length]);
+const stepVortex=now=>{
+const elapsed=now-startT,p=Math.min(1,elapsed/vortexDur);
+const speed=Math.sin(p*Math.PI)*0.11+0.015*(1-p);
+angleBase+=speed;
+const radiusMul=p<0.75?1:(1-(p-0.75)*0.45);
+orbs.forEach((o,i)=>{
+const a=angleBase+(Math.PI*2*i)/orbs.length;
+const x=cx+Math.cos(a)*rx*radiusMul;
+const y=cy+Math.sin(a)*ry*radiusMul;
+const depth=(Math.sin(a)+1)/2;
+const sc=0.72+depth*0.44;
+o.style.left=x+'px';o.style.top=y+'px';
+o.style.zIndex=String(Math.round(3+depth*8));
+o.style.transform=`translate(-50%,-50%) scale(${sc.toFixed(2)})`;
+});
+if(spot){spot.style.transform=`translateX(-50%) rotate(${(Math.sin(elapsed*0.006)*28*(1-p*0.6)).toFixed(1)}deg)`}
+const tickStep=Math.floor(Math.pow(p,0.65)*(fast?8:16));
+if(tickStep!==lastTickStep){
+lastTickStep=tickStep;
+if(lastLit>=0&&orbs[lastLit])orbs[lastLit].classList.remove('scan-lit');
+const litIdx=(p>0.82)?pickedIdxs[0]:Math.floor(Math.random()*orbs.length);
+orbs[litIdx].classList.add('scan-lit');lastLit=litIdx;
+SoundFX.reelTick(tickStep);triggerHaptic('light');
+if(p>0.72&&lbl)lbl.textContent='Захват шара...';
+}
+if(p<1){requestAnimationFrame(stepVortex);return}
+if(lastLit>=0&&orbs[lastLit])orbs[lastLit].classList.remove('scan-lit');
+if(lbl)lbl.textContent=winCount>1?'Шары зафиксированы!':'Шар зафиксирован!';
+SoundFX.click(1080,.04,.09);triggerHaptic('medium');
+orbs.forEach((o,i)=>{if(!pickedIdxs.includes(i)){o.classList.add('dimmed');o.classList.remove('user-picked')}});
+const dropY=chH-46;
 pickedIdxs.forEach((oidx,k)=>{
 const orb=orbs[oidx],item=wonItems[k]||wonItems[0];
-orb.classList.remove('dimmed');orb.classList.add('falling-winner');
+orb.classList.remove('dimmed','user-picked');orb.classList.add('falling-winner');
 const img=orb.querySelector('img');
 if(img&&!isCoin){const b=(item&&getBrainrotById(item.id))||item||pool[0];if(b?.img){img.src=sanitizeUrl(b.img);img.alt=b.name||''}}
 const curX=orb.offsetLeft,curY=orb.offsetTop;
-const targetX=winCount===1?chW/2:Math.max(40,Math.min(chW-40,chW*0.18+((chW*0.64)/(Math.max(1,winCount-1)))*k));
-orb.style.left=targetX+'px';orb.style.top=curY+'px';
+const targetX=winCount===1?cx:Math.max(40,Math.min(chW-40,chW*0.18+((chW*0.64)/(Math.max(1,winCount-1)))*k));
+orb.style.left=targetX+'px';orb.style.top=dropY+'px';
 orb.animate([
-{top:curY+'px',left:curX+'px',transform:'translate(-50%,-50%) scale(1)'},
-{top:(dropY-6)+'px',left:targetX+'px',transform:'translate(-50%,-50%) scale(1.22,0.84)',offset:0.78},
-{top:(dropY-18)+'px',left:targetX+'px',transform:'translate(-50%,-50%) scale(1.06,1.08)',offset:0.9},
-{top:dropY+'px',left:targetX+'px',transform:'translate(-50%,-50%) scale(1.32)'}
-],{duration:fast?420:680,delay:k*(fast?35:70),easing:'cubic-bezier(0.32,0.04,0.68,0.96)',fill:'forwards'});
+{left:curX+'px',top:curY+'px',transform:'translate(-50%,-50%) scale(1.18)'},
+{left:targetX+'px',top:(cy-52)+'px',transform:'translate(-50%,-50%) scale(1.42)',offset:0.28},
+{left:targetX+'px',top:(dropY-4)+'px',transform:'translate(-50%,-50%) scale(1.36,0.78)',offset:0.74},
+{left:targetX+'px',top:(dropY-28)+'px',transform:'translate(-50%,-50%) scale(1.16,1.2)',offset:0.87},
+{left:targetX+'px',top:dropY+'px',transform:'translate(-50%,-50%) scale(1.48)'}
+],{duration:fast?520:880,delay:k*(fast?35:65),easing:'cubic-bezier(0.28,0.04,0.68,0.96)',fill:'forwards'});
 });
-const shatterAt=(fast?420:680)+Math.max(0,winCount-1)*(fast?35:70)+40;
+const shatterAt=(fast?520:880)+Math.max(0,winCount-1)*(fast?35:65)+40;
 setTimeout(()=>{
 if(lbl)lbl.textContent='Раскалывается!';
 playGlassShatterSound();triggerHaptic('success');
 pickedIdxs.forEach((oidx,k)=>{
 const orb=orbs[oidx];
-const targetX=winCount===1?chW/2:Math.max(40,Math.min(chW-40,chW*0.18+((chW*0.64)/(Math.max(1,winCount-1)))*k));
+const targetX=winCount===1?cx:Math.max(40,Math.min(chW-40,chW*0.18+((chW*0.64)/(Math.max(1,winCount-1)))*k));
 orb.style.opacity='0';
 spawnGlassShatter(chamber,targetX,dropY);
 });
 setTimeout(()=>{
 showLotteryRevealOverlay(isCoin?wonItems:wonItems.map(x=>getBrainrotById(x.id)||x),isCoin);
 onDone?.();
-orbs.forEach(o=>{o.classList.remove('dimmed','falling-winner');o.style.opacity=''});
-if(lbl)lbl.textContent='Выбери свой шар';
-},fast?240:380);
+chamber.classList.remove('energized','vortex-active','shaking');
+orbs.forEach((o,i)=>{
+const[hx,hy]=homeCoords[i];
+o.classList.remove('dimmed','falling-winner','user-picked');o.style.opacity='';
+o.style.left=hx+'%';o.style.top=hy+'%';o.style.zIndex='';o.style.transform='';
+});
+lotteryPickedOrbIdx=null;
+if(lbl)lbl.textContent='Нажми на шар или жми «Открыть»';
+},fast?280:460);
 },shatterAt);
-},mixDur);
+};
+requestAnimationFrame(stepVortex);
 }
 async function shareTgCaseMessage(){
 const shareUrl=`https://t.me/share/url?url=${encodeURIComponent('https://t.me/BrainrotAero')}&text=${encodeURIComponent('Привет, нашел кейсы по Steal a Brainrot\nЗаходи тоже!')}`;
@@ -1811,10 +1888,10 @@ if(c.bonusType){
 const isTg=c.bonusType==='tg_channel',la=isTg?appState.tgBonusLastAt:appState.nickBonusLastAt,df=Date.now()-(la||0),cd=!!(la&&df<appState.bonusCooldownMs),rt=cd?formatCooldownRemaining(appState.bonusCooldownMs-df):'',scount=Math.min(3,Number(appState.tgShareCount)||0);
 const shareBlock=isTg&&!cd?`<div style="display:flex;flex-direction:column;gap:7px;max-width:440px;width:100%;margin:0 auto"><div style="padding:10px 12px;border-radius:14px;background:rgba(7,20,38,.92);border:1px solid rgba(59,130,246,.34);font-size:10px;color:#E2E8F0;line-height:1.45;white-space:pre-line;text-align:left">Привет, нашел кейсы по Steal a Brainrot\nЗаходи тоже!\n@BrainrotAero</div><button class="back-cases-btn" style="width:100%;padding:11px;border-color:${scount>=3?'#C4B5FD':'rgba(59,130,246,.5)'};color:${scount>=3?'#C4B5FD':'#fff'}" onclick="shareTgCaseMessage()">${scount>=3?'Готово: переслано (3/3)':`Переслать другу (${scount}/3)`}</button></div>`:'';
 const btnDisabled=cd||(isTg&&scount<3);
-op.innerHTML=`<div class="case-scene-header"><button class="back-cases-btn" onclick="closeCaseScene()">‹ Назад к кейсам</button></div><div class="case-hero-stage" style="padding:20px 14px"><img class="case-hero-img" src="${escapeHtml(sanitizeUrl(c.img))}" alt="${escapeHtml(c.name)}" onerror="this.onerror=null;this.src=getMachineFallbackUrl('${escapeHtml(c.id)}')"><div class="case-hero-name">${escapeHtml(c.name)}</div><div style="font-size:11px;font-weight:700;color:#E9D5FF;text-align:center;max-width:340px;line-height:1.4">${escapeHtml(c.requirementText||'')}</div><div class="case-price-pill" style="margin-top:6px"><span class="aero-coin" style="width:15px;height:15px"><img src="${sc}" alt="C"></span><span>2–5 монет раз в 20 часов</span></div></div><div class="case-roulettes-stack"><div class="lottery-chamber" id="bonus-lottery-chamber"><div class="lottery-stage-label">Стеклянные шары с монетами</div><div class="lottery-orb-field">${buildLotteryOrbsHtml([],true)}</div></div></div>${shareBlock}<div id="case-result-banner" style="text-align:center;font-size:11px;font-weight:700;color:#E2E8F0;min-height:22px"></div><button class="case-open-cta" id="case-spin-btn" ${btnDisabled?'disabled':''} onclick="claimBonusCase()">${cd?`Доступно через ${escapeHtml(rt)}`:isTg&&scount<3?`Перешлите ещё ${3-scount} друзьям`:'Проверить и разбить шар'}</button>`;return;
+op.innerHTML=`<div class="case-scene-header"><button class="back-cases-btn" onclick="closeCaseScene()">‹ Назад к кейсам</button></div><div class="case-hero-stage" style="padding:20px 14px"><img class="case-hero-img" src="${escapeHtml(sanitizeUrl(c.img))}" alt="${escapeHtml(c.name)}" onerror="this.onerror=null;this.src=getMachineFallbackUrl('${escapeHtml(c.id)}')"><div class="case-hero-name">${escapeHtml(c.name)}</div><div style="font-size:11px;font-weight:700;color:#E9D5FF;text-align:center;max-width:340px;line-height:1.4">${escapeHtml(c.requirementText||'')}</div><div class="case-price-pill" style="margin-top:6px"><span class="aero-coin" style="width:15px;height:15px"><img src="${sc}" alt="C"></span><span>2–5 монет раз в 20 часов</span></div></div><div class="case-roulettes-stack"><div class="lottery-chamber" id="bonus-lottery-chamber"><div class="lottery-vortex-glow"></div><div class="lottery-spotlight"></div><div class="lottery-stage-label">Нажми на шар или проверь награду</div><div class="lottery-orb-field">${buildLotteryOrbsHtml([],true)}</div></div></div>${shareBlock}<div id="case-result-banner" style="text-align:center;font-size:11px;font-weight:700;color:#E2E8F0;min-height:22px"></div><button class="case-open-cta" id="case-spin-btn" ${btnDisabled?'disabled':''} onclick="claimBonusCase()">${cd?`Доступно через ${escapeHtml(rt)}`:isTg&&scount<3?`Перешлите ещё ${3-scount} друзьям`:'Проверить и разбить шар'}</button>`;return;
 }
 const pool=getCasePool(c),tc=c.price*appState.caseOpenMult;
-op.innerHTML=`<div class="case-scene-header"><button class="back-cases-btn" onclick="closeCaseScene()">‹ Назад к кейсам</button><div class="case-price-pill"><span class="aero-coin" style="width:15px;height:15px"><img src="${sc}" alt="C"></span><span>${Number(c.price)||0} за 1 шт.</span></div></div><div class="case-hero-stage"><div class="case-bg-parade">${pool.slice(0,6).map(b=>`<img src="${escapeHtml(sanitizeUrl(b.img))}" alt="">`).join('')}</div><img class="case-hero-img" src="${escapeHtml(sanitizeUrl(c.img))}" alt="${escapeHtml(c.name)}" onerror="this.onerror=null;this.src=getMachineFallbackUrl('${escapeHtml(c.id)}')"><div class="case-hero-name">${escapeHtml(c.name)}</div></div><div class="case-roulettes-stack"><div class="lottery-chamber" id="case-lottery-chamber"><div class="lottery-stage-label">Выбирается случайный шар</div><div class="lottery-orb-field">${buildLotteryOrbsHtml(pool,false)}</div></div></div><div id="case-result-banner" style="text-align:center;font-size:11px;font-weight:700;color:#E2E8F0;min-height:22px"></div><div class="case-controls-stack"><div class="case-seg-row"><button class="case-seg-btn ${appState.caseSpinSpeed==='normal'?'active':''}" onclick="setCaseSpeed('normal')">Обычное</button><button class="case-seg-btn ${appState.caseSpinSpeed==='fast'?'active':''}" onclick="setCaseSpeed('fast')">Быстрое</button></div><div class="case-seg-row five-cols">${[1,2,3,5,10].map(m=>`<button class="case-seg-btn ${appState.caseOpenMult===m?'active':''}" onclick="setCaseMult(${m})">${m}X</button>`).join('')}</div></div><button class="case-open-cta" id="case-spin-btn" onclick="spinActiveCase()">Открыть за ${Number(tc)||0} монет</button><div class="case-loot-list-title">Содержимое кейса</div><div class="case-loot-grid">${pool.map(b=>`<div class="loot-preview-card"><img src="${escapeHtml(sanitizeUrl(b.img))}" alt="${escapeHtml(b.name)}" loading="lazy"><div class="loot-preview-name">${escapeHtml(b.name)}</div><div class="loot-preview-price"><span class="aero-coin" style="width:11px;height:11px;vertical-align:middle"><img src="${sc}" alt="C"></span>${Number(b.price)||0}</div></div>`).join('')}</div>`;
+op.innerHTML=`<div class="case-scene-header"><button class="back-cases-btn" onclick="closeCaseScene()">‹ Назад к кейсам</button><div class="case-price-pill"><span class="aero-coin" style="width:15px;height:15px"><img src="${sc}" alt="C"></span><span>${Number(c.price)||0} за 1 шт.</span></div></div><div class="case-hero-stage"><div class="case-bg-parade">${pool.slice(0,6).map(b=>`<img src="${escapeHtml(sanitizeUrl(b.img))}" alt="">`).join('')}</div><img class="case-hero-img" src="${escapeHtml(sanitizeUrl(c.img))}" alt="${escapeHtml(c.name)}" onerror="this.onerror=null;this.src=getMachineFallbackUrl('${escapeHtml(c.id)}')"><div class="case-hero-name">${escapeHtml(c.name)}</div></div><div class="case-roulettes-stack"><div class="lottery-chamber" id="case-lottery-chamber"><div class="lottery-vortex-glow"></div><div class="lottery-spotlight"></div><div class="lottery-stage-label">Нажми на шар или жми «Открыть»</div><div class="lottery-orb-field">${buildLotteryOrbsHtml(pool,false)}</div></div></div><div id="case-result-banner" style="text-align:center;font-size:11px;font-weight:700;color:#E2E8F0;min-height:22px"></div><div class="case-controls-stack"><div class="case-seg-row"><button class="case-seg-btn ${appState.caseSpinSpeed==='normal'?'active':''}" onclick="setCaseSpeed('normal')">Обычное</button><button class="case-seg-btn ${appState.caseSpinSpeed==='fast'?'active':''}" onclick="setCaseSpeed('fast')">Быстрое</button></div><div class="case-seg-row five-cols">${[1,2,3,5,10].map(m=>`<button class="case-seg-btn ${appState.caseOpenMult===m?'active':''}" onclick="setCaseMult(${m})">${m}X</button>`).join('')}</div></div><button class="case-open-cta" id="case-spin-btn" onclick="spinActiveCase()">Открыть за ${Number(tc)||0} монет</button><div class="case-loot-list-title">Содержимое кейса</div><div class="case-loot-grid">${pool.map(b=>`<div class="loot-preview-card"><img src="${escapeHtml(sanitizeUrl(b.img))}" alt="${escapeHtml(b.name)}" loading="lazy"><div class="loot-preview-name">${escapeHtml(b.name)}</div><div class="loot-preview-price"><span class="aero-coin" style="width:11px;height:11px;vertical-align:middle"><img src="${sc}" alt="C"></span>${Number(b.price)||0}</div></div>`).join('')}</div>`;
 }
 async function claimBonusCase(){
 const c=CASES_DATA.find(x=>x.id===appState.activeCaseId);if(!c?.bonusType||appState.isCaseOpening)return;
