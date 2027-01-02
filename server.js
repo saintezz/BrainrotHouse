@@ -1238,14 +1238,15 @@
             if (!isLiveKitConfigured()) return res.status(400).json({ error: 'LiveKit не настроен на сервере' });
             const u = req.dbUser;
             const isAdmin = isAdminUser(u);
+            const wantsPublish = isAdmin && req.body?.publish !== false;
             const fullName = [u.firstName, u.lastName].filter(Boolean).join(' ').trim() || u.username || 'Игрок';
             const token = createLiveKitToken({
-                identity: `${isAdmin ? 'admin' : 'viewer'}_${u.id}`,
+                identity: `${wantsPublish ? 'admin' : 'viewer'}_${u.id}`,
                 name: fullName,
                 room: 'brainrot-live',
-                canPublish: isAdmin
+                canPublish: wantsPublish
             });
-            res.json({ url: LIVEKIT_URL, token, isAdmin });
+            res.json({ url: LIVEKIT_URL, token, isAdmin, canPublish: wantsPublish });
         });
 
         const LIVE_STALE_MS = 8000;
