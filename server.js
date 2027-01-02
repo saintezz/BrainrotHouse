@@ -168,6 +168,8 @@
         });
     }
 
+    const ABUSE_REPORT_KEYS = new Set(['deposits', 'promos', 'coin_rain', 'chat_drop']);
+
     function defaultAdminAbuse() {
         return {
             active: false,
@@ -175,9 +177,10 @@
             endedAt: 0,
             activeEvent: null,
             eventStartedAt: 0,
+            coinRainActive: false,
             depositMult: 1,
             depositBannerId: 0,
-            stats: { cases: 0, upgrader: 0, bonuses: 0, promos: 0, deposits: 0, inventory_sell: 0, admin_give: 0 },
+            stats: { deposits: 0, promos: 0, coin_rain: 0, chat_drop: 0 },
             lastReport: null
         };
     }
@@ -193,6 +196,7 @@
     }
 
     function recordAbuseCoins(mode, amount) {
+        if (!ABUSE_REPORT_KEYS.has(mode)) return;
         const ab = ensureAbuseStore();
         const n = Math.round(Number(amount) || 0);
         if (!ab.active || n <= 0) return;
@@ -1160,15 +1164,49 @@
     const ABUSE_VALID_EVENTS = new Set(['rain', 'meteor', 'tsunami', 'earthquake', 'blizzard']);
     const abuseChat = [];
     const abuseChatLastAt = new Map();
+    const coinRainLastGainByUser = new Map();
+    let coinRainTickId = 0;
+
+    setInterval(() => {
+        const ab = ensureAbuseStore();
+        if (!ab.coinRainActive) return;
+        const now = Date.now();
+        let totalGiven = 0;
+        let recipients = 0;
+        for (const [uid, ts] of onlineUsers.entries()) {
+            if (now - ts > ONLINE_WINDOW_MS) {
+                onlineUsers.delete(uid);
+                continue;
+            }
+            const u = store.users[String(uid)];
+            if (!u) continue;
+            const gain = 1 + crypto.randomInt(0, 3);
+            u.balance = Math.round((Number(u.balance) || 0) + gain);
+            coinRainLastGainByUser.set(String(uid), { tickId: coinRainTickId + 1, gain });
+            totalGiven += gain;
+            recipients += 1;
+        }
+        if (recipients > 0) {
+            coinRainTickId += 1;
+            recordAbuseCoins('coin_rain', totalGiven);
+            scheduleSave();
+        }
+    }, 10000);
 
     app.get('/api/abuse/state', authMiddleware, (req, res) => {
         const ab = ensureAbuseStore();
         const isAdmin = isAdminUser(req.dbUser);
+        const uid = String(req.dbUser.id);
+        const myRain = coinRainLastGainByUser.get(uid) || null;
         res.json({
             active: !!ab.active,
             startedAt: Number(ab.startedAt) || 0,
             activeEvent: ab.activeEvent || null,
             eventStartedAt: Number(ab.eventStartedAt) || 0,
+            coinRainActive: !!ab.coinRainActive,
+            coinRainTickId: coinRainTickId,
+            myCoinRainGain: myRain && myRain.tickId === coinRainTickId ? myRain.gain : 0,
+            myBalance: Math.round(Number(req.dbUser.balance) || 0),
             depositMult: Number(ab.depositMult) || 1,
             depositBannerId: Number(ab.depositBannerId) || 0,
             onlineCount: getOnlineCount(),
@@ -1195,11 +1233,12 @@
             username: u.username || '',
             fullName,
             isAdmin: isAdminUser(u),
+            isSystem: false,
             text,
             ts: now
         };
         abuseChat.push(msg);
-        if (abuseChat.length > 80) abuseChat.splice(0, abuseChat.length - 80);
+        if (abuseChat.length > 120) abuseChat.splice(0, abuseChat.length - 120);
         res.json({ ok: true, msg, chat: abuseChat.slice(-40) });
     });
 
@@ -1211,19 +1250,25 @@
             ab.active = true;
             ab.startedAt = now;
             ab.endedAt = 0;
-            ab.stats = { cases: 0, upgrader: 0, bonuses: 0, promos: 0, deposits: 0, inventory_sell: 0, admin_give: 0 };
+            ab.stats = { deposits: 0, promos: 0, coin_rain: 0, chat_drop: 0 };
             addLog('АДМИН-АБЬЮЗ ВКЛЮЧЁН');
         } else if (!enable && ab.active) {
             ab.active = false;
             ab.endedAt = now;
             ab.activeEvent = null;
             ab.eventStartedAt = 0;
-            const s = ab.stats || {};
-            const total = Object.values(s).reduce((sum, v) => sum + (Number(v) || 0), 0);
+            ab.coinRainActive = false;
+            const s = {
+                deposits: Number(ab.stats?.deposits) || 0,
+                promos: Number(ab.stats?.promos) || 0,
+                coin_rain: Number(ab.stats?.coin_rain) || 0,
+                chat_drop: Number(ab.stats?.chat_drop) || 0
+            };
+            const total = s.deposits + s.promos + s.coin_rain + s.chat_drop;
             ab.lastReport = {
                 startedAt: ab.startedAt,
                 endedAt: now,
-                stats: { ...s },
+                stats: s,
                 total
             };
             ab.depositMult = 1;
@@ -1235,6 +1280,7 @@
             active: ab.active,
             startedAt: ab.startedAt,
             activeEvent: ab.activeEvent,
+            coinRainActive: !!ab.coinRainActive,
             depositMult: ab.depositMult,
             depositBannerId: ab.depositBannerId,
             stats: ab.stats,
@@ -1251,6 +1297,78 @@
         addLog(raw ? `Ивент запущен: ${raw}` : 'Ивент остановлен');
         scheduleSave();
         res.json({ ok: true, activeEvent: ab.activeEvent, eventStartedAt: ab.eventStartedAt });
+    });
+
+    app.post('/api/admin/abuse/coin-rain', authMiddleware, adminMiddleware, (req, res) => {
+        const ab = ensureAbuseStore();
+        ab.coinRainActive = Boolean(req.body.active);
+        addLog(ab.coinRainActive ? 'Дождь монет ВКЛЮЧЁН (1–3 м. / 10 сек)' : 'Дождь монет ВЫКЛЮЧЕН');
+        scheduleSave();
+        res.json({ ok: true, coinRainActive: ab.coinRainActive });
+    });
+
+    app.post('/api/admin/abuse/chat-drop', authMiddleware, adminMiddleware, (req, res) => {
+        const ab = ensureAbuseStore();
+        const totalAmount = Math.floor(Number(req.body.totalAmount) || 0);
+        const winnersCount = Math.floor(Number(req.body.winnersCount) || 1);
+        if (totalAmount < 1 || totalAmount > 1000000) return res.status(400).json({ error: 'Неверная сумма' });
+        if (winnersCount < 1 || winnersCount > 100) return res.status(400).json({ error: 'Неверное число победителей' });
+
+        const uniqueAuthors = new Map();
+        for (const m of abuseChat) {
+            if (m.isSystem || !m.userId) continue;
+            const uid = String(m.userId);
+            if (!uniqueAuthors.has(uid) && store.users[uid]) {
+                uniqueAuthors.set(uid, {
+                    uid,
+                    label: m.username ? `@${m.username}` : (m.fullName || `ID ${uid}`)
+                });
+            }
+        }
+        const pool = Array.from(uniqueAuthors.values());
+        if (!pool.length) return res.status(400).json({ error: 'В чате пока никто не писал' });
+
+        // Fisher-Yates shuffle
+        for (let i = pool.length - 1; i > 0; i--) {
+            const j = crypto.randomInt(0, i + 1);
+            [pool[i], pool[j]] = [pool[j], pool[i]];
+        }
+        const count = Math.min(winnersCount, pool.length, totalAmount);
+        const picked = pool.slice(0, count);
+        const baseShare = Math.floor(totalAmount / count);
+        const rem = totalAmount - baseShare * count;
+        const winners = [];
+        let distributed = 0;
+
+        picked.forEach((p, idx) => {
+            const gain = baseShare + (idx < rem ? 1 : 0);
+            const user = store.users[p.uid];
+            if (user && gain > 0) {
+                user.balance = Math.round((Number(user.balance) || 0) + gain);
+                distributed += gain;
+                winners.push({ label: p.label, gain });
+            }
+        });
+
+        if (distributed > 0) {
+            recordAbuseCoins('chat_drop', distributed);
+            const summary = winners.map(w => `${w.label} (+${w.gain})`).join(', ');
+            abuseChat.push({
+                id: crypto.randomBytes(4).toString('hex'),
+                userId: 0,
+                username: '',
+                fullName: 'Раздача',
+                isAdmin: true,
+                isSystem: true,
+                text: `Раздача монет (${distributed} м.): ${summary}`,
+                ts: Date.now()
+            });
+            if (abuseChat.length > 120) abuseChat.splice(0, abuseChat.length - 120);
+            addLog(`Раздача в чате: ${distributed} м. (${winners.length} чел.)`);
+            scheduleSave();
+        }
+
+        res.json({ ok: true, winners, distributed, chat: abuseChat.slice(-40), stats: ab.stats });
     });
 
     app.post('/api/admin/abuse/deposit-mult', authMiddleware, adminMiddleware, (req, res) => {
