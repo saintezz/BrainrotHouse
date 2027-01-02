@@ -3419,7 +3419,28 @@ root.innerHTML=`<div class="mines-wrap"><div class="prism-panel mines-sidebar"><
 </script>
 <script src="liquid-glass.js"></script>
 <script>
-let adminLiveRunning=false,adminLiveStream=null,adminLiveTimer=null,adminLiveVideo=null,adminLiveCanvas=null,liveViewerTimer=null,livePipMinimized=false,lastLiveFrameSeq=-1;
+let adminLiveRunning=false,adminLiveStream=null,adminLiveTimer=null,adminLiveVideo=null,adminLiveCanvas=null,adminLiveMode='jpeg',adminLiveKitRoom=null,adminLiveHeartbeat=null,liveViewerTimer=null,liveViewerKitRoom=null,liveViewerConnecting=false,livePipMinimized=false,lastLiveFrameSeq=-1,liveKitLibPromise=null,lastLiveKitReady=false;
+function loadLiveKitClient(){
+  if(window.LivekitClient)return Promise.resolve(window.LivekitClient);
+  if(liveKitLibPromise)return liveKitLibPromise;
+  liveKitLibPromise=new Promise((resolve,reject)=>{
+    const s=document.createElement('script');
+    s.src='https://cdn.jsdelivr.net/npm/livekit-client@2/dist/livekit-client.umd.min.js';
+    s.async=true;
+    s.onload=()=>window.LivekitClient?resolve(window.LivekitClient):reject(new Error('LiveKit SDK не загрузился'));
+    s.onerror=()=>{liveKitLibPromise=null;reject(new Error('Ошибка загрузки LiveKit SDK'))};
+    document.head.appendChild(s);
+  });
+  return liveKitLibPromise;
+}
+function formatCamError(e){
+  const name=e?.name||'';
+  if(name==='NotAllowedError'||name==='PermissionDeniedError')return 'Доступ к камере запрещён (включи в настройках браузера/сайта)';
+  if(name==='NotFoundError'||name==='DevicesNotFoundError')return 'Камера не найдена (проверь подключение Iriun Webcam)';
+  if(name==='NotReadableError'||name==='TrackStartError')return 'Камера занята другой программой (закрой её и попробуй снова)';
+  if(name==='OverconstrainedError')return 'Выбранная камера не поддерживает нужный режим';
+  return 'Ошибка камеры: '+(e?.message||name||'неизвестная ошибка');
+}
 async function refreshAdminCameraList(){
   const sel=document.getElementById('admin-live-cam-select');if(!sel||!navigator.mediaDevices?.enumerateDevices)return;
   try{
@@ -3434,37 +3455,93 @@ async function startAdminLiveStream(){
   if(!navigator.mediaDevices?.getUserMedia){setStatusToast('Камера не поддерживается в этом браузере','lose');return}
   const sel=document.getElementById('admin-live-cam-select');
   const deviceId=sel?.value||'';
+  const useLiveKit=Boolean(lastLiveKitReady);
   try{
-    const constraints=deviceId?{video:{deviceId:{exact:deviceId},width:{ideal:320},height:{ideal:240}},audio:false}:{video:{facingMode:'user',width:{ideal:320},height:{ideal:240}},audio:false};
-    adminLiveStream=await navigator.mediaDevices.getUserMedia(constraints);
+    const videoConstraints=deviceId
+      ?{deviceId:{exact:deviceId},width:{ideal:useLiveKit?640:240},height:{ideal:useLiveKit?480:180},frameRate:{ideal:useLiveKit?30:15,max:30}}
+      :{facingMode:'user',width:{ideal:useLiveKit?640:240},height:{ideal:useLiveKit?480:180},frameRate:{ideal:useLiveKit?30:15,max:30}};
+    adminLiveStream=await navigator.mediaDevices.getUserMedia({video:videoConstraints,audio:false});
+  }catch(e){
+    setStatusToast(formatCamError(e),'lose');
+    return;
+  }
+  refreshAdminCameraList();
+  if(useLiveKit){
+    try{
+      const LK=await loadLiveKitClient();
+      const tr=await api('/api/abuse/livekit/token',{method:'POST'});
+      const td=await tr.json();
+      if(!tr.ok||!td.token||!td.url)throw new Error(td.error||'LiveKit недоступен');
+      const room=new LK.Room({adaptiveStream:true,dynacast:true});
+      await room.connect(td.url,td.token);
+      const track=adminLiveStream.getVideoTracks()[0];
+      if(!track)throw new Error('Видеопоток камеры пустой');
+      await room.localParticipant.publishTrack(track,{
+        name:'camera',
+        source:LK.Track?.Source?.Camera||'camera',
+        videoEncoding:{maxBitrate:900000,maxFramerate:30}
+      });
+      adminLiveKitRoom=room;
+      adminLiveMode='livekit';
+      adminLiveRunning=true;
+      const sendBeat=async()=>{
+        if(!adminLiveRunning||adminLiveMode!=='livekit')return;
+        try{await api('/api/admin/abuse/stream/livekit-state',{method:'POST',body:JSON.stringify({active:true})})}catch{}
+      };
+      await sendBeat();
+      adminLiveHeartbeat=setInterval(sendBeat,10000);
+      renderAdminModal();
+      setStatusToast('Эфир запущен (LiveKit 30 FPS)!','win');
+      return;
+    }catch(e){
+      if(adminLiveKitRoom){try{adminLiveKitRoom.disconnect()}catch{}adminLiveKitRoom=null}
+      setStatusToast('LiveKit не подключился, запускаю JPEG (~10 FPS)…','');
+    }
+  }
+  try{
     adminLiveVideo=document.createElement('video');adminLiveVideo.muted=true;adminLiveVideo.playsInline=true;adminLiveVideo.srcObject=adminLiveStream;
     await adminLiveVideo.play();
-    adminLiveCanvas=document.createElement('canvas');adminLiveCanvas.width=260;adminLiveCanvas.height=195;
+    adminLiveCanvas=document.createElement('canvas');adminLiveCanvas.width=240;adminLiveCanvas.height=180;
+    adminLiveMode='jpeg';
     adminLiveRunning=true;
-    refreshAdminCameraList();
     renderAdminModal();
-    const sendFrame=async()=>{
-      if(!adminLiveRunning||!adminLiveVideo||adminLiveVideo.readyState<2)return;
-      try{
-        const ctx=adminLiveCanvas.getContext('2d');
-        ctx.drawImage(adminLiveVideo,0,0,260,195);
-        const frame=adminLiveCanvas.toDataURL('image/jpeg',0.55);
-        await api('/api/admin/abuse/stream/frame',{method:'POST',body:JSON.stringify({active:true,frame})});
-      }catch{}
+    const sendLoop=async()=>{
+      if(!adminLiveRunning||adminLiveMode!=='jpeg')return;
+      const t0=Date.now();
+      if(adminLiveVideo&&adminLiveVideo.readyState>=2){
+        try{
+          const ctx=adminLiveCanvas.getContext('2d');
+          ctx.drawImage(adminLiveVideo,0,0,240,180);
+          const frame=adminLiveCanvas.toDataURL('image/jpeg',0.46);
+          await api('/api/admin/abuse/stream/frame',{method:'POST',body:JSON.stringify({active:true,frame})});
+        }catch{}
+      }
+      if(adminLiveRunning&&adminLiveMode==='jpeg'){
+        const delay=Math.max(10,90-(Date.now()-t0));
+        adminLiveTimer=setTimeout(sendLoop,delay);
+      }
     };
-    sendFrame();
-    adminLiveTimer=setInterval(sendFrame,340);
-    setStatusToast('Эфир запущен!','win');
+    sendLoop();
+    setStatusToast('Эфир запущен (~10 FPS JPEG)!','win');
   }catch(e){
-    setStatusToast('Нет доступа к камере (проверь Iriun / разрешения)','lose');
+    if(adminLiveStream){try{adminLiveStream.getTracks().forEach(t=>t.stop())}catch{}adminLiveStream=null}
+    adminLiveVideo=null;
+    setStatusToast(formatCamError(e),'lose');
   }
 }
 async function stopAdminLiveStream(){
+  const prevMode=adminLiveMode;
   adminLiveRunning=false;
-  if(adminLiveTimer){clearInterval(adminLiveTimer);adminLiveTimer=null}
+  if(adminLiveTimer){clearTimeout(adminLiveTimer);adminLiveTimer=null}
+  if(adminLiveHeartbeat){clearInterval(adminLiveHeartbeat);adminLiveHeartbeat=null}
+  if(adminLiveKitRoom){try{await adminLiveKitRoom.disconnect()}catch{}adminLiveKitRoom=null}
   if(adminLiveStream){try{adminLiveStream.getTracks().forEach(t=>t.stop())}catch{}adminLiveStream=null}
   adminLiveVideo=null;
-  try{await api('/api/admin/abuse/stream/frame',{method:'POST',body:JSON.stringify({active:false})})}catch{}
+  adminLiveMode='jpeg';
+  try{
+    if(prevMode==='livekit')await api('/api/admin/abuse/stream/livekit-state',{method:'POST',body:JSON.stringify({active:false})});
+    else await api('/api/admin/abuse/stream/frame',{method:'POST',body:JSON.stringify({active:false})});
+  }catch{}
   renderAdminModal();
   setStatusToast('Эфир остановлен','');
 }
@@ -3472,7 +3549,7 @@ function ensureLivePipWindow(){
   let pip=document.getElementById('abuse-live-pip');
   if(pip)return pip;
   pip=document.createElement('div');pip.id='abuse-live-pip';pip.className='abuse-live-pip'+(livePipMinimized?' minimized':'');
-  pip.innerHTML=`<div class="abuse-live-pip-head" id="abuse-live-drag"><span class="abuse-live-badge"><span class="live-dot"></span>LIVE</span><button class="abuse-live-toggle-btn" id="abuse-live-min-btn" title="Свернуть">${livePipMinimized?'+':'–'}</button></div><div class="abuse-live-frame-wrap"><img id="abuse-live-img" alt="Эфир"><div class="abuse-live-name" id="abuse-live-name"></div></div>`;
+  pip.innerHTML=`<div class="abuse-live-pip-head" id="abuse-live-drag"><span class="abuse-live-badge"><span class="live-dot"></span>LIVE</span><button class="abuse-live-toggle-btn" id="abuse-live-min-btn" title="Свернуть">${livePipMinimized?'+':'–'}</button></div><div class="abuse-live-frame-wrap"><video id="abuse-live-video" autoplay playsinline muted style="display:none;width:100%;height:100%;object-fit:cover"></video><img id="abuse-live-img" alt="Эфир"><div class="abuse-live-name" id="abuse-live-name"></div></div>`;
   document.body.appendChild(pip);
   const minBtn=document.getElementById('abuse-live-min-btn');
   if(minBtn)minBtn.onclick=e=>{e.stopPropagation();livePipMinimized=!livePipMinimized;pip.classList.toggle('minimized',livePipMinimized);minBtn.textContent=livePipMinimized?'+':'–'};
@@ -3485,27 +3562,84 @@ function ensureLivePipWindow(){
   }
   return pip;
 }
-async function pollLiveFrame(){
+async function connectLiveKitViewer(adminName){
+  if(liveViewerKitRoom||liveViewerConnecting)return;
+  liveViewerConnecting=true;
   try{
-    const r=await api('/api/abuse/stream/frame');if(!r.ok)return;
-    const d=await r.json();
-    if(!d.active){stopLiveViewer();return}
-    const pip=ensureLivePipWindow();
-    const img=document.getElementById('abuse-live-img');
-    const nm=document.getElementById('abuse-live-name');
-    if(img&&d.frame&&d.seq!==lastLiveFrameSeq){lastLiveFrameSeq=d.seq;img.src=d.frame}
-    if(nm)nm.textContent=d.adminName||'Админ';
+    const LK=await loadLiveKitClient();
+    const tr=await api('/api/abuse/livekit/token',{method:'POST'});
+    const td=await tr.json();
+    if(!tr.ok||!td.token||!td.url)throw new Error(td.error||'LiveKit token error');
+    const room=new LK.Room({adaptiveStream:true,dynacast:true});
+    const attachTrack=(track)=>{
+      if(track.kind!=='video')return;
+      const pip=ensureLivePipWindow();
+      const vid=document.getElementById('abuse-live-video');
+      const img=document.getElementById('abuse-live-img');
+      const nm=document.getElementById('abuse-live-name');
+      if(vid){track.attach(vid);vid.style.display='block'}
+      if(img)img.style.display='none';
+      if(nm)nm.textContent=adminName||'Админ';
+      pip.style.display='';
+    };
+    room.on(LK.RoomEvent.TrackSubscribed,(track)=>attachTrack(track));
+    room.on(LK.RoomEvent.Disconnected,()=>{liveViewerKitRoom=null});
+    await room.connect(td.url,td.token);
+    liveViewerKitRoom=room;
+    room.remoteParticipants.forEach(p=>{
+      p.videoTrackPublications.forEach(pub=>{
+        if(pub.track)attachTrack(pub.track);
+      });
+    });
+  }catch{
+  }finally{
+    liveViewerConnecting=false;
+  }
+}
+async function pollLiveFrameLoop(){
+  if(liveViewerTimer==='stopped')return;
+  const t0=Date.now();
+  try{
+    const r=await api('/api/abuse/stream/frame');
+    if(r.ok){
+      const d=await r.json();
+      if(!d.active){stopLiveViewer();return}
+      const pip=ensureLivePipWindow();
+      const img=document.getElementById('abuse-live-img');
+      const vid=document.getElementById('abuse-live-video');
+      const nm=document.getElementById('abuse-live-name');
+      if(vid)vid.style.display='none';
+      if(img){img.style.display='block';if(d.frame&&d.seq!==lastLiveFrameSeq){lastLiveFrameSeq=d.seq;img.src=d.frame}}
+      if(nm)nm.textContent=d.adminName||'Админ';
+      pip.style.display='';
+    }
   }catch{}
+  if(liveViewerTimer!==null&&liveViewerTimer!=='stopped'){
+    const delay=Math.max(15,100-(Date.now()-t0));
+    liveViewerTimer=setTimeout(pollLiveFrameLoop,delay);
+  }
 }
 function stopLiveViewer(){
-  if(liveViewerTimer){clearInterval(liveViewerTimer);liveViewerTimer=null}
+  if(liveViewerTimer&&liveViewerTimer!=='stopped')clearTimeout(liveViewerTimer);
+  liveViewerTimer=null;
+  if(liveViewerKitRoom){try{liveViewerKitRoom.disconnect()}catch{}liveViewerKitRoom=null}
+  liveViewerConnecting=false;
   const pip=document.getElementById('abuse-live-pip');if(pip)pip.remove();
   lastLiveFrameSeq=-1;
 }
 function syncLivePipState(d){
+  lastLiveKitReady=Boolean(d?.livekitReady);
   if(d?.liveActive){
     ensureLivePipWindow();
-    if(!liveViewerTimer){pollLiveFrame();liveViewerTimer=setInterval(pollLiveFrame,420)}
+    const nm=document.getElementById('abuse-live-name');
+    if(nm&&d.liveAdminName)nm.textContent=d.liveAdminName;
+    if(d.liveMode==='livekit'&&d.livekitReady){
+      if(liveViewerTimer&&liveViewerTimer!=='stopped'){clearTimeout(liveViewerTimer);liveViewerTimer=null}
+      connectLiveKitViewer(d.liveAdminName);
+    }else{
+      if(liveViewerKitRoom){try{liveViewerKitRoom.disconnect()}catch{}liveViewerKitRoom=null}
+      if(!liveViewerTimer){liveViewerTimer=setTimeout(pollLiveFrameLoop,0)}
+    }
   }else{
     stopLiveViewer();
   }
