@@ -2625,7 +2625,7 @@ tc.innerHTML=`
 <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
 <div>
 <div style="font-size:10.5px;font-weight:800;color:${adminLiveRunning?'#FCA5A5':'#E9D5FF'}">Эфир (камера / Iriun)</div>
-<div style="font-size:9px;color:#CBD5E1;margin-top:2px">${adminLiveRunning?'Идёт прямой эфир у всех игроков (~3 FPS, без звука)':'Выбери камеру (телефон или Iriun Webcam) и нажми ВКЛ'}</div>
+<div style="font-size:9px;color:#CBD5E1;margin-top:2px">${adminLiveRunning?(adminLiveMode==='livekit'?'Идёт прямой эфир (LiveKit 30 FPS, без звука)':'Идёт прямой эфир (JPEG ~10 FPS, без звука)'):'Выбери камеру (телефон или Iriun Webcam) и нажми ВКЛ'}</div>
 </div>
 <button class="mini-btn" style="flex-shrink:0;padding:8px 13px;font-weight:800;border-color:${adminLiveRunning?'#EF4444':'rgba(196,181,253,0.35)'};background:${adminLiveRunning?'rgba(239,68,68,0.35)':'rgba(36,24,60,0.72)'};color:#fff" onclick="${adminLiveRunning?'stopAdminLiveStream()':'startAdminLiveStream()'}">${adminLiveRunning?'СТОП':'ВКЛ'}</button>
 </div>
@@ -3455,7 +3455,7 @@ async function startAdminLiveStream(){
   if(!navigator.mediaDevices?.getUserMedia){setStatusToast('Камера не поддерживается в этом браузере','lose');return}
   const sel=document.getElementById('admin-live-cam-select');
   const deviceId=sel?.value||'';
-  const useLiveKit=Boolean(lastLiveKitReady);
+  const useLiveKit=Boolean(lastLiveKitReady||abuseState?.livekitReady);
   try{
     const videoConstraints=deviceId
       ?{deviceId:{exact:deviceId},width:{ideal:useLiveKit?640:240},height:{ideal:useLiveKit?480:180},frameRate:{ideal:useLiveKit?30:15,max:30}}
@@ -3469,7 +3469,7 @@ async function startAdminLiveStream(){
   if(useLiveKit){
     try{
       const LK=await loadLiveKitClient();
-      const tr=await api('/api/abuse/livekit/token',{method:'POST'});
+      const tr=await api('/api/abuse/livekit/token',{method:'POST',body:JSON.stringify({publish:true})});
       const td=await tr.json();
       if(!tr.ok||!td.token||!td.url)throw new Error(td.error||'LiveKit недоступен');
       const room=new LK.Room({adaptiveStream:true,dynacast:true});
@@ -3490,12 +3490,14 @@ async function startAdminLiveStream(){
       };
       await sendBeat();
       adminLiveHeartbeat=setInterval(sendBeat,10000);
+      showLocalAdminPip();
       renderAdminModal();
       setStatusToast('Эфир запущен (LiveKit 30 FPS)!','win');
       return;
     }catch(e){
+      console.error('LiveKit start error:',e);
       if(adminLiveKitRoom){try{adminLiveKitRoom.disconnect()}catch{}adminLiveKitRoom=null}
-      setStatusToast('LiveKit не подключился, запускаю JPEG (~10 FPS)…','');
+      setStatusToast('LiveKit ошибка: '+(e?.message||'сбой')+' — включаю JPEG (~10 FPS)','');
     }
   }
   try{
@@ -3504,6 +3506,7 @@ async function startAdminLiveStream(){
     adminLiveCanvas=document.createElement('canvas');adminLiveCanvas.width=240;adminLiveCanvas.height=180;
     adminLiveMode='jpeg';
     adminLiveRunning=true;
+    showLocalAdminPip();
     renderAdminModal();
     const sendLoop=async()=>{
       if(!adminLiveRunning||adminLiveMode!=='jpeg')return;
@@ -3529,6 +3532,17 @@ async function startAdminLiveStream(){
     setStatusToast(formatCamError(e),'lose');
   }
 }
+function showLocalAdminPip(){
+  if(!adminLiveStream)return;
+  const pip=ensureLivePipWindow();
+  const vid=document.getElementById('abuse-live-video');
+  const img=document.getElementById('abuse-live-img');
+  const nm=document.getElementById('abuse-live-name');
+  if(vid){vid.srcObject=adminLiveStream;vid.style.display='block';vid.play().catch(()=>{})}
+  if(img)img.style.display='none';
+  if(nm)nm.textContent='Вы в эфире';
+  pip.style.display='';
+}
 async function stopAdminLiveStream(){
   const prevMode=adminLiveMode;
   adminLiveRunning=false;
@@ -3538,6 +3552,7 @@ async function stopAdminLiveStream(){
   if(adminLiveStream){try{adminLiveStream.getTracks().forEach(t=>t.stop())}catch{}adminLiveStream=null}
   adminLiveVideo=null;
   adminLiveMode='jpeg';
+  stopLiveViewer();
   try{
     if(prevMode==='livekit')await api('/api/admin/abuse/stream/livekit-state',{method:'POST',body:JSON.stringify({active:false})});
     else await api('/api/admin/abuse/stream/frame',{method:'POST',body:JSON.stringify({active:false})});
@@ -3563,11 +3578,11 @@ function ensureLivePipWindow(){
   return pip;
 }
 async function connectLiveKitViewer(adminName){
-  if(liveViewerKitRoom||liveViewerConnecting)return;
+  if(adminLiveRunning||liveViewerKitRoom||liveViewerConnecting)return;
   liveViewerConnecting=true;
   try{
     const LK=await loadLiveKitClient();
-    const tr=await api('/api/abuse/livekit/token',{method:'POST'});
+    const tr=await api('/api/abuse/livekit/token',{method:'POST',body:JSON.stringify({publish:false})});
     const td=await tr.json();
     if(!tr.ok||!td.token||!td.url)throw new Error(td.error||'LiveKit token error');
     const room=new LK.Room({adaptiveStream:true,dynacast:true});
@@ -3577,7 +3592,7 @@ async function connectLiveKitViewer(adminName){
       const vid=document.getElementById('abuse-live-video');
       const img=document.getElementById('abuse-live-img');
       const nm=document.getElementById('abuse-live-name');
-      if(vid){track.attach(vid);vid.style.display='block'}
+      if(vid){vid.srcObject=null;track.attach(vid);vid.style.display='block'}
       if(img)img.style.display='none';
       if(nm)nm.textContent=adminName||'Админ';
       pip.style.display='';
@@ -3591,13 +3606,14 @@ async function connectLiveKitViewer(adminName){
         if(pub.track)attachTrack(pub.track);
       });
     });
-  }catch{
+  }catch(e){
+    console.error('LiveKit viewer error:',e);
   }finally{
     liveViewerConnecting=false;
   }
 }
 async function pollLiveFrameLoop(){
-  if(liveViewerTimer==='stopped')return;
+  if(adminLiveRunning||liveViewerTimer==='stopped')return;
   const t0=Date.now();
   try{
     const r=await api('/api/abuse/stream/frame');
@@ -3614,7 +3630,7 @@ async function pollLiveFrameLoop(){
       pip.style.display='';
     }
   }catch{}
-  if(liveViewerTimer!==null&&liveViewerTimer!=='stopped'){
+  if(!adminLiveRunning&&liveViewerTimer!==null&&liveViewerTimer!=='stopped'){
     const delay=Math.max(15,100-(Date.now()-t0));
     liveViewerTimer=setTimeout(pollLiveFrameLoop,delay);
   }
@@ -3629,6 +3645,10 @@ function stopLiveViewer(){
 }
 function syncLivePipState(d){
   lastLiveKitReady=Boolean(d?.livekitReady);
+  if(adminLiveRunning){
+    showLocalAdminPip();
+    return;
+  }
   if(d?.liveActive){
     ensureLivePipWindow();
     const nm=document.getElementById('abuse-live-name');
