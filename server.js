@@ -1201,21 +1201,80 @@
             }
         }, 10000);
 
-        const LIVE_STALE_MS = 8000;
-        let abuseLiveStream = { active: false, frame: '', updatedAt: 0, adminName: '', seq: 0 };
-        function isLiveStreamOn() {
-            return abuseLiveStream.active && (Date.now() - abuseLiveStream.updatedAt) < LIVE_STALE_MS && !!abuseLiveStream.frame;
+        const LIVEKIT_URL = (process.env.LIVEKIT_URL || '').trim();
+        const LIVEKIT_API_KEY = (process.env.LIVEKIT_API_KEY || '').trim();
+        const LIVEKIT_API_SECRET = (process.env.LIVEKIT_API_SECRET || '').trim();
+        const isLiveKitConfigured = () => Boolean(LIVEKIT_URL && LIVEKIT_API_KEY && LIVEKIT_API_SECRET);
+
+        function base64UrlEncode(obj) {
+            const buf = Buffer.isBuffer(obj) ? obj : Buffer.from(JSON.stringify(obj));
+            return buf.toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
         }
 
+        function createLiveKitToken({ identity, name, room, canPublish }) {
+            const now = Math.floor(Date.now() / 1000);
+            const header = { alg: 'HS256', typ: 'JWT' };
+            const payload = {
+                iss: LIVEKIT_API_KEY,
+                sub: String(identity),
+                name: String(name || identity),
+                nbf: now - 5,
+                exp: now + 60 * 60 * 3,
+                video: {
+                    roomJoin: true,
+                    room: String(room || 'brainrot-live'),
+                    canPublish: Boolean(canPublish),
+                    canSubscribe: true,
+                    canPublishData: Boolean(canPublish)
+                }
+            };
+            const headB64 = base64UrlEncode(header);
+            const bodyB64 = base64UrlEncode(payload);
+            const sig = crypto.createHmac('sha256', LIVEKIT_API_SECRET).update(`${headB64}.${bodyB64}`).digest();
+            return `${headB64}.${bodyB64}.${base64UrlEncode(sig)}`;
+        }
+
+        app.post('/api/abuse/livekit/token', authMiddleware, (req, res) => {
+            if (!isLiveKitConfigured()) return res.status(400).json({ error: 'LiveKit не настроен на сервере' });
+            const u = req.dbUser;
+            const isAdmin = isAdminUser(u);
+            const fullName = [u.firstName, u.lastName].filter(Boolean).join(' ').trim() || u.username || 'Игрок';
+            const token = createLiveKitToken({
+                identity: `${isAdmin ? 'admin' : 'viewer'}_${u.id}`,
+                name: fullName,
+                room: 'brainrot-live',
+                canPublish: isAdmin
+            });
+            res.json({ url: LIVEKIT_URL, token, isAdmin });
+        });
+
+        const LIVE_STALE_MS = 8000;
+        let abuseLiveStream = { active: false, frame: '', updatedAt: 0, adminName: '', seq: 0, mode: 'jpeg' };
+        function isLiveStreamOn() {
+            if (!abuseLiveStream.active) return false;
+            if (abuseLiveStream.mode === 'livekit') return (Date.now() - abuseLiveStream.updatedAt) < 25000;
+            return (Date.now() - abuseLiveStream.updatedAt) < LIVE_STALE_MS && !!abuseLiveStream.frame;
+        }
+
+        app.post('/api/admin/abuse/stream/livekit-state', authMiddleware, adminMiddleware, (req, res) => {
+            const active = Boolean(req.body.active);
+            const u = req.dbUser;
+            const adminName = [u.firstName, u.lastName].filter(Boolean).join(' ').trim() || u.username || 'Админ';
+            abuseLiveStream = active
+                ? { active: true, frame: '', updatedAt: Date.now(), adminName, seq: abuseLiveStream.seq + 1, mode: 'livekit' }
+                : { active: false, frame: '', updatedAt: 0, adminName: '', seq: abuseLiveStream.seq + 1, mode: 'jpeg' };
+            res.json({ ok: true, active: isLiveStreamOn() });
+        });
+
         app.get('/api/abuse/stream/frame', authMiddleware, (req, res) => {
-            if (!isLiveStreamOn()) return res.json({ active: false, frame: '', seq: abuseLiveStream.seq, adminName: '' });
+            if (!isLiveStreamOn() || abuseLiveStream.mode === 'livekit') return res.json({ active: false, frame: '', seq: abuseLiveStream.seq, adminName: '' });
             res.json({ active: true, frame: abuseLiveStream.frame, seq: abuseLiveStream.seq, adminName: abuseLiveStream.adminName || '' });
         });
 
         app.post('/api/admin/abuse/stream/frame', authMiddleware, adminMiddleware, (req, res) => {
             const active = Boolean(req.body.active);
             if (!active) {
-                abuseLiveStream = { active: false, frame: '', updatedAt: 0, adminName: '', seq: abuseLiveStream.seq + 1 };
+                abuseLiveStream = { active: false, frame: '', updatedAt: 0, adminName: '', seq: abuseLiveStream.seq + 1, mode: 'jpeg' };
                 return res.json({ ok: true, active: false });
             }
             const frame = String(req.body.frame || '');
@@ -1224,7 +1283,7 @@
             }
             const u = req.dbUser;
             const adminName = [u.firstName, u.lastName].filter(Boolean).join(' ').trim() || u.username || 'Админ';
-            abuseLiveStream = { active: true, frame, updatedAt: Date.now(), adminName, seq: abuseLiveStream.seq + 1 };
+            abuseLiveStream = { active: true, frame, updatedAt: Date.now(), adminName, seq: abuseLiveStream.seq + 1, mode: 'jpeg' };
             res.json({ ok: true, active: true, seq: abuseLiveStream.seq });
         });
 
@@ -1245,6 +1304,8 @@
                 depositMult: Number(ab.depositMult) || 1,
                 depositBannerId: Number(ab.depositBannerId) || 0,
                 liveActive: isLiveStreamOn(),
+                liveMode: abuseLiveStream.mode || 'jpeg',
+                livekitReady: isLiveKitConfigured(),
                 liveSeq: abuseLiveStream.seq,
                 liveAdminName: abuseLiveStream.adminName || '',
                 onlineCount: getOnlineCount(),
