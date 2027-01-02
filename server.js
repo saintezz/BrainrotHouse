@@ -378,6 +378,40 @@
             };
         }
 
+        const CASE_ODDS = { loss: 59, small: 30, medium: 9, big: 2 };
+        const sha256Hex = (s) => crypto.createHash('sha256').update(String(s)).digest('hex');
+        function ensureFairSeed(u) {
+            if (!u.fair || typeof u.fair !== 'object') {
+                u.fair = {
+                    serverSeed: crypto.randomBytes(32).toString('hex'),
+                    clientSeed: crypto.randomBytes(8).toString('hex'),
+                    nonce: 0,
+                    lastRevealedSeed: '',
+                    lastRevealedHash: ''
+                };
+            }
+            if (!u.fair.serverSeed) u.fair.serverSeed = crypto.randomBytes(32).toString('hex');
+            if (!u.fair.clientSeed) u.fair.clientSeed = crypto.randomBytes(8).toString('hex');
+            if (!Number.isFinite(Number(u.fair.nonce))) u.fair.nonce = 0;
+            return u.fair;
+        }
+        function fairRollFloat(u, salt) {
+            const f = ensureFairSeed(u);
+            f.nonce = (Number(f.nonce) || 0) + 1;
+            const digest = crypto.createHmac('sha256', f.serverSeed).update(`${f.clientSeed}:${f.nonce}:${salt || 'roll'}`).digest();
+            return digest.readUInt32BE(0) / 0x100000000;
+        }
+        function buildFairPublic(u) {
+            const f = ensureFairSeed(u);
+            return {
+                serverSeedHash: sha256Hex(f.serverSeed),
+                clientSeed: f.clientSeed,
+                nonce: Number(f.nonce) || 0,
+                lastRevealedSeed: f.lastRevealedSeed || '',
+                lastRevealedHash: f.lastRevealedHash || ''
+            };
+        }
+
         function buildPublicState(u) {
             const isAdmin = isAdminUser(u);
             const fullName = [u.firstName, u.lastName].filter(Boolean).join(' ').trim() || 'Игрок';
@@ -395,6 +429,8 @@
                 nickBonusLastAt: Number(u.nickBonusLastAt) || 0,
                 tgShareCount: Number(u.tgShareCount) || 0,
                 bonusCooldownMs: BONUS_COOLDOWN_MS,
+                fair: buildFairPublic(u),
+                caseOdds: CASE_ODDS,
                 isAdmin,
                 rigGoldZone: isAdmin ? Boolean(u.rigGoldZone) : false,
                 goldStreak: u.goldStreak && u.goldStreak.active ? u.goldStreak : null,
@@ -467,8 +503,8 @@
             return items[items.length - 1];
         }
 
-        function rollCaseDrop(caseObj) {
-            const PROFIT_TIERS = { small: 28, medium: 13, big: 8 };
+        function rollCaseDrop(caseObj, u) {
+            const PROFIT_TIERS = { small: CASE_ODDS.small, medium: CASE_ODDS.medium, big: CASE_ODDS.big };
             const minPrice = Math.ceil(caseObj.price * 0.39);
             const maxPrice = caseObj.price * 5;
             const pool = caseObj.poolIds
@@ -484,7 +520,7 @@
             const profit = pool.filter(b => b.price >= caseObj.price);
 
             if (profit.length > 0 && cheap.length > 0) {
-                const roll = crypto.randomInt(0, 1000000) / 10000;
+                const roll = u ? Number((fairRollFloat(u, `case:${caseObj.id}`) * 100).toFixed(4)) : (crypto.randomInt(0, 1000000) / 10000);
                 if (roll < PROFIT_TIERS.small + PROFIT_TIERS.medium + PROFIT_TIERS.big) {
                     const smallPool = profit.filter(b => b.price <= caseObj.price * 1.4);
                     const mediumPool = profit.filter(b => b.price > caseObj.price * 1.4 && b.price <= caseObj.price * 2.2);
@@ -596,6 +632,27 @@
             res.json(buildPublicState(req.dbUser));
         });
 
+        app.post('/api/fair/client-seed', authMiddleware, (req, res) => {
+            const u = req.dbUser;
+            const raw = String(req.body.clientSeed || '').trim().replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 32);
+            if (!raw) return res.status(400).json({ error: 'Введите корректный client seed (латиница/цифры)' });
+            const f = ensureFairSeed(u);
+            f.clientSeed = raw;
+            scheduleSave();
+            res.json(buildPublicState(u));
+        });
+
+        app.post('/api/fair/rotate', authMiddleware, (req, res) => {
+            const u = req.dbUser;
+            const f = ensureFairSeed(u);
+            f.lastRevealedSeed = f.serverSeed;
+            f.lastRevealedHash = sha256Hex(f.serverSeed);
+            f.serverSeed = crypto.randomBytes(32).toString('hex');
+            f.nonce = 0;
+            scheduleSave();
+            res.json(buildPublicState(u));
+        });
+
         app.post('/api/cases/open', authMiddleware, (req, res) => {
             const u = req.dbUser;
             return withUserLock(String(u.id), () => {
@@ -610,7 +667,7 @@
                 if ((Number(u.wagerRequired) || 0) > (Number(u.wagered) || 0)) u.wagered = (Number(u.wagered) || 0) + Math.max(0, Math.round(Number(totalCost) || 0));
                 const wonItems = [];
                 for (let i = 0; i < count; i++) {
-                    const drop = rollCaseDrop(caseObj);
+                    const drop = rollCaseDrop(caseObj, u);
                     const uid = crypto.randomBytes(6).toString('hex');
                     u.inventory.push({ uid, brainrotId: drop.id, obtainedAt: Date.now() });
                     wonItems.push({ uid, id: drop.id, name: drop.name, price: drop.price });
@@ -695,7 +752,7 @@
                 const chance = Math.max(1, Math.min(MAX_UPGRADE_CHANCE, Number(((totalSrcPrice / tgt.price) * RTP_FACTOR * 100).toFixed(2))));
                 const goldChance = Number(Math.max(1.2, Math.min(8, chance * 0.14)).toFixed(2));
                 const riggedGold = isAdminUser(u) && Boolean(u.rigGoldZone);
-                const roll = crypto.randomInt(0, 1000000) / 10000;
+                const roll = Number((fairRollFloat(u, 'upgrade') * 100).toFixed(4));
                 const isGold = riggedGold || roll < goldChance;
                 const isWin = isGold || roll < chance;
                 if (balanceStake > 0) u.balance = Math.max(0, (Number(u.balance) || 0) - balanceStake);
@@ -725,7 +782,7 @@
             return withUserLock(String(u.id), () => {
                 const st = u.goldStreak;
                 if (!st || !st.active) return res.status(400).json({ error: 'Серия побед не активна' });
-                const roll = crypto.randomInt(0, 1000000) / 10000;
+                const roll = Number((fairRollFloat(u, 'streak') * 100).toFixed(4));
                 const isWin = roll < 50;
                 let streakEnded = false;
                 let bonusCoins = 0;
