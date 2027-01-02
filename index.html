@@ -1363,6 +1363,55 @@ body.abuse-quake-active .app-shell{animation:quakeShake .28s linear infinite}
   .abuse-chat-box{left:8px;right:8px;bottom:8px;width:auto;max-height:240px}
   .abuse-chat-feed{max-height:130px;min-height:84px}
 }
+/* Coin Orbs & Free Automats */
+.glass-orb.is-coin-orb{flex-direction:column;gap:1px;padding:4px 3px 3px}
+.glass-orb.is-coin-orb img{width:64%;height:64%;object-fit:contain}
+.coin-orb-num{font-family:'Unbounded',sans-serif;font-size:10px;font-weight:900;line-height:1;color:#FEF08A;text-shadow:0 1px 4px rgba(0,0,0,0.85)}
+.vortex-ring-fx{position:absolute;left:50%;top:50%;border-radius:50%;border:2px solid rgba(196,181,253,0.42);box-shadow:0 0 22px rgba(168,85,247,0.45),inset 0 0 18px rgba(192,132,252,0.22);pointer-events:none;transform:translate(-50%,-50%) scale(.85);opacity:0;z-index:2;transition:opacity .3s ease}
+.lottery-chamber.vortex-active .vortex-ring-fx{opacity:1;animation:vortexRingPulse 1.15s linear infinite}
+.vortex-ring-fx.r2{border-style:dashed;border-color:rgba(240,171,252,0.48);animation-direction:reverse;animation-duration:.88s}
+@keyframes vortexRingPulse{0%{transform:translate(-50%,-50%) rotate(0deg) scale(.92)}50%{transform:translate(-50%,-50%) rotate(180deg) scale(1.06)}100%{transform:translate(-50%,-50%) rotate(360deg) scale(.92)}}
+.orb-lock-reticle{position:absolute;width:66px;height:66px;border-radius:50%;border:2px solid #FDE047;box-shadow:0 0 18px rgba(250,204,21,0.8),inset 0 0 12px rgba(250,204,21,0.35);transform:translate(-50%,-50%);pointer-events:none;z-index:9;animation:reticleLock .42s cubic-bezier(.16,.84,.44,1) forwards}
+@keyframes reticleLock{0%{transform:translate(-50%,-50%) scale(1.7);opacity:0}100%{transform:translate(-50%,-50%) scale(1);opacity:1}}
+
+/* Mines Game */
+.mines-wrap{width:100%;max-width:960px;margin:0 auto;display:grid;grid-template-columns:300px 1fr;gap:14px;align-items:start}
+.mines-sidebar,.mines-board-card{padding:16px;border-radius:22px}
+.mines-section-lbl{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#C4B5FD;margin-bottom:6px}
+.mines-count-row{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:12px}
+.mines-pill{padding:9px 4px;border-radius:12px;border:1px solid rgba(196,181,253,0.28);background:rgba(255,255,255,0.06);color:#E9D5FF;font-family:'Unbounded',sans-serif;font-size:12px;font-weight:800;cursor:pointer;transition:all .15s ease}
+.mines-pill.active{background:linear-gradient(135deg,#9333EA,#C084FC);border-color:#F5D0FE;color:#fff;box-shadow:0 6px 18px rgba(168,85,247,0.45)}
+.mines-pill:disabled{opacity:.45;cursor:not-allowed}
+.mines-bet-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
+.mines-tab-btn{padding:8px 10px;border-radius:11px;border:1px solid rgba(196,181,253,0.25);background:rgba(255,255,255,0.05);color:#DDD6FE;font-size:11px;font-weight:800;cursor:pointer}
+.mines-tab-btn.active{background:rgba(168,85,247,0.34);border-color:#D8B4FE;color:#fff}
+.mines-input-row{display:flex;align-items:center;gap:6px;background:rgba(12,8,24,0.62);border:1px solid rgba(196,181,253,0.26);border-radius:12px;padding:7px 10px;margin-bottom:8px}
+.mines-input-row input{flex:1;min-width:0;background:none;border:none;outline:none;color:#fff;font-family:'Unbounded',sans-serif;font-size:14px;font-weight:800}
+.mines-quick-row{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.mines-quick-btn{padding:6px 4px;border-radius:9px;border:1px solid rgba(196,181,253,0.24);background:rgba(255,255,255,0.06);color:#E9D5FF;font-size:10px;font-weight:800;cursor:pointer}
+.mines-br-select{width:100%;padding:9px 10px;border-radius:12px;border:1px solid rgba(196,181,253,0.28);background:rgba(15,10,30,0.85);color:#F8FAFC;font-size:11px;font-weight:700;margin-bottom:10px;outline:none}
+.mines-cta{width:100%;padding:13px;border-radius:14px;border:1px solid rgba(245,208,254,0.55);background:linear-gradient(135deg,#7C3AED 0%,#A855F7 55%,#C084FC 100%);color:#fff;font-family:'Unbounded',sans-serif;font-size:12px;font-weight:800;cursor:pointer;box-shadow:0 10px 26px rgba(124,58,237,0.42);transition:transform .14s ease,filter .14s ease}
+.mines-cta.cashout{background:linear-gradient(135deg,#D97706 0%,#FACC15 100%);color:#1E1000;border-color:#FEF08A;box-shadow:0 10px 28px rgba(250,204,21,0.42)}
+.mines-cta:disabled{opacity:.48;cursor:not-allowed}
+.mines-stats-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.mines-stat-box{padding:9px 10px;border-radius:12px;background:rgba(255,255,255,0.05);border:1px solid rgba(196,181,253,0.2);text-align:center}
+.mines-stat-val{font-family:'Unbounded',sans-serif;font-size:14px;font-weight:900;color:#F8FAFC}
+.mines-stat-val.gold{color:#FDE047}
+.mines-mult-strip{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px;scrollbar-width:none}
+.mines-mult-chip{flex:0 0 auto;padding:6px 10px;border-radius:10px;border:1px solid rgba(196,181,253,0.22);background:rgba(255,255,255,0.04);font-size:10px;font-weight:800;color:#DDD6FE;text-align:center}
+.mines-mult-chip.current{background:linear-gradient(135deg,#7C3AED,#C084FC);border-color:#F5D0FE;color:#fff}
+.mines-mult-chip.next{border-color:#FDE047;color:#FEF08A}
+.mines-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:460px;margin:0 auto}
+.mine-tile{aspect-ratio:1/1;border-radius:14px;border:1px solid rgba(196,181,253,0.28);background:linear-gradient(160deg,rgba(139,92,246,0.24),rgba(30,16,56,0.78));box-shadow:inset 0 1px 0 rgba(255,255,255,0.22),0 6px 16px rgba(0,0,0,0.28);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:22px;transition:transform .14s ease,border-color .14s ease,background .18s ease}
+.mine-tile:hover:not(:disabled){transform:translateY(-2px) scale(1.03);border-color:#D8B4FE}
+.mine-tile:disabled{cursor:default}
+.mine-tile.safe{background:radial-gradient(circle at 35% 28%,rgba(192,132,252,0.75),rgba(88,28,135,0.88));border-color:#F5D0FE;box-shadow:0 0 22px rgba(192,132,252,0.55)}
+.mine-tile.safe img{width:62%;height:62%;object-fit:contain;filter:drop-shadow(0 0 8px rgba(250,204,21,0.55))}
+.mine-tile.boom{background:radial-gradient(circle at 35% 28%,rgba(239,68,68,0.85),rgba(127,29,29,0.92));border-color:#FCA5A5;box-shadow:0 0 24px rgba(239,68,68,0.65)}
+.mine-tile.reveal-mine{background:rgba(127,29,29,0.55);border-color:rgba(248,113,113,0.48);opacity:.85}
+.mines-banner{margin-top:10px;text-align:center;font-size:11px;font-weight:700;color:#E9D5FF;min-height:20px}
+@media(max-width:780px){.mines-wrap{grid-template-columns:1fr}.mines-grid{gap:6px}}
+
 /* Coin Rain Burst */
 .coin-rain-burst{position:fixed;inset:0;pointer-events:none;z-index:8800;overflow:hidden}
 .falling-gold-coin{position:fixed;top:-48px;width:32px;height:32px;border-radius:50%;background:radial-gradient(circle at 32% 30%,#FEF08A 0%,#FACC15 48%,#CA8A04 100%);border:2px solid #FEF9C3;box-shadow:0 0 14px rgba(250,204,21,0.75),inset 0 -3px 6px rgba(133,77,14,0.45);display:flex;align-items:center;justify-content:center;font-family:'Unbounded',sans-serif;font-size:9px;font-weight:900;color:#422006;animation:coinRainFall var(--dur,2.4s) cubic-bezier(.22,.61,.36,1) var(--delay,0s) forwards;will-change:transform,opacity}
@@ -1396,6 +1445,24 @@ body.abuse-quake-active .app-shell{animation:quakeShake .28s linear infinite}
   0%{transform:translate3d(0,0,0) rotate(0deg) scale(1);opacity:1}
   100%{transform:translate3d(34px,64px,0) rotate(36deg) scale(.86);opacity:0}
 }
+.falling-gold-coin img{width:100%;height:100%;object-fit:contain;display:block}
+.wager-bar-wrap{margin-top:8px;width:100%}
+.wager-bar-track{height:8px;border-radius:999px;background:rgba(255,255,255,0.1);overflow:hidden;border:1px solid rgba(196,181,253,0.28)}
+.wager-bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#9333EA,#C084FC,#FDE047);transition:width .3s ease}
+#snow-cursor-canvas{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9999}
+/* === Admin Abuse Live Stream PiP === */
+.abuse-live-pip{position:fixed;right:14px;top:76px;width:210px;border-radius:18px;overflow:hidden;z-index:9200;background:rgba(18,10,34,0.88);backdrop-filter:blur(16px);border:1px solid rgba(239,68,68,0.58);box-shadow:0 12px 34px rgba(0,0,0,0.55),0 0 22px rgba(239,68,68,0.28);user-select:none;touch-action:none}
+.abuse-live-pip.minimized{width:auto;border-radius:999px}
+.abuse-live-pip-head{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 9px;background:rgba(30,14,52,0.92);cursor:grab;font-size:10px;font-weight:800;color:#fff}
+.abuse-live-badge{display:inline-flex;align-items:center;gap:5px;color:#FCA5A5}
+.live-dot{width:7px;height:7px;border-radius:50%;background:#EF4444;box-shadow:0 0 8px #EF4444;animation:livePulse 1.1s ease-in-out infinite}
+@keyframes livePulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.85)}}
+.abuse-live-toggle-btn{width:22px;height:22px;border-radius:50%;border:1px solid rgba(255,255,255,0.22);background:rgba(255,255,255,0.1);color:#fff;font-size:11px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.abuse-live-frame-wrap{position:relative;width:100%;aspect-ratio:4/3;background:#0D071A;overflow:hidden}
+.abuse-live-pip.minimized .abuse-live-frame-wrap{display:none}
+.abuse-live-frame-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+.abuse-live-name{position:absolute;left:7px;bottom:6px;padding:2px 7px;border-radius:999px;background:rgba(0,0,0,0.58);font-size:9px;font-weight:700;color:#F8FAFC}
+@media(max-width:640px){.abuse-live-pip{width:148px;right:8px;top:66px}}
 </style>
 </head>
 <body>
@@ -1460,7 +1527,7 @@ body.abuse-quake-active .app-shell{animation:quakeShake .28s linear infinite}
 <div class="cases-showcase-grid" id="cases-showcase-grid"></div>
 <div class="case-opener-view" id="case-opener-view"></div>
 </section>
-<section class="mines-view" id="section-mines"><div class="prism-panel mines-placeholder-card"><div class="mines-preview-icon" aria-hidden="true"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="13" r="7"/><path d="M16 8l2-2"/><path d="M19 5l1-1"/></svg></div><span class="mines-status-pill">Скоро открытие</span><div class="mines-placeholder-title">Мины</div><div class="mines-placeholder-sub">Режим в разработке — скоро здесь появятся кристаллы и множители Brainrot House</div></div></section>
+<section class="mines-view" id="section-mines"><div id="mines-app-root" style="width:100%"></div></section>
 <section class="profile-view" id="section-profile">
 <div class="profile-layout">
 <div class="profile-left-stack">
@@ -1605,7 +1672,7 @@ const closeMobileDrawer=()=>{$('mobile-drawer')?.classList.remove('open');$('mob
 const escapeHtml=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 const sanitizeUrl=(u,f='')=>{const r=String(u??'').trim();if(!r)return f;if(/^https?:\/\//i.test(r))return r;if(/^[a-zA-Z0-9._\-\/]+(\?[a-zA-Z0-9._\-=&%]*)?$/.test(r)&&!r.startsWith('//')&&!r.includes('..'))return r;return f};
 const GH='https://github.com/forerer-afk/brainroterX/blob/main/',BA='https://github.com/andsa1yzl-hash/BrainAero/blob/main/';
-const DRAGON_CANNELLONI_IMG=GH+'dragoncannelloni.png?raw=true',COIN_IMG=BA+'Monetka.png?raw=true',SOURCE_BG_IMG=BA+'GaramaBG.png?raw=true',TARGET_BG_IMG=BA+'DragonBG.png?raw=true',ARENA_SKIN_IMG=BA+'Brainrots/MeowlMG.png?raw=true',MIN_DEPOSIT_FOR_WITHDRAW=41;
+const DRAGON_CANNELLONI_IMG=GH+'dragoncannelloni.png?raw=true',COIN_IMG='assets/Moneta.png',SOURCE_BG_IMG=BA+'GaramaBG.png?raw=true',TARGET_BG_IMG=BA+'DragonBG.png?raw=true',ARENA_SKIN_IMG=BA+'Brainrots/MeowlMG.png?raw=true',MIN_DEPOSIT_FOR_WITHDRAW=41;
 const BRAINROTS=[
 ['la_grande','La Grande Combination',4,GH+'lagrande.webp?raw=true'],
 ['nuclearo','Nuclearo Dinasauro',8,GH+'nuclearo.png?raw=true'],
@@ -1656,8 +1723,8 @@ const CASES_DATA=[
 {id:'base_case',name:'Базовый',price:9,img:'machines/1Machine.webp',barColor:CASE_BAR_GRADIENT,bonusType:null,poolIds:['la_grande','summer_base','taco_base','nuclearo','pot_of_gold_base','tang_tang','bunny_base','tictac_sahur']},
 {id:'money_case',name:'Денежный',price:99,img:'machines/3Machine.webp',barColor:CASE_BAR_GRADIENT,bonusType:null,poolIds:['la_secret_combinasion','la_jolly_grande','garama','gold_gold_gold','santa_sleigh','boppin_bunny','jolly_sahur','burguro','los_tacoritas','celestial_pegasus','capitano_moby','los_amigos_new','spooky_and_pumpky','noo_my_examen','gym_bros','cerberus','cooki_and_milki','jolly_jolly_sahur','guest_666','los_amigos_orig','rico_dinero','quackini_snakini','steakini_fattini','la_casa_boo']},
 {id:'cerber_case',name:'Адский',price:239,img:'machines/4Machine.webp',barColor:CASE_BAR_GRADIENT,bonusType:null,poolIds:['capitano_moby','los_amigos_new','spooky_and_pumpky','noo_my_examen','gym_bros','cerberus','cooki_and_milki','jolly_jolly_sahur','guest_666','los_amigos_orig','rico_dinero','quackini_snakini','steakini_fattini','la_casa_boo','foxini_lanternini','la_breakfast','dragon_cannelloni']},
-{id:'electric_case',name:'Электрический',price:589,img:'machines/5Machine.webp',barColor:CASE_BAR_GRADIENT,bonusType:null,poolIds:['los_amigos_orig','rico_dinero','quackini_snakini','steakini_fattini','la_casa_boo','foxini_lanternini','la_breakfast','dragon_cannelloni','hydra_bunny']},
-{id:'kraker_case',name:'Королевский',price:1899,img:'machines/7Machine.webp',barColor:CASE_BAR_GRADIENT,bonusType:null,poolIds:['la_breakfast','dragon_cannelloni','hydra_bunny']}
+{id:'tg_channel_case',name:'За подписку',price:0,img:'machines/5Machine.webp',barColor:CASE_BAR_GRADIENT,bonusType:'tg_channel',requirementText:'Подпишись на @BrainHouse1 и забирай 2–7 монет каждые 24 часа',poolIds:[]},
+{id:'tg_nick_case',name:'За ник',price:0,img:'machines/7Machine.webp',barColor:CASE_BAR_GRADIENT,bonusType:'tg_nickname',requirementText:'Добавь @BrainHouse1 в имя или ник Telegram и забирай 2–7 монет каждые 24 часа',poolIds:[]}
 ];
 const RTP_FACTOR=.94,MAX_UPGRADE_CHANCE=75;
 const API_BASE=(location.hostname.includes('onrender.com')||location.hostname==='localhost'||location.hostname==='127.0.0.1')?'':'https://brainaero.onrender.com';
@@ -1669,7 +1736,7 @@ const DEPOSIT_CATALOG=[
 ];
 const WITHDRAWABLE_IDS=new Set(['garama','burguro','cerberus','dragon_cannelloni']);
 const WITHDRAWABLE_NAMES=new Set(['Garama and Madundung','Burguro and Fryuro','Cerberus','Dragon Cannelloni']);
-const appState={userProfile:{id:0,username:'',fullName:'Игрок',photoUrl:''},balance:0,totalDeposited:0,hasQualifyingDeposit:false,inventory:[],bestDrop:null,tgBonusLastAt:0,nickBonusLastAt:0,tgShareCount:0,bonusCooldownMs:72e6,selectedUids:[],targetBrainrotId:null,sortMode:'desc',targetSortMode:'asc',mobileListTab:'inv',isSpinning:false,balanceStake:0,turboMode:false,currentRotation:0,sellAllArmed:false,sellAllTimer:null,isAdmin:false,consoleLogs:[],activeCaseId:null,caseSpinSpeed:'normal',caseOpenMult:1,isCaseOpening:false,depositCart:{},depositStep:'catalog',activeDepositReq:null,adminTab:'general',adminPlayer:null,adminPlayerQuery:'',adminAnnounceStatus:'',withdrawalsEnabled:true,arenaEnabled:true,arenaSubtab:'play',arenaX:50,arenaY:55,arenaDir:'right',arenaPlayers:[],arenaChat:[],arenaTimer:null,arenaIn:false,myWithdrawRequests:[],withdrawQueueLength:0,selectedWithdrawUids:new Set()};
+const appState={userProfile:{id:0,username:'',fullName:'Игрок',photoUrl:''},balance:0,totalDeposited:0,hasQualifyingDeposit:false,inventory:[],bestDrop:null,tgBonusLastAt:0,nickBonusLastAt:0,tgShareCount:0,bonusCooldownMs:864e5,selectedUids:[],targetBrainrotId:null,sortMode:'desc',targetSortMode:'asc',mobileListTab:'inv',isSpinning:false,balanceStake:0,turboMode:false,currentRotation:0,sellAllArmed:false,sellAllTimer:null,isAdmin:false,consoleLogs:[],activeCaseId:null,caseSpinSpeed:'normal',caseOpenMult:1,isCaseOpening:false,depositCart:{},depositStep:'catalog',activeDepositReq:null,adminTab:'general',adminPlayer:null,adminPlayerQuery:'',adminAnnounceStatus:'',withdrawalsEnabled:true,arenaEnabled:true,arenaSubtab:'play',arenaX:50,arenaY:55,arenaDir:'right',arenaPlayers:[],arenaChat:[],arenaTimer:null,arenaIn:false,myWithdrawRequests:[],withdrawQueueLength:0,selectedWithdrawUids:new Set()};
 class AeroParticleField{
 constructor(c){this.canvas=c;this.ctx=c.getContext('2d');this.reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;this.particles=[];this.palette=['168,85,247','192,132,252','124,58,237','139,92,246'];this.resize();addEventListener('resize',()=>this.resize(),{passive:true});const cnt=this.reduced?16:(innerWidth<=860?24:44);for(let i=0;i<cnt;i++)this.particles.push(this.cp(true));if(this.reduced){this.draw()}else{this.loop()}}
 resize(){this.canvas.width=innerWidth;this.canvas.height=innerHeight}
@@ -1698,7 +1765,7 @@ const api=(p,o={})=>fetch(API_BASE+p,{headers:getAuthHeaders(),...o});
 function applyServerState(s,ab=false){
 if(!s||typeof s!=='object')return;
 if(s.user)appState.userProfile={id:s.user.id||0,username:s.user.username||'',fullName:s.user.fullName||'Игрок',photoUrl:s.user.photoUrl||''};
-['balance','totalDeposited','tgBonusLastAt','nickBonusLastAt','tgShareCount','bonusCooldownMs'].forEach(k=>{if(typeof s[k]==='number')appState[k]=s[k]});
+['balance','totalDeposited','wagerRequired','wagered','wagerRemaining','tgBonusLastAt','nickBonusLastAt','tgShareCount','bonusCooldownMs'].forEach(k=>{if(typeof s[k]==='number')appState[k]=s[k]});
 if(typeof s.canWithdrawByDeposit==='boolean')appState.hasQualifyingDeposit=s.canWithdrawByDeposit;
 if(Array.isArray(s.inventory))appState.inventory=s.inventory;
 if(s.bestDrop!==undefined)appState.bestDrop=s.bestDrop;
@@ -1728,7 +1795,7 @@ if(sec==='arena')sec='upgrader';
 document.querySelectorAll('.top-nav-btn,.drawer-nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.section===sec));
 $('drawer-profile-card')?.classList.toggle('active',sec==='profile');
 $('topbar-avatar-btn')?.classList.toggle('active',sec==='profile');
-if(sec==='cases'){closeCaseScene();renderCasesShowcase()}else if(sec==='profile')renderProfileView();else if(sec==='upgrader'){renderInventory();renderTargetCatalog();syncArenaUI()}
+if(sec==='cases'){closeCaseScene();renderCasesShowcase()}else if(sec==='mines'){initMinesView()}else if(sec==='profile')renderProfileView();else if(sec==='upgrader'){renderInventory();renderTargetCatalog();syncArenaUI()}
 }
 function getSelectedEntries(){const q=getActiveWithdrawUidsSet();return appState.selectedUids.filter(u=>!q.has(u)).map(u=>{const entry=appState.inventory.find(i=>i.uid===u),b=entry?getBrainrotById(entry.brainrotId):null;return entry&&b?{entry,b}:null}).filter(Boolean)}
 const getSelectedTotalPrice=()=>getSelectedEntries().reduce((s,x)=>s+x.b.price,0);
@@ -1822,7 +1889,9 @@ const idCard=$('profile-identity-card'),invGrid=$('profile-inv-grid'),invCnt=$('
 if(invCnt)invCnt.textContent=`${appState.inventory.length}/100`;
 const elig=canUserWithdraw(),depSum=Math.round(Number(appState.totalDeposited||0));
 if(idCard){const u=appState.userProfile||{},fn=u.fullName||'Игрок',un=u.username?`@${u.username}`:'Без юзернейма',ini=escapeHtml((fn.trim()[0]||'U').toUpperCase()),ph=sanitizeUrl(u.photoUrl||'');idCard.innerHTML=`<div class="user-avatar-ring"><div class="user-avatar-inner">${ph?`<img src="${escapeHtml(ph)}" alt="${escapeHtml(fn)}" onerror="this.parentElement.textContent='${ini}'">`:ini}</div></div><div class="user-tg-fullname">${escapeHtml(fn)}</div><div class="user-tg-handle">${escapeHtml(un)}</div><div class="profile-stats-row"><div class="profile-stat-box"><div class="profile-stat-label">Пополнено</div><div class="profile-stat-val">${depSum}/${MIN_DEPOSIT_FOR_WITHDRAW}</div></div><div class="profile-stat-box"><div class="profile-stat-label">Баланс</div><div class="profile-stat-val">${Math.round(Number(appState.balance)||0)}</div></div></div>`}
-if(ruleB)ruleB.innerHTML=elig?`<div class="deposit-rule-banner unlocked"><div style="font-size:10.5px;font-weight:700;color:#E9D5FF">Лимит вывода открыт • Пополнено: <span style="color:#C4B5FD">${depSum} / ${MIN_DEPOSIT_FOR_WITHDRAW} м.</span></div><button class="mini-btn" onclick="openDepositModal()">+ Пополнить ещё</button></div>`:`<div class="deposit-rule-banner locked"><div style="font-size:10.5px;font-weight:700;color:#93C5FD;line-height:1.4">Для вывода необходимо пополнение от <b>${MIN_DEPOSIT_FOR_WITHDRAW} монет</b> • Пополнено: <span>${depSum} / ${MIN_DEPOSIT_FOR_WITHDRAW} м.</span></div><button class="mini-btn sell-all" onclick="openDepositModal()">Пополнить от ${MIN_DEPOSIT_FOR_WITHDRAW} м.</button></div>`;
+const wReq=Math.round(Number(appState.wagerRequired)||0),wDone=Math.round(Number(appState.wagered)||0),wRem=Math.max(0,wReq-wDone),wPct=wReq>0?Math.min(100,Math.round((wDone/wReq)*100)):100;
+const wagerBlock=wRem>0?`<div class="wager-bar-wrap"><div style="display:flex;justify-content:space-between;font-size:10px;font-weight:700;color:#FEF08A;margin-bottom:4px"><span>Отыгрыш: ${wDone} / ${wReq} м.</span><span>Осталось ${wRem} м.</span></div><div class="wager-bar-track"><div class="wager-bar-fill" style="width:${wPct}%"></div></div></div>`:(wReq>0?`<div style="font-size:10px;font-weight:700;color:#C4B5FD;margin-top:6px">Отыгрыш выполнен (${wDone} / ${wReq} м.)</div>`:'');
+if(ruleB)ruleB.innerHTML=elig?`<div class="deposit-rule-banner unlocked" style="flex-direction:column;align-items:stretch"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><div style="font-size:10.5px;font-weight:700;color:#E9D5FF">Лимит вывода открыт • Пополнено: <span style="color:#C4B5FD">${depSum} / ${MIN_DEPOSIT_FOR_WITHDRAW} м.</span></div><button class="mini-btn" onclick="openDepositModal()">+ Пополнить ещё</button></div>${wagerBlock}</div>`:`<div class="deposit-rule-banner locked" style="flex-direction:column;align-items:stretch"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><div style="font-size:10.5px;font-weight:700;color:#93C5FD;line-height:1.4">${wRem>0&&depSum>=MIN_DEPOSIT_FOR_WITHDRAW?`Для вывода завершите отыгрыш`:`Для вывода необходимо пополнение от <b>${MIN_DEPOSIT_FOR_WITHDRAW} монет</b> • Пополнено: <span>${depSum} / ${MIN_DEPOSIT_FOR_WITHDRAW} м.</span>`}</div><button class="mini-btn sell-all" onclick="openDepositModal()">Пополнить от ${MIN_DEPOSIT_FOR_WITHDRAW} м.</button></div>${wagerBlock}</div>`;
 const act=getActiveWithdrawUidsSet(),picked=elig?Array.from(appState.selectedWithdrawUids).filter(u=>!act.has(u)&&isBrainrotWithdrawable(getBrainrotById(appState.inventory.find(i=>i.uid===u)?.brainrotId))):[];
 appState.selectedWithdrawUids=new Set(picked);
 if(multiB){if(picked.length){const ps=picked.reduce((s,u)=>s+(getBrainrotById(appState.inventory.find(i=>i.uid===u)?.brainrotId)?.price||0),0);multiB.innerHTML=`<div class="multi-withdraw-bar"><div style="font-size:11px;font-weight:700;color:#F8FAFC">Выбрано: <span style="color:#C4B5FD">${picked.length} шт.</span> • Сумма: <span style="color:#C4B5FD">${ps} м.</span></div><div style="display:flex;gap:7px;flex-wrap:wrap"><button class="mini-btn" onclick="clearWithdrawSelection()">Сбросить</button><button class="upgrade-cta" style="flex:0 0 auto;padding:8px 13px;font-size:10px" onclick="openMultiWithdrawModal()">Вывести выбранные (${picked.length})</button></div></div>`}else multiB.innerHTML=''}
@@ -1906,7 +1975,7 @@ const l=chamber.querySelector('.lottery-stage-label');if(l)l.textContent=`Выб
 function buildLotteryOrbsHtml(pool,isCoin=false){
 lotteryPickedOrbIdx=null;
 const sc=escapeHtml(sanitizeUrl(COIN_IMG));
-if(isCoin){return LOTTERY_ORB_SLOTS.slice(0,14).map(([x,y],i)=>`<div class="glass-orb orb-sm orb-float-${i%3}" data-oidx="${i}" onclick="pickLuckyOrb(${i},this)" style="left:${x}%;top:${y}%;animation-delay:${-(i*0.37).toFixed(2)}s"><img src="${sc}" alt="Монета"></div>`).join('')}
+if(isCoin){return LOTTERY_ORB_SLOTS.slice(0,14).map(([x,y],i)=>{const val=2+(i%6);return`<div class="glass-orb orb-sm is-coin-orb orb-float-${i%3}" data-oidx="${i}" data-coinval="${val}" onclick="pickLuckyOrb(${i},this)" style="left:${x}%;top:${y}%;animation-delay:${-(i*0.37).toFixed(2)}s"><img src="${sc}" alt="Монета"><span class="coin-orb-num">${val}</span></div>`}).join('')}
 if(!pool?.length)return'';
 const count=Math.min(LOTTERY_ORB_SLOTS.length,Math.max(12,pool.length));
 return Array.from({length:count},(_,i)=>{const[x,y]=LOTTERY_ORB_SLOTS[i%LOTTERY_ORB_SLOTS.length],b=pool[i%pool.length],sm=i%3===1?'orb-sm':'';return`<div class="glass-orb ${sm} orb-float-${i%3}" data-oidx="${i}" title="${escapeHtml(b.name)}" onclick="pickLuckyOrb(${i},this)" style="left:${x}%;top:${y}%;animation-delay:${-(i*0.41).toFixed(2)}s"><img src="${escapeHtml(sanitizeUrl(b.img))}" alt="${escapeHtml(b.name)}"></div>`}).join('');
@@ -2025,6 +2094,120 @@ if(!orbs.length){onDone?.();return}
 const resetChamber=()=>{
 chamber.classList.remove('energized','vortex-active','shaking');
 if(spot)spot.style.transform='';
+chamber.querySelectorAll('.vortex-mote,.vortex-ring-fx,.orb-lock-reticle,.orb-drop-streak,.gacha-split-cap,.gacha-flash-core').forEach(el=>el.remove());
+orbs.forEach((o,i)=>{
+try{o.getAnimations?.().forEach(a=>a.cancel())}catch{}
+const[hx,hy]=LOTTERY_ORB_SLOTS[i%LOTTERY_ORB_SLOTS.length];
+o.classList.remove('dimmed','falling-winner','user-picked','scan-lit');
+o.style.opacity='';o.style.left=hx+'%';o.style.top=hy+'%';o.style.zIndex='';o.style.transform='';
+});
+lotteryPickedOrbIdx=null;
+if(lbl)lbl.textContent='Нажми на шар или жми «Крутить»';
+};
+const chW=chamber.clientWidth||360,chH=chamber.clientHeight||330,cx=chW/2,cy=chH*0.50;
+const vortexDur=fast?1100:2500,startT=performance.now();
+const winCount=Math.min(wonItems.length,orbs.length);
+const pickedIdxs=[];
+if(lotteryPickedOrbIdx!==null&&orbs[lotteryPickedOrbIdx])pickedIdxs.push(lotteryPickedOrbIdx);
+while(pickedIdxs.length<winCount){const r=Math.floor(Math.random()*orbs.length);if(!pickedIdxs.includes(r))pickedIdxs.push(r)}
+const r1=document.createElement('div');r1.className='vortex-ring-fx';r1.style.width=Math.min(chW,chH)*0.72+'px';r1.style.height=Math.min(chW,chH)*0.72+'px';chamber.appendChild(r1);
+const r2=document.createElement('div');r2.className='vortex-ring-fx r2';r2.style.width=Math.min(chW,chH)*0.48+'px';r2.style.height=Math.min(chW,chH)*0.48+'px';chamber.appendChild(r2);
+orbs.forEach(o=>{try{o.getAnimations?.().forEach(a=>a.cancel())}catch{};o.classList.remove('dimmed','falling-winner','scan-lit');o.style.opacity=''});
+chamber.classList.add('energized','vortex-active');
+if(lbl)lbl.textContent='Вихрь набирает обороты...';
+let lastTick=-1,lastMote=0,doneVortex=false;
+const baseRx=chW*0.37,baseRy=chH*0.31;
+const finishVortex=()=>{
+if(doneVortex)return;doneVortex=true;
+if(activeVortexRaf){cancelAnimationFrame(activeVortexRaf);activeVortexRaf=null}
+orbs.forEach(o=>o.classList.remove('scan-lit'));
+if(lbl)lbl.textContent=winCount>1?'Вихрь выбрал шары!':'Вихрь поймал шар!';
+try{SoundFX.click(1160,.055,.11)}catch{}
+try{triggerHaptic('medium')}catch{}
+orbs.forEach((o,i)=>{if(!pickedIdxs.includes(i)){o.classList.add('dimmed');o.classList.remove('user-picked')}});
+pickedIdxs.forEach((oidx,k)=>{
+const orb=orbs[oidx],item=wonItems[k]||wonItems[0];
+orb.classList.remove('dimmed','user-picked');orb.classList.add('falling-winner');
+if(isCoin){
+const numEl=orb.querySelector('.coin-orb-num');if(numEl)numEl.textContent=String(item?.reward??2);
+}else{
+const img=orb.querySelector('img');if(img){const b=(item&&getBrainrotById(item.id))||item||pool[0];if(b?.img){img.src=sanitizeUrl(b.img);img.alt=b.name||''}}
+}
+const targetX=winCount===1?cx:Math.max(40,Math.min(chW-40,chW*0.2+((chW*0.6)/(Math.max(1,winCount-1)))*k));
+const targetY=cy;
+const ret=document.createElement('div');ret.className='orb-lock-reticle';ret.style.left=targetX+'px';ret.style.top=targetY+'px';chamber.appendChild(ret);
+orb.style.left=targetX+'px';orb.style.top=targetY+'px';
+try{
+orb.animate([
+{transform:'translate(-50%,-50%) scale(0.95)',opacity:0.95},
+{transform:'translate(-50%,-50%) scale(1.62)',opacity:1,offset:0.65},
+{transform:'translate(-50%,-50%) scale(1.48)',opacity:1}
+],{duration:fast?380:560,easing:'cubic-bezier(0.16,0.9,0.28,1)',fill:'forwards'});
+}catch{}
+try{spawnDropStreak(chamber,targetX,targetY)}catch{}
+});
+activeLotteryTimers.push(setTimeout(()=>{
+try{SoundFX.win()}catch{}
+try{triggerHaptic('success')}catch{}
+pickedIdxs.forEach((oidx,k)=>{
+const targetX=winCount===1?cx:Math.max(40,Math.min(chW-40,chW*0.2+((chW*0.6)/(Math.max(1,winCount-1)))*k));
+try{spawnGlassShatter(chamber,targetX,cy)}catch{}
+});
+activeLotteryTimers.push(setTimeout(()=>{
+try{showLotteryRevealOverlay(isCoin?wonItems:wonItems.map(x=>getBrainrotById(x.id)||x),isCoin)}catch{}
+try{onDone?.()}catch{}
+resetChamber();
+},fast?300:480));
+},fast?440:640));
+};
+const stepVortex=()=>{
+if(doneVortex)return;
+const elapsed=Math.max(0,performance.now()-startT),p=Math.max(0,Math.min(1,elapsed/vortexDur));
+const speedCurve=Math.sin(p*Math.PI);
+const angleBase=elapsed*(fast?0.0095:0.0068)*(0.55+speedCurve*1.35);
+const pull=p<0.75?1:(1-((p-0.75)/0.25)*0.42);
+orbs.forEach((o,i)=>{
+const ring=i%2===0?0:1;
+const dir=ring===0?1:-1;
+const phase=(i/orbs.length)*Math.PI*2;
+const radScale=(ring===0?0.95:0.62)*pull;
+const ang=angleBase*dir*(ring===0?1:1.38)+phase;
+const x=cx+Math.cos(ang)*baseRx*radScale;
+const y=cy+Math.sin(ang)*baseRy*radScale;
+const depth=Math.sin(ang);
+const sc=0.78+0.36*(depth*0.5+0.5)+speedCurve*0.12;
+o.style.left=x.toFixed(1)+'px';
+o.style.top=y.toFixed(1)+'px';
+o.style.zIndex=String(Math.round(depth*10)+12);
+o.style.transform=`translate(-50%,-50%) scale(${sc.toFixed(2)})`;
+});
+if(spot)spot.style.transform=`translateX(-50%) rotate(${(Math.sin(elapsed*0.006)*42*speedCurve).toFixed(1)}deg)`;
+if(elapsed-lastMote>(fast?75:55)){lastMote=elapsed;try{spawnVortexMote(chamber,cx,cy,baseRx*pull,baseRy*pull)}catch{}}
+const tick=Math.floor(p*(fast?9:16));
+if(tick!==lastTick){
+lastTick=tick;
+orbs.forEach(o=>o.classList.remove('scan-lit'));
+const lit=p>0.8?pickedIdxs[0]:Math.floor(Math.random()*orbs.length);
+if(orbs[lit])orbs[lit].classList.add('scan-lit');
+try{SoundFX.reelTick(tick)}catch{}
+try{triggerHaptic('light')}catch{}
+if(p>0.62&&lbl)lbl.textContent='Замедление и захват...';
+}
+if(p<1){activeVortexRaf=requestAnimationFrame(stepVortex);return}
+finishVortex();
+};
+activeVortexRaf=requestAnimationFrame(stepVortex);
+activeLotteryTimers.push(setTimeout(finishVortex,vortexDur+250));
+}
+function _oldGachaUnused({chamberId,pool,wonItems,isCoin=false,fast=false,onDone}){
+clearLotteryRun();
+const chamber=$(chamberId),lbl=chamber?.querySelector('.lottery-stage-label'),spot=chamber?.querySelector('.lottery-spotlight');
+if(!chamber||!wonItems?.length){onDone?.();return}
+const orbs=Array.from(chamber.querySelectorAll('.glass-orb'));
+if(!orbs.length){onDone?.();return}
+const resetChamber=()=>{
+chamber.classList.remove('energized','vortex-active','shaking');
+if(spot)spot.style.transform='';
 chamber.querySelectorAll('.vortex-mote,.orb-lock-reticle,.orb-drop-streak,.gacha-split-cap,.gacha-flash-core').forEach(el=>el.remove());
 orbs.forEach((o,i)=>{
 try{o.getAnimations?.().forEach(a=>a.cancel())}catch{}
@@ -2133,10 +2316,8 @@ function renderCaseOpenerView(){
 const op=$('case-opener-view'),c=CASES_DATA.find(x=>x.id===appState.activeCaseId);if(!op||!c)return;
 const sc=escapeHtml(sanitizeUrl(COIN_IMG));
 if(c.bonusType){
-const isTg=c.bonusType==='tg_channel',la=isTg?appState.tgBonusLastAt:appState.nickBonusLastAt,df=Date.now()-(la||0),cd=!!(la&&df<appState.bonusCooldownMs),rt=cd?formatCooldownRemaining(appState.bonusCooldownMs-df):'',scount=Math.min(3,Number(appState.tgShareCount)||0);
-const shareBlock=isTg&&!cd?`<div style="display:flex;flex-direction:column;gap:7px;max-width:440px;width:100%;margin:0 auto"><div style="padding:10px 12px;border-radius:14px;background:rgba(7,20,38,.92);border:1px solid rgba(59,130,246,.34);font-size:10px;color:#E2E8F0;line-height:1.45;white-space:pre-line;text-align:left">Привет, нашел автоматы по Steal a Brainrot\nЗаходи тоже!\n@BrainrotAero</div><button class="back-cases-btn" style="width:100%;padding:11px;border-color:${scount>=3?'#C4B5FD':'rgba(59,130,246,.5)'};color:${scount>=3?'#C4B5FD':'#fff'}" onclick="shareTgCaseMessage()">${scount>=3?'Готово: переслано (3/3)':`Переслать другу (${scount}/3)`}</button></div>`:'';
-const btnDisabled=cd||(isTg&&scount<3);
-op.innerHTML=`<div class="case-scene-header"><button class="back-cases-btn" onclick="closeCaseScene()">‹ Назад к автоматам</button></div><div class="case-hero-stage" style="padding:20px 14px"><img class="case-hero-img" src="${escapeHtml(sanitizeUrl(c.img))}" alt="${escapeHtml(c.name)}" onerror="this.onerror=null;this.src=getMachineFallbackUrl('${escapeHtml(c.id)}')"><div class="case-hero-name">${escapeHtml(c.name)}</div><div style="font-size:11px;font-weight:700;color:#E9D5FF;text-align:center;max-width:340px;line-height:1.4">${escapeHtml(c.requirementText||'')}</div><div class="case-price-pill" style="margin-top:6px"><span class="aero-coin" style="width:15px;height:15px"><img src="${sc}" alt="C"></span><span>2–5 монет раз в 20 часов</span></div></div><div class="case-roulettes-stack"><div class="lottery-chamber" id="bonus-lottery-chamber"><div class="lottery-vortex-glow"></div><div class="lottery-spotlight"></div><div class="lottery-stage-label">Нажми на капсулу или проверь награду</div><div class="lottery-orb-field">${buildLotteryOrbsHtml([],true)}</div></div></div>${shareBlock}<div id="case-result-banner" style="text-align:center;font-size:11px;font-weight:700;color:#E2E8F0;min-height:22px"></div><button class="case-open-cta" id="case-spin-btn" ${btnDisabled?'disabled':''} onclick="claimBonusCase()">${cd?`Доступно через ${escapeHtml(rt)}`:isTg&&scount<3?`Перешлите ещё ${3-scount} друзьям`:'Проверить и открыть капсулу'}</button>`;return;
+const isTg=c.bonusType==='tg_channel',la=isTg?appState.tgBonusLastAt:appState.nickBonusLastAt,df=Date.now()-(la||0),cd=!!(la&&df<appState.bonusCooldownMs),rt=cd?formatCooldownRemaining(appState.bonusCooldownMs-df):'';
+op.innerHTML=`<div class="case-scene-header"><button class="back-cases-btn" onclick="closeCaseScene()">‹ Назад к автоматам</button></div><div class="case-hero-stage" style="padding:20px 14px"><img class="case-hero-img" src="${escapeHtml(sanitizeUrl(c.img))}" alt="${escapeHtml(c.name)}" onerror="this.onerror=null;this.src=getMachineFallbackUrl('${escapeHtml(c.id)}')"><div class="case-hero-name">${escapeHtml(c.name)}</div><div style="font-size:11px;font-weight:700;color:#E9D5FF;text-align:center;max-width:360px;line-height:1.4">${escapeHtml(c.requirementText||'')}</div><div class="case-price-pill" style="margin-top:6px"><span class="aero-coin" style="width:15px;height:15px"><img src="${sc}" alt="C"></span><span>2–7 монет раз в 24 часа</span></div></div><div class="case-roulettes-stack"><div class="lottery-chamber" id="bonus-lottery-chamber"><div class="lottery-vortex-glow"></div><div class="lottery-spotlight"></div><div class="lottery-stage-label">Нажми на шар или проверь награду</div><div class="lottery-orb-field">${buildLotteryOrbsHtml([],true)}</div></div></div><div id="case-result-banner" style="text-align:center;font-size:11px;font-weight:700;color:#E2E8F0;min-height:22px"></div><button class="case-open-cta" id="case-spin-btn" ${cd?'disabled':''} onclick="claimBonusCase()">${cd?`Доступно через ${escapeHtml(rt)}`:'Проверить и крутить вихрь'}</button>`;return;
 }
 const pool=getCasePool(c),tc=c.price*appState.caseOpenMult;
 op.innerHTML=`<div class="case-scene-header"><button class="back-cases-btn" onclick="closeCaseScene()">‹ Назад к автоматам</button><div class="case-price-pill"><span class="aero-coin" style="width:15px;height:15px"><img src="${sc}" alt="C"></span><span>${Number(c.price)||0} за 1 шт.</span></div></div><div class="case-hero-stage"><div class="case-bg-parade">${pool.slice(0,6).map(b=>`<img src="${escapeHtml(sanitizeUrl(b.img))}" alt="">`).join('')}</div><img class="case-hero-img" src="${escapeHtml(sanitizeUrl(c.img))}" alt="${escapeHtml(c.name)}" onerror="this.onerror=null;this.src=getMachineFallbackUrl('${escapeHtml(c.id)}')"><div class="case-hero-name">${escapeHtml(c.name)}</div></div><div class="case-roulettes-stack"><div class="lottery-chamber" id="case-lottery-chamber"><div class="lottery-vortex-glow"></div><div class="lottery-spotlight"></div><div class="lottery-stage-label">Нажми на капсулу или жми «Крутить»</div><div class="lottery-orb-field">${buildLotteryOrbsHtml(pool,false)}</div></div></div><div id="case-result-banner" style="text-align:center;font-size:11px;font-weight:700;color:#E2E8F0;min-height:22px"></div><div class="case-controls-stack"><div class="case-seg-row"><button class="case-seg-btn ${appState.caseSpinSpeed==='normal'?'active':''}" onclick="setCaseSpeed('normal')">Обычное</button><button class="case-seg-btn ${appState.caseSpinSpeed==='fast'?'active':''}" onclick="setCaseSpeed('fast')">Быстрое</button></div><div class="case-seg-row five-cols">${[1,2,3,5,10].map(m=>`<button class="case-seg-btn ${appState.caseOpenMult===m?'active':''}" onclick="setCaseMult(${m})">${m}X</button>`).join('')}</div></div><button class="case-open-cta" id="case-spin-btn" onclick="spinActiveCase()">Крутить за ${Number(tc)||0} монет</button><div class="case-loot-list-title">Содержимое автомата</div><div class="case-loot-grid">${pool.map(b=>`<div class="loot-preview-card"><img src="${escapeHtml(sanitizeUrl(b.img))}" alt="${escapeHtml(b.name)}" loading="lazy"><div class="loot-preview-name">${escapeHtml(b.name)}</div><div class="loot-preview-price"><span class="aero-coin" style="width:11px;height:11px;vertical-align:middle"><img src="${sc}" alt="C"></span>${Number(b.price)||0}</div></div>`).join('')}</div>`;
@@ -2439,6 +2620,16 @@ tc.innerHTML=`
 <div style="font-size:9px;color:#CBD5E1;margin-top:2px">${ab.coinRainActive?'Сейчас активно: всем онлайн капает по 1–3 монетки каждые 10 сек':'Нажми ВКЛ, чтобы запустить раздачу падающих монет'}</div>
 </div>
 <button class="mini-btn" style="flex-shrink:0;padding:8px 13px;font-weight:800;border-color:${ab.coinRainActive?'#FDE047':'rgba(196,181,253,0.35)'};background:${ab.coinRainActive?'rgba(245,158,11,0.32)':'rgba(36,24,60,0.72)'};color:${ab.coinRainActive?'#FEF08A':'#fff'}" onclick="adminToggleCoinRain(${!ab.coinRainActive})">${ab.coinRainActive?'ВЫКЛ':'ВКЛ'}</button>
+</div>
+<div class="admin-box" style="margin-bottom:10px;border-color:${adminLiveRunning?'rgba(239,68,68,0.68)':'rgba(196,181,253,0.2)'}">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+<div>
+<div style="font-size:10.5px;font-weight:800;color:${adminLiveRunning?'#FCA5A5':'#E9D5FF'}">Эфир (камера / Iriun)</div>
+<div style="font-size:9px;color:#CBD5E1;margin-top:2px">${adminLiveRunning?'Идёт прямой эфир у всех игроков (~3 FPS, без звука)':'Выбери камеру (телефон или Iriun Webcam) и нажми ВКЛ'}</div>
+</div>
+<button class="mini-btn" style="flex-shrink:0;padding:8px 13px;font-weight:800;border-color:${adminLiveRunning?'#EF4444':'rgba(196,181,253,0.35)'};background:${adminLiveRunning?'rgba(239,68,68,0.35)':'rgba(36,24,60,0.72)'};color:#fff" onclick="${adminLiveRunning?'stopAdminLiveStream()':'startAdminLiveStream()'}">${adminLiveRunning?'СТОП':'ВКЛ'}</button>
+</div>
+<select id="admin-live-cam-select" style="margin-top:7px;width:100%;padding:7px 9px;border-radius:10px;border:1px solid rgba(196,181,253,0.26);background:rgba(15,10,30,0.86);color:#F8FAFC;font-size:10px;font-weight:700;outline:none" onfocus="refreshAdminCameraList()"><option value="">Камера по умолчанию (Iriun / фронталка)</option></select>
 </div>
 <div class="admin-box" style="margin-bottom:10px">
 <div style="font-size:10.5px;font-weight:800;color:#C4B5FD;margin-bottom:6px">Ивенты на экране (${ab.activeEvent?`активен: ${ab.activeEvent}`:'нет'})</div>
@@ -2952,7 +3143,7 @@ const count=Math.min(18,8+gain*3);
 let html='';
 for(let i=0;i<count;i++){
 const l=(Math.random()*94+3).toFixed(1),dl=(Math.random()*0.9).toFixed(2),dur=(1.5+Math.random()*0.9).toFixed(2),sz=(18+Math.random()*12).toFixed(0);
-html+=`<span class="falling-gold-coin" style="left:${l}%;width:${sz}px;height:${sz}px;animation-delay:${dl}s;animation-duration:${dur}s">BH</span>`;
+html+=`<span class="falling-gold-coin" style="left:${l}%;width:${sz}px;height:${sz}px;animation-delay:${dl}s;animation-duration:${dur}s;background:none;border:none;box-shadow:none"><img src="assets/Moneta.png" alt="Coin"></span>`;
 }
 layer.innerHTML=html;
 document.body.appendChild(layer);
@@ -3069,6 +3260,7 @@ lastSeenCoinRainTick=crTick;
 }
 renderAbuseChat();
 applyAbuseEventVfx(d.activeEvent||null);
+syncLivePipState(d);
 const bid=Number(d.depositBannerId)||0;
 if(bid>lastSeenBannerId&&Number(d.depositMult)>1){
 lastSeenBannerId=bid;
@@ -3132,7 +3324,237 @@ renderPresetStripButtons();applyUpgraderCustom();initZoneHandleDrag();
 initTelegramAndState();
 startAbusePolling();
 });
+/* === MINES GAME === */
+const minesState={minesCount:2,betType:'coins',coinAmount:10,brainrotUid:'',game:null,busy:false,msg:''};
+function calcMinesMultClient(minesCount,safePicks){
+const m=Number(minesCount)||2,k=Number(safePicks)||0;if(k<=0)return 1;
+if(m===2&&k===1)return 0.87;if(m===2&&k===2)return 0.97;if(m===2&&k===3)return 1.03;
+let fair=1;for(let i=0;i<k;i++)fair*=(25-i)/Math.max(1,25-m-i);
+const rtp=m>=24?0.90:m>=10?0.90:m>=5?0.85:m===3?0.85:0.82;
+return Math.max(0.87,Math.round(fair*rtp*100)/100);
+}
+async function initMinesView(){
+try{const r=await api('/api/mines/state'),d=await r.json();if(r.ok)minesState.game=d.game||null}catch{}
+renderMinesUI();
+}
+function setMinesCount(cnt){if(minesState.game?.active)return;minesState.minesCount=cnt;SoundFX.click(760,.02,.05);renderMinesUI()}
+function setMinesBetType(tp){if(minesState.game?.active)return;minesState.betType=tp;SoundFX.click(740,.02,.05);renderMinesUI()}
+function setMinesCoinQuick(val){
+if(minesState.game?.active)return;
+const maxB=Math.max(0,Math.floor(Number(appState.balance)||0));
+minesState.coinAmount=val==='max'?Math.max(5,maxB):Math.max(5,Math.min(maxB||5,Number(val)||5));
+renderMinesUI();
+}
+function onMinesCoinInput(v){minesState.coinAmount=Math.max(5,Math.floor(Number(v)||5))}
+function onMinesBrSelect(v){minesState.brainrotUid=String(v||'')}
+async function startMinesGame(){
+if(minesState.busy||minesState.game?.active)return;
+minesState.busy=true;minesState.msg='';renderMinesUI();
+try{
+const payload={minesCount:minesState.minesCount,betType:minesState.betType,coinAmount:minesState.coinAmount,brainrotUid:minesState.brainrotUid};
+const r=await api('/api/mines/start',{method:'POST',body:JSON.stringify(payload)}),d=await r.json();
+if(!r.ok){SoundFX.lose();triggerHaptic('error');minesState.msg=d.error||'Не удалось начать игру';minesState.busy=false;renderMinesUI();return}
+applyServerState(d,false);minesState.game=d.game;minesState.busy=false;SoundFX.click(920,.03,.08);triggerHaptic('light');renderMinesUI();
+}catch{minesState.msg='Ошибка соединения';minesState.busy=false;renderMinesUI()}
+}
+async function pickMineTile(idx){
+if(minesState.busy||!minesState.game?.active)return;
+if((minesState.game.revealed||[]).includes(idx))return;
+minesState.busy=true;
+try{
+const r=await api('/api/mines/pick',{method:'POST',body:JSON.stringify({index:idx})}),d=await r.json();
+if(!r.ok){minesState.msg=d.error||'Ошибка хода';minesState.busy=false;renderMinesUI();return}
+applyServerState(d,false);minesState.game=d.game;minesState.busy=false;
+if(d.result==='mine'){SoundFX.lose();triggerHaptic('error');minesState.msg='Бум! Вы попали на мину.'}
+else if(d.result==='won'){SoundFX.win();triggerHaptic('success');minesState.msg=formatMinesWinMsg(d.game?.payout)}
+else{SoundFX.click(860+(d.game?.revealed?.length||1)*55,.03,.07);triggerHaptic('light');minesState.msg=`Отлично! Текущий x${d.game.currentMult}`}
+renderMinesUI();
+}catch{minesState.msg='Ошибка соединения';minesState.busy=false;renderMinesUI()}
+}
+async function cashoutMinesGame(){
+if(minesState.busy||!minesState.game?.active||!(minesState.game.revealed?.length))return;
+minesState.busy=true;
+try{
+const r=await api('/api/mines/cashout',{method:'POST'}),d=await r.json();
+if(!r.ok){minesState.msg=d.error||'Ошибка вывода';minesState.busy=false;renderMinesUI();return}
+applyServerState(d,true);minesState.game=d.game;minesState.busy=false;SoundFX.win();triggerHaptic('success');
+minesState.msg=formatMinesWinMsg(d.game?.payout);renderMinesUI();
+}catch{minesState.msg='Ошибка соединения';minesState.busy=false;renderMinesUI()}
+}
+function formatMinesWinMsg(p){
+if(!p)return'Победа!';
+if(p.type==='brainrot'&&p.brainrot){return`Забрано x${p.mult}: ${p.brainrot.name} (${p.brainrot.price} м.)${p.change>0?` + ${p.change} м. сдачи`:''}`}
+return`Забрано x${p.mult}: +${p.coins} монет!`;
+}
+function renderMinesUI(){
+const root=$('mines-app-root');if(!root)return;
+const g=minesState.game,active=!!g?.active,sc=escapeHtml(sanitizeUrl(COIN_IMG));
+const mCount=active?g.minesCount:minesState.minesCount;
+const revealed=new Set(g?.revealed||[]),minePos=new Set(g?.minePositions||[]),hitIdx=g?.hitIndex;
+const maxSafe=25-mCount,safeCnt=g?.revealed?.length||0;
+const curMult=active?(g.currentMult||0):0;
+const nextMult=active?g.nextMult:calcMinesMultClient(mCount,1);
+const potWin=active?(g.potentialWin||0):0;
+const qSet=getActiveWithdrawUidsSet();
+const invItems=(appState.inventory||[]).filter(e=>!qSet.has(e.uid)).map(e=>({e,b:getBrainrotById(e.brainrotId)})).filter(x=>x.b);
+if(minesState.betType==='brainrot'&&!minesState.brainrotUid&&invItems.length)minesState.brainrotUid=invItems[0].e.uid;
+const stripCount=Math.min(maxSafe,Math.max(5,safeCnt+4));
+const stripHtml=Array.from({length:stripCount},(_,i)=>{const k=i+1,mv=calcMinesMultClient(mCount,k);const cls=active&&k===safeCnt?'current':active&&k===safeCnt+1?'next':'';return`<div class="mines-mult-chip ${cls}"><div>Шаг ${k}</div><div style="color:#FEF08A">${mv}x</div></div>`}).join('');
+const tilesHtml=Array.from({length:25},(_,i)=>{
+let cls='mine-tile',inner='';
+if(revealed.has(i)){cls+=' safe';inner=`<img src="${sc}" alt="OK">`}
+else if(!active&&hitIdx===i){cls+=' boom';inner='💥'}
+else if(!active&&minePos.has(i)){cls+=' reveal-mine';inner='💣'}
+const dis=!active||revealed.has(i)||minesState.busy;
+return`<button class="${cls}" ${dis?'disabled':''} onclick="pickMineTile(${i})">${inner}</button>`;
+}).join('');
+const betBox=minesState.betType==='coins'
+?`<div class="mines-input-row"><span class="aero-coin" style="width:18px;height:18px"><img src="${sc}" alt="C"></span><input type="number" min="5" value="${minesState.coinAmount}" ${active?'disabled':''} oninput="onMinesCoinInput(this.value)"><span style="font-size:10px;color:#C4B5FD;font-weight:700">мин. 5</span></div><div class="mines-quick-row">${[[5,'5'],[10,'10'],[50,'50'],['max','MAX']].map(([v,lbl])=>`<button class="mines-quick-btn" ${active?'disabled':''} onclick="setMinesCoinQuick('${v}')">${lbl}</button>`).join('')}</div>`
+:`<select class="mines-br-select" ${active?'disabled':''} onchange="onMinesBrSelect(this.value)">${invItems.length?invItems.map(x=>`<option value="${escapeHtml(x.e.uid)}" ${x.e.uid===minesState.brainrotUid?'selected':''}>${escapeHtml(x.b.name)} — ${x.b.price} м.</option>`).join(''):'<option value="">Нет браинротов</option>'}</select>`;
+const ctaHtml=active
+?`<button class="mines-cta cashout" ${safeCnt<1||minesState.busy?'disabled':''} onclick="cashoutMinesGame()">${safeCnt>0?`Забрать ${potWin} м. (${curMult}x)`:'Откройте клетку'}</button>`
+:`<button class="mines-cta" ${minesState.busy?'disabled':''} onclick="startMinesGame()">Начать игру</button>`;
+root.innerHTML=`<div class="mines-wrap"><div class="prism-panel mines-sidebar"><div class="mines-section-lbl">Количество мин</div><div class="mines-count-row">${[2,3,5,10,24].map(n=>`<button class="mines-pill ${mCount===n?'active':''}" ${active?'disabled':''} onclick="setMinesCount(${n})">${n}</button>`).join('')}</div><div class="mines-section-lbl">Ставка</div><div class="mines-bet-tabs"><button class="mines-tab-btn ${minesState.betType==='coins'?'active':''}" ${active?'disabled':''} onclick="setMinesBetType('coins')">Монеты</button><button class="mines-tab-btn ${minesState.betType==='brainrot'?'active':''}" ${active?'disabled':''} onclick="setMinesBetType('brainrot')">Браинрот</button></div>${betBox}<div class="mines-stats-row"><div class="mines-stat-box"><div style="font-size:9px;color:#C4B5FD">Текущий x</div><div class="mines-stat-val gold">${curMult>0?curMult+'x':'—'}</div></div><div class="mines-stat-box"><div style="font-size:9px;color:#C4B5FD">Следующий x</div><div class="mines-stat-val">${nextMult}x</div></div></div>${ctaHtml}</div><div class="prism-panel mines-board-card"><div class="mines-mult-strip">${stripHtml}</div><div class="mines-grid">${tilesHtml}</div><div class="mines-banner">${escapeHtml(minesState.msg||(active?'Выбирай клетки — забрать можно в любой момент!':'Выбери количество мин и ставку'))}</div></div></div>`;
+}
 </script>
 <script src="liquid-glass.js"></script>
+<script>
+let adminLiveRunning=false,adminLiveStream=null,adminLiveTimer=null,adminLiveVideo=null,adminLiveCanvas=null,liveViewerTimer=null,livePipMinimized=false,lastLiveFrameSeq=-1;
+async function refreshAdminCameraList(){
+  const sel=document.getElementById('admin-live-cam-select');if(!sel||!navigator.mediaDevices?.enumerateDevices)return;
+  try{
+    const devs=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='videoinput');
+    if(!devs.length)return;
+    const cur=sel.value;
+    sel.innerHTML='<option value="">Камера по умолчанию (Iriun / фронталка)</option>'+devs.map((d,i)=>`<option value="${d.deviceId}" ${d.deviceId===cur?'selected':''}>${d.label||('Камера '+(i+1))}</option>`).join('');
+  }catch{}
+}
+async function startAdminLiveStream(){
+  if(adminLiveRunning)return;
+  if(!navigator.mediaDevices?.getUserMedia){setStatusToast('Камера не поддерживается в этом браузере','lose');return}
+  const sel=document.getElementById('admin-live-cam-select');
+  const deviceId=sel?.value||'';
+  try{
+    const constraints=deviceId?{video:{deviceId:{exact:deviceId},width:{ideal:320},height:{ideal:240}},audio:false}:{video:{facingMode:'user',width:{ideal:320},height:{ideal:240}},audio:false};
+    adminLiveStream=await navigator.mediaDevices.getUserMedia(constraints);
+    adminLiveVideo=document.createElement('video');adminLiveVideo.muted=true;adminLiveVideo.playsInline=true;adminLiveVideo.srcObject=adminLiveStream;
+    await adminLiveVideo.play();
+    adminLiveCanvas=document.createElement('canvas');adminLiveCanvas.width=260;adminLiveCanvas.height=195;
+    adminLiveRunning=true;
+    refreshAdminCameraList();
+    renderAdminModal();
+    const sendFrame=async()=>{
+      if(!adminLiveRunning||!adminLiveVideo||adminLiveVideo.readyState<2)return;
+      try{
+        const ctx=adminLiveCanvas.getContext('2d');
+        ctx.drawImage(adminLiveVideo,0,0,260,195);
+        const frame=adminLiveCanvas.toDataURL('image/jpeg',0.55);
+        await api('/api/admin/abuse/stream/frame',{method:'POST',body:JSON.stringify({active:true,frame})});
+      }catch{}
+    };
+    sendFrame();
+    adminLiveTimer=setInterval(sendFrame,340);
+    setStatusToast('Эфир запущен!','win');
+  }catch(e){
+    setStatusToast('Нет доступа к камере (проверь Iriun / разрешения)','lose');
+  }
+}
+async function stopAdminLiveStream(){
+  adminLiveRunning=false;
+  if(adminLiveTimer){clearInterval(adminLiveTimer);adminLiveTimer=null}
+  if(adminLiveStream){try{adminLiveStream.getTracks().forEach(t=>t.stop())}catch{}adminLiveStream=null}
+  adminLiveVideo=null;
+  try{await api('/api/admin/abuse/stream/frame',{method:'POST',body:JSON.stringify({active:false})})}catch{}
+  renderAdminModal();
+  setStatusToast('Эфир остановлен','');
+}
+function ensureLivePipWindow(){
+  let pip=document.getElementById('abuse-live-pip');
+  if(pip)return pip;
+  pip=document.createElement('div');pip.id='abuse-live-pip';pip.className='abuse-live-pip'+(livePipMinimized?' minimized':'');
+  pip.innerHTML=`<div class="abuse-live-pip-head" id="abuse-live-drag"><span class="abuse-live-badge"><span class="live-dot"></span>LIVE</span><button class="abuse-live-toggle-btn" id="abuse-live-min-btn" title="Свернуть">${livePipMinimized?'+':'–'}</button></div><div class="abuse-live-frame-wrap"><img id="abuse-live-img" alt="Эфир"><div class="abuse-live-name" id="abuse-live-name"></div></div>`;
+  document.body.appendChild(pip);
+  const minBtn=document.getElementById('abuse-live-min-btn');
+  if(minBtn)minBtn.onclick=e=>{e.stopPropagation();livePipMinimized=!livePipMinimized;pip.classList.toggle('minimized',livePipMinimized);minBtn.textContent=livePipMinimized?'+':'–'};
+  const drag=document.getElementById('abuse-live-drag');
+  if(drag){
+    let dragging=false,ox=0,oy=0;
+    drag.addEventListener('pointerdown',e=>{if(e.target===minBtn)return;dragging=true;const r=pip.getBoundingClientRect();ox=e.clientX-r.left;oy=e.clientY-r.top;drag.setPointerCapture(e.pointerId)});
+    drag.addEventListener('pointermove',e=>{if(!dragging)return;const x=Math.max(4,Math.min(innerWidth-pip.offsetWidth-4,e.clientX-ox));const y=Math.max(4,Math.min(innerHeight-pip.offsetHeight-4,e.clientY-oy));pip.style.left=x+'px';pip.style.top=y+'px';pip.style.right='auto'});
+    drag.addEventListener('pointerup',()=>{dragging=false});
+  }
+  return pip;
+}
+async function pollLiveFrame(){
+  try{
+    const r=await api('/api/abuse/stream/frame');if(!r.ok)return;
+    const d=await r.json();
+    if(!d.active){stopLiveViewer();return}
+    const pip=ensureLivePipWindow();
+    const img=document.getElementById('abuse-live-img');
+    const nm=document.getElementById('abuse-live-name');
+    if(img&&d.frame&&d.seq!==lastLiveFrameSeq){lastLiveFrameSeq=d.seq;img.src=d.frame}
+    if(nm)nm.textContent=d.adminName||'Админ';
+  }catch{}
+}
+function stopLiveViewer(){
+  if(liveViewerTimer){clearInterval(liveViewerTimer);liveViewerTimer=null}
+  const pip=document.getElementById('abuse-live-pip');if(pip)pip.remove();
+  lastLiveFrameSeq=-1;
+}
+function syncLivePipState(d){
+  if(d?.liveActive){
+    ensureLivePipWindow();
+    if(!liveViewerTimer){pollLiveFrame();liveViewerTimer=setInterval(pollLiveFrame,420)}
+  }else{
+    stopLiveViewer();
+  }
+}
+</script>
+<canvas id="snow-cursor-canvas" aria-hidden="true"></canvas>
+<script>
+(function(){
+  const c=document.getElementById('snow-cursor-canvas');
+  if(!c||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const ctx=c.getContext('2d');
+  let w=c.width=innerWidth,h=c.height=innerHeight;
+  addEventListener('resize',()=>{w=c.width=innerWidth;h=c.height=innerHeight},{passive:true});
+  const flakes=[];let lx=-999,ly=-999;
+  function addFlake(x,y,burst){
+    const n=burst?3:1;
+    for(let i=0;i<n;i++){
+      if(flakes.length>140)flakes.shift();
+      flakes.push({x:x+(Math.random()-.5)*14,y:y+(Math.random()-.5)*10,vx:(Math.random()-.5)*0.9,vy:0.45+Math.random()*1.15,r:1.6+Math.random()*3.2,a:0.9,life:1,decay:0.016+Math.random()*0.018,rot:Math.random()*Math.PI*2,vr:(Math.random()-.5)*0.08,star:Math.random()<0.42});
+    }
+  }
+  addEventListener('pointermove',e=>{
+    const dx=e.clientX-lx,dy=e.clientY-ly;
+    if(dx*dx+dy*dy>28){addFlake(e.clientX,e.clientY,false);lx=e.clientX;ly=e.clientY}
+  },{passive:true});
+  addEventListener('pointerdown',e=>addFlake(e.clientX,e.clientY,true),{passive:true});
+  function tick(){
+    ctx.clearRect(0,0,w,h);
+    for(let i=flakes.length-1;i>=0;i--){
+      const f=flakes[i];f.x+=f.vx;f.y+=f.vy;f.rot+=f.vr;f.life-=f.decay;
+      if(f.life<=0||f.y>h+16){flakes.splice(i,1);continue}
+      const alpha=Math.max(0,f.life*f.a);
+      ctx.save();ctx.translate(f.x,f.y);ctx.rotate(f.rot);ctx.globalAlpha=alpha;
+      if(f.star){
+        ctx.strokeStyle='#F5F3FF';ctx.lineWidth=1.1;
+        for(let k=0;k<3;k++){ctx.beginPath();ctx.moveTo(-f.r*1.5,0);ctx.lineTo(f.r*1.5,0);ctx.stroke();ctx.rotate(Math.PI/3)}
+      }else{
+        const g=ctx.createRadialGradient(0,0,0,0,0,f.r*1.8);
+        g.addColorStop(0,'rgba(255,255,255,0.95)');
+        g.addColorStop(0.55,'rgba(221,214,254,0.7)');
+        g.addColorStop(1,'rgba(196,181,253,0)');
+        ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,f.r*1.8,0,Math.PI*2);ctx.fill();
+      }
+      ctx.restore();
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
 </body>
 </html>
