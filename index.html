@@ -1363,6 +1363,39 @@ body.abuse-quake-active .app-shell{animation:quakeShake .28s linear infinite}
   .abuse-chat-box{left:8px;right:8px;bottom:8px;width:auto;max-height:240px}
   .abuse-chat-feed{max-height:130px;min-height:84px}
 }
+/* Coin Rain Burst */
+.coin-rain-burst{position:fixed;inset:0;pointer-events:none;z-index:8800;overflow:hidden}
+.falling-gold-coin{position:fixed;top:-48px;width:32px;height:32px;border-radius:50%;background:radial-gradient(circle at 32% 30%,#FEF08A 0%,#FACC15 48%,#CA8A04 100%);border:2px solid #FEF9C3;box-shadow:0 0 14px rgba(250,204,21,0.75),inset 0 -3px 6px rgba(133,77,14,0.45);display:flex;align-items:center;justify-content:center;font-family:'Unbounded',sans-serif;font-size:9px;font-weight:900;color:#422006;animation:coinRainFall var(--dur,2.4s) cubic-bezier(.22,.61,.36,1) var(--delay,0s) forwards;will-change:transform,opacity}
+@keyframes coinRainFall{
+  0%{transform:translate3d(0,-20px,0) rotate(0deg) scale(.85);opacity:0}
+  12%{opacity:1}
+  82%{opacity:1}
+  100%{transform:translate3d(var(--drift,0px),108vh,0) rotate(var(--spin,540deg)) scale(1);opacity:0}
+}
+
+/* Admin Chat Drop Button & System Messages */
+.abuse-drop-btn{padding:4px 10px;border-radius:999px;border:1px solid rgba(254,240,138,0.65);background:linear-gradient(180deg,#FDE047 0%,#F59E0B 100%);color:#1E1000;font-size:10px;font-weight:800;cursor:pointer;box-shadow:0 4px 12px rgba(245,158,11,0.38);transition:transform .14s ease,filter .14s ease;white-space:nowrap}
+.abuse-drop-btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.abuse-msg.is-system{background:linear-gradient(90deg,rgba(250,204,21,0.22),rgba(168,85,247,0.22));border:1px solid rgba(253,224,71,0.45);border-radius:10px;padding:6px 9px;color:#FEF08A;font-weight:700;font-size:11px;line-height:1.35}
+
+/* Gachapon Capsule Split-Open Animation */
+.gacha-flash-core{position:absolute;left:50%;top:50%;width:140px;height:140px;transform:translate(-50%,-50%) scale(.2);border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,0.95) 0%,rgba(233,213,255,0.8) 38%,rgba(168,85,247,0.45) 65%,rgba(168,85,247,0) 100%);pointer-events:none;z-index:12;animation:gachaFlashBurst .55s cubic-bezier(.16,.84,.44,1) forwards}
+@keyframes gachaFlashBurst{
+  0%{transform:translate(-50%,-50%) scale(.2);opacity:1}
+  45%{transform:translate(-50%,-50%) scale(1.85);opacity:.95}
+  100%{transform:translate(-50%,-50%) scale(2.6);opacity:0}
+}
+.gacha-split-cap{position:absolute;left:50%;top:50%;width:84px;height:42px;pointer-events:none;z-index:14;box-shadow:0 8px 26px rgba(124,58,237,0.45),inset 0 2px 8px rgba(255,255,255,0.6)}
+.gacha-split-cap.top{margin-left:-42px;margin-top:-42px;border-radius:84px 84px 8px 8px;background:radial-gradient(circle at 32% 28%,#F3E8FF 0%,#C084FC 42%,#7E22CE 100%);border:2px solid rgba(255,255,255,0.75);animation:gachaSplitTop .62s cubic-bezier(.2,.85,.32,1.15) forwards}
+.gacha-split-cap.bot{margin-left:-42px;margin-top:0;border-radius:8px 8px 84px 84px;background:radial-gradient(circle at 35% 70%,#FFFFFF 0%,#E9D5FF 55%,#A855F7 100%);border:2px solid rgba(255,255,255,0.72);animation:gachaSplitBot .62s cubic-bezier(.2,.85,.32,1.15) forwards}
+@keyframes gachaSplitTop{
+  0%{transform:translate3d(0,0,0) rotate(0deg) scale(1);opacity:1}
+  100%{transform:translate3d(-34px,-68px,0) rotate(-38deg) scale(.86);opacity:0}
+}
+@keyframes gachaSplitBot{
+  0%{transform:translate3d(0,0,0) rotate(0deg) scale(1);opacity:1}
+  100%{transform:translate3d(34px,64px,0) rotate(36deg) scale(.86);opacity:0}
+}
 </style>
 </head>
 <body>
@@ -1380,12 +1413,16 @@ body.abuse-quake-active .app-shell{animation:quakeShake .28s linear infinite}
 </button>
 <button class="drawer-nav-btn" data-section="cases" onclick="switchMainSection('cases');closeMobileDrawer()">
   <span class="drawer-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3l8 4.4v9.2L12 21l-8-4.4V7.4L12 3z" fill="rgba(196,181,253,0.18)" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M12 3l8 4.4-8 4.4-8-4.4L12 3z" fill="rgba(255,255,255,0.22)"/><path d="M4 7.4L12 11.8l8-4.4M12 11.8V21" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="7.4" r="1.2" fill="currentColor"/></svg></span>
-  <span class="drawer-card-label">КЕЙСЫ</span>
+  <span class="drawer-card-label">АВТОМАТЫ</span>
 </button>
 <button class="drawer-nav-btn" data-section="mines" onclick="switchMainSection('mines');closeMobileDrawer()">
   <span class="drawer-card-badge">SOON</span>
-  <span class="drawer-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="13.2" r="6.4" fill="rgba(196,181,253,0.22)" stroke="currentColor" stroke-width="2"/><path d="M15.6 8.6l2.4-2.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="19.3" cy="4.9" r="1.6" fill="currentColor"/><path d="M8.4 11.8a2.8 2.8 0 0 1 2.4-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity=".85"/><path d="M11 4.6v2.1M11 19.7v2M2.5 13.2h2.1M17.4 13.2h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity=".75"/></svg></span>
+  <span class="drawer-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="13.5" r="6.5" fill="rgba(196,181,253,0.22)" stroke="currentColor" stroke-width="2"/><path d="M10 11.5a2.6 2.6 0 0 1 2.2-1.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity=".85"/><path d="M12 4.5v2.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="4.2" r="1.3" fill="currentColor"/></svg></span>
   <span class="drawer-card-label">МИНЫ</span>
+</button>
+<button class="drawer-nav-btn" id="drawer-admin-nav-btn" style="display:none" onclick="openModal('admin');closeMobileDrawer()">
+  <span class="drawer-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3l7.5 3.2v5.4c0 4.6-3.2 8.2-7.5 9.4-4.3-1.2-7.5-4.8-7.5-9.4V6.2L12 3z" fill="rgba(196,181,253,0.22)" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9.5 12.2l1.8 1.8 3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  <span class="drawer-card-label">АДМИН</span>
 </button>
 <button class="drawer-nav-btn" data-section="profile" onclick="switchMainSection('profile');closeMobileDrawer()">
   <span class="drawer-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8.2" r="3.6" fill="rgba(255,255,255,0.24)" stroke="currentColor" stroke-width="2"/><path d="M5.2 19.4c0-3.3 3-5.6 6.8-5.6s6.8 2.3 6.8 5.6" fill="rgba(196,181,253,0.2)" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="9.6" stroke="currentColor" stroke-width="1.2" opacity=".28"/></svg></span>
@@ -1403,8 +1440,9 @@ body.abuse-quake-active .app-shell{animation:quakeShake .28s linear infinite}
 </div>
 <nav class="top-nav-tabs" aria-label="Основная навигация">
 <button class="top-nav-btn active" data-section="upgrader" onclick="switchMainSection('upgrader')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4.2 17.5A9 9 0 1 1 19.8 17.5" fill="rgba(255,255,255,0.2)" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 13.5l4.2-4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="13.5" r="2" fill="currentColor"/><path d="M7.2 8.2l1.1 1.1M12 5.8v1.5M16.8 8.2l-1.1 1.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity=".8"/></svg><span>Апгрейд</span></button>
-<button class="top-nav-btn" data-section="cases" onclick="switchMainSection('cases')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3l8 4.4v9.2L12 21l-8-4.4V7.4L12 3z" fill="rgba(255,255,255,0.16)" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M12 3l8 4.4-8 4.4-8-4.4L12 3z" fill="rgba(255,255,255,0.24)"/><path d="M4 7.4L12 11.8l8-4.4M12 11.8V21" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="7.4" r="1.2" fill="currentColor"/></svg><span>Кейсы</span></button>
-<button class="top-nav-btn" data-section="mines" onclick="switchMainSection('mines')"><span class="nav-dot" aria-hidden="true"></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="13.2" r="6.4" fill="rgba(255,255,255,0.2)" stroke="currentColor" stroke-width="2"/><path d="M15.6 8.6l2.4-2.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="19.3" cy="4.9" r="1.6" fill="currentColor"/><path d="M8.4 11.8a2.8 2.8 0 0 1 2.4-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity=".85"/><path d="M11 4.6v2.1M11 19.7v2M2.5 13.2h2.1M17.4 13.2h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity=".75"/></svg><span>Мины</span></button>
+<button class="top-nav-btn" data-section="cases" onclick="switchMainSection('cases')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3l8 4.4v9.2L12 21l-8-4.4V7.4L12 3z" fill="rgba(255,255,255,0.16)" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M12 3l8 4.4-8 4.4-8-4.4L12 3z" fill="rgba(255,255,255,0.24)"/><path d="M4 7.4L12 11.8l8-4.4M12 11.8V21" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="7.4" r="1.2" fill="currentColor"/></svg><span>Автоматы</span></button>
+<button class="top-nav-btn" data-section="mines" onclick="switchMainSection('mines')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="13.5" r="6.5" fill="rgba(255,255,255,0.2)" stroke="currentColor" stroke-width="2"/><path d="M10 11.5a2.6 2.6 0 0 1 2.2-1.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity=".85"/><path d="M12 4.5v2.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="4.2" r="1.3" fill="currentColor"/></svg><span>Мины</span></button>
+<button class="top-nav-btn" id="admin-nav-btn" style="display:none" onclick="openModal('admin')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3l7.5 3.2v5.4c0 4.6-3.2 8.2-7.5 9.4-4.3-1.2-7.5-4.8-7.5-9.4V6.2L12 3z" fill="rgba(255,255,255,0.2)" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9.5 12.2l1.8 1.8 3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Админ</span></button>
 <button class="top-nav-btn" data-section="profile" onclick="switchMainSection('profile')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8.2" r="3.6" fill="rgba(255,255,255,0.24)" stroke="currentColor" stroke-width="2"/><path d="M5.2 19.4c0-3.3 3-5.6 6.8-5.6s6.8 2.3 6.8 5.6" fill="rgba(255,255,255,0.18)" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="9.6" stroke="currentColor" stroke-width="1.2" opacity=".28"/></svg><span>Профиль</span></button>
 </nav>
 <div class="header-controls">
@@ -1413,7 +1451,6 @@ body.abuse-quake-active .app-shell{animation:quakeShake .28s linear infinite}
   <span class="balance-val" id="balance-display">0</span>
   <button class="balance-plus-btn" onclick="openDepositModal()" aria-label="Пополнить баланс" title="Пополнить">+</button>
 </div>
-<button class="hud-btn admin-btn" id="admin-open-btn" style="display:none" onclick="openModal('admin')"><span>АДМИН</span></button>
 <button class="hud-btn sound-btn" id="sound-toggle-btn" onclick="toggleSoundMute()" title="Звуки"><svg id="sound-icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></button>
 <button class="topbar-avatar-btn" id="topbar-avatar-btn" onclick="switchMainSection('profile')" title="Профиль" aria-label="Профиль">U</button>
 </div>
@@ -1680,7 +1717,8 @@ async function initTelegramAndState(){
 try{const tg=window.Telegram?.WebApp;if(tg){tg.ready();tg.expand();const u=tg.initDataUnsafe?.user;if(u)appState.userProfile={id:u.id||0,username:u.username||'',fullName:[u.first_name,u.last_name].filter(Boolean).join(' ').trim()||'Игрок',photoUrl:u.photo_url||''}}}catch{}
 try{const r=await api('/api/state');if(r.ok)applyServerState(await r.json(),false);else setStatusToast('Откройте приложение через Telegram-бота Brainrot House','lose')}catch{setStatusToast('Ошибка подключения к серверу','lose')}
 await fetchWithdrawalsState();
-if($('admin-open-btn'))$('admin-open-btn').style.display=appState.isAdmin?'inline-flex':'none';
+if($('admin-nav-btn'))$('admin-nav-btn').style.display=appState.isAdmin?'inline-flex':'none';
+if($('drawer-admin-nav-btn'))$('drawer-admin-nav-btn').style.display=appState.isAdmin?'flex':'none';
 renderBalance(false);renderInventory();renderTargetCatalog();renderProfileView();renderCasesShowcase();syncArenaUI();startWithdrawalTicker();
 }
 function switchMainSection(sec){
@@ -1949,6 +1987,35 @@ s.animate([
 ],{duration:360+Math.random()*180,easing:'ease-out',fill:'forwards'}).onfinish=()=>s.remove();
 }catch{s.remove()}
 }
+function spawnCapsuleSplit(chamber,cx,cy){
+if(!chamber)return;
+const flash=document.createElement('div');
+flash.className='gacha-flash-core';
+flash.style.left=cx+'px';flash.style.top=cy+'px';
+chamber.appendChild(flash);
+setTimeout(()=>flash.remove(),520);
+['top','bot'].forEach(side=>{
+const h=document.createElement('div');
+h.className=`gacha-split-cap ${side}`;
+h.style.left=cx+'px';h.style.top=cy+'px';
+chamber.appendChild(h);
+const dy=side==='top'?-58:52,rot=side==='top'?-38:34,dx=side==='top'?-26:28;
+try{
+h.animate([
+{transform:'translate(-50%,-50%) scale(1.05) rotate(0deg)',opacity:1},
+{transform:`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px)) scale(0.75) rotate(${rot}deg)`,opacity:0}
+],{duration:540,easing:'cubic-bezier(0.16,0.9,0.28,1)',fill:'forwards'}).onfinish=()=>h.remove();
+}catch{h.remove()}
+});
+for(let i=0;i<14;i++){
+const sp=document.createElement('div');sp.className='glass-spark';sp.style.left=cx+'px';sp.style.top=cy+'px';
+const ang=Math.random()*Math.PI*2,dist=38+Math.random()*110,dx=Math.cos(ang)*dist,dy=Math.sin(ang)*dist-24;
+chamber.appendChild(sp);
+try{
+sp.animate([{transform:'translate(-50%,-50%) scale(1.25)',opacity:1},{transform:`translate(calc(-50% + ${dx.toFixed(1)}px),calc(-50% + ${dy.toFixed(1)}px)) scale(0)`,opacity:0}],{duration:560+Math.random()*240,easing:'ease-out',fill:'forwards'}).onfinish=()=>sp.remove();
+}catch{sp.remove()}
+}
+}
 function runLotteryAnimation({chamberId,pool,wonItems,isCoin=false,fast=false,onDone}){
 clearLotteryRun();
 const chamber=$(chamberId),lbl=chamber?.querySelector('.lottery-stage-label'),spot=chamber?.querySelector('.lottery-spotlight');
@@ -1958,7 +2025,7 @@ if(!orbs.length){onDone?.();return}
 const resetChamber=()=>{
 chamber.classList.remove('energized','vortex-active','shaking');
 if(spot)spot.style.transform='';
-chamber.querySelectorAll('.vortex-mote,.orb-lock-reticle,.orb-drop-streak').forEach(el=>el.remove());
+chamber.querySelectorAll('.vortex-mote,.orb-lock-reticle,.orb-drop-streak,.gacha-split-cap,.gacha-flash-core').forEach(el=>el.remove());
 orbs.forEach((o,i)=>{
 try{o.getAnimations?.().forEach(a=>a.cancel())}catch{}
 const[hx,hy]=LOTTERY_ORB_SLOTS[i%LOTTERY_ORB_SLOTS.length];
@@ -1966,124 +2033,99 @@ o.classList.remove('dimmed','falling-winner','user-picked','scan-lit');
 o.style.opacity='';o.style.left=hx+'%';o.style.top=hy+'%';o.style.zIndex='';o.style.transform='';
 });
 lotteryPickedOrbIdx=null;
-if(lbl)lbl.textContent='Нажми на шар или жми «Открыть»';
+if(lbl)lbl.textContent='Нажми на капсулу или жми «Крутить»';
 };
 const chW=chamber.clientWidth||360,chH=chamber.clientHeight||330,cx=chW/2,cy=chH*0.50;
-const rx=Math.min(chW*0.37,220),ry=Math.min(chH*0.26,90);
-const vortexDur=fast?950:2200,startT=performance.now();
+const shakeDur=fast?850:1950,startT=performance.now();
 const winCount=Math.min(wonItems.length,orbs.length);
 const pickedIdxs=[];
 if(lotteryPickedOrbIdx!==null&&orbs[lotteryPickedOrbIdx])pickedIdxs.push(lotteryPickedOrbIdx);
 while(pickedIdxs.length<winCount){const r=Math.floor(Math.random()*orbs.length);if(!pickedIdxs.includes(r))pickedIdxs.push(r)}
+const seeds=orbs.map(()=>({ph:Math.random()*Math.PI*2,sp:1.4+Math.random()*1.2,ax:10+Math.random()*18,ay:18+Math.random()*28}));
 orbs.forEach(o=>{try{o.getAnimations?.().forEach(a=>a.cancel())}catch{};o.classList.remove('dimmed','falling-winner','scan-lit');o.style.opacity=''});
 chamber.classList.add('energized','vortex-active');
-if(lbl)lbl.textContent='Раскручиваем вихрь...';
-let angleBase=0,lastTickStep=-1,lastLit=-1,lastMoteT=0,vortexDone=false;
-const finishVortex=()=>{
-if(vortexDone)return;vortexDone=true;
+if(lbl)lbl.textContent='Поворачиваем рычаг...';
+let lastTick=-1,doneShake=false;
+const finishShake=()=>{
+if(doneShake)return;doneShake=true;
 if(activeVortexRaf){cancelAnimationFrame(activeVortexRaf);activeVortexRaf=null}
-if(lastLit>=0&&orbs[lastLit])orbs[lastLit].classList.remove('scan-lit');
-if(lbl)lbl.textContent=winCount>1?'Шары зафиксированы!':'Шар зафиксирован!';
-try{SoundFX.click(1080,.04,.09)}catch{}
+orbs.forEach(o=>o.classList.remove('scan-lit'));
+if(lbl)lbl.textContent=winCount>1?'Капсулы падают в лоток!':'Капсула падает в лоток!';
+try{SoundFX.click(1120,.05,.1)}catch{}
 try{triggerHaptic('medium')}catch{}
 orbs.forEach((o,i)=>{if(!pickedIdxs.includes(i)){o.classList.add('dimmed');o.classList.remove('user-picked')}});
-const dropY=chH-46;
-const dropDelayBase=fast?110:210;
-pickedIdxs.forEach((oidx,k)=>{
-const orb=orbs[oidx];
-const curX=orb.offsetLeft||cx,curY=orb.offsetTop||cy;
-const ret=document.createElement('div');ret.className='orb-lock-reticle';
-ret.style.left=curX+'px';ret.style.top=curY+'px';
-chamber.appendChild(ret);
-activeLotteryTimers.push(setTimeout(()=>ret.remove(),420));
-});
-activeLotteryTimers.push(setTimeout(()=>{
+const dropY=chH-48;
 pickedIdxs.forEach((oidx,k)=>{
 const orb=orbs[oidx],item=wonItems[k]||wonItems[0];
 orb.classList.remove('dimmed','user-picked');orb.classList.add('falling-winner');
 const img=orb.querySelector('img');
 if(img&&!isCoin){const b=(item&&getBrainrotById(item.id))||item||pool[0];if(b?.img){img.src=sanitizeUrl(b.img);img.alt=b.name||''}}
-const curX=orb.offsetLeft||cx,curY=orb.offsetTop||cy;
 const targetX=winCount===1?cx:Math.max(40,Math.min(chW-40,chW*0.18+((chW*0.64)/(Math.max(1,winCount-1)))*k));
+const curX=orb.offsetLeft||cx,curY=orb.offsetTop||cy;
+const dDelay=k*(fast?45:75),dDur=fast?460:760;
 orb.style.left=targetX+'px';orb.style.top=dropY+'px';
-const dDelay=k*(fast?35:65),dDur=fast?520:880;
-try{orb.animate([
-{left:curX+'px',top:curY+'px',transform:'translate(-50%,-50%) scale(1.18) rotate(0deg)'},
-{left:targetX+'px',top:(cy-58)+'px',transform:'translate(-50%,-50%) scale(1.44) rotate(-8deg)',offset:0.28},
-{left:targetX+'px',top:(dropY-4)+'px',transform:'translate(-50%,-50%) scale(1.38,0.76) rotate(4deg)',offset:0.74},
-{left:targetX+'px',top:(dropY-28)+'px',transform:'translate(-50%,-50%) scale(1.16,1.22) rotate(-2deg)',offset:0.87},
-{left:targetX+'px',top:dropY+'px',transform:'translate(-50%,-50%) scale(1.48) rotate(0deg)'}
-],{duration:dDur,delay:dDelay,easing:'cubic-bezier(0.28,0.04,0.68,0.96)',fill:'forwards'})}catch{}
-const streakSteps=fast?3:6;
-for(let s=1;s<=streakSteps;s++){
-const st=dDelay+(dDur*0.72*s)/streakSteps;
-activeLotteryTimers.push(setTimeout(()=>{
-const frac=s/streakSteps;
-const sy=(cy-52)+(dropY-(cy-52))*frac;
-try{spawnDropStreak(chamber,targetX,sy)}catch{}
-},st));
-}
+try{
+orb.animate([
+{left:curX+'px',top:curY+'px',transform:'translate(-50%,-50%) scale(1.1) rotate(0deg)'},
+{left:targetX+'px',top:(cy-48)+'px',transform:'translate(-50%,-50%) scale(1.36) rotate(16deg)',offset:0.24},
+{left:targetX+'px',top:dropY+'px',transform:'translate(-50%,-50%) scale(1.42,0.74) rotate(-8deg)',offset:0.66},
+{left:targetX+'px',top:(dropY-30)+'px',transform:'translate(-50%,-50%) scale(1.12,1.22) rotate(5deg)',offset:0.82},
+{left:targetX+'px',top:dropY+'px',transform:'translate(-50%,-50%) scale(1.44) rotate(0deg)'}
+],{duration:dDur,delay:dDelay,easing:'cubic-bezier(0.24,0.06,0.6,0.98)',fill:'forwards'});
+}catch{}
 });
-},dropDelayBase));
-const shatterAt=dropDelayBase+(fast?520:880)+Math.max(0,winCount-1)*(fast?35:65)+40;
+const openAt=(fast?460:760)+Math.max(0,winCount-1)*(fast?45:75)+90;
 activeLotteryTimers.push(setTimeout(()=>{
-if(lbl)lbl.textContent='Раскалывается!';
-try{playGlassShatterSound()}catch{}
+if(lbl)lbl.textContent='Открываем капсулу!';
+try{SoundFX.win()}catch{}
 try{triggerHaptic('success')}catch{}
 pickedIdxs.forEach((oidx,k)=>{
 const orb=orbs[oidx];
 const targetX=winCount===1?cx:Math.max(40,Math.min(chW-40,chW*0.18+((chW*0.64)/(Math.max(1,winCount-1)))*k));
 orb.style.opacity='0';
-try{spawnGlassShatter(chamber,targetX,dropY)}catch{}
+try{spawnCapsuleSplit(chamber,targetX,dropY)}catch{}
 });
 activeLotteryTimers.push(setTimeout(()=>{
 try{showLotteryRevealOverlay(isCoin?wonItems:wonItems.map(x=>getBrainrotById(x.id)||x),isCoin)}catch{}
 try{onDone?.()}catch{}
 resetChamber();
 },fast?280:460));
-},shatterAt));
+},openAt));
 };
-const stepVortex=()=>{
-if(vortexDone)return;
-const elapsed=Math.max(0,performance.now()-startT),p=Math.max(0,Math.min(1,elapsed/vortexDur));
-const speed=Math.sin(p*Math.PI)*0.115+0.015*(1-p);
-angleBase+=speed;
-const radiusMul=p<0.75?1:(1-(p-0.75)*0.48);
+const stepShake=()=>{
+if(doneShake)return;
+const elapsed=Math.max(0,performance.now()-startT),p=Math.max(0,Math.min(1,elapsed/shakeDur));
+const intensity=Math.sin(p*Math.PI);
 orbs.forEach((o,i)=>{
-const a=angleBase+(Math.PI*2*i)/orbs.length;
-const waveY=Math.sin(a*2+elapsed*0.004)*10*(1-p*0.4);
-const x=cx+Math.cos(a)*rx*radiusMul;
-const y=cy+Math.sin(a)*ry*radiusMul+waveY;
-const depth=(Math.sin(a)+1)/2;
-const sc=0.72+depth*0.46;
-const tilt=(Math.cos(a)*10).toFixed(1);
-o.style.left=x+'px';o.style.top=y+'px';
-o.style.zIndex=String(Math.round(3+depth*8));
-o.style.transform=`translate(-50%,-50%) scale(${sc.toFixed(2)}) rotate(${tilt}deg)`;
+const [hx,hy]=LOTTERY_ORB_SLOTS[i%LOTTERY_ORB_SLOTS.length];
+const sd=seeds[i];
+const dx=Math.sin(elapsed*0.014*sd.sp+sd.ph)*sd.ax*intensity;
+const dy=-Math.abs(Math.sin(elapsed*0.017*sd.sp+sd.ph))*sd.ay*intensity;
+const rot=Math.sin(elapsed*0.02*sd.sp+sd.ph)*26*intensity;
+const sc=0.92+intensity*0.18+Math.sin(elapsed*0.01+i)*0.06;
+o.style.left=`calc(${hx}% + ${dx.toFixed(1)}px)`;
+o.style.top=`calc(${hy}% + ${dy.toFixed(1)}px)`;
+o.style.transform=`translate(-50%,-50%) scale(${sc.toFixed(2)}) rotate(${rot.toFixed(1)}deg)`;
 });
-if(elapsed-lastMoteT>(fast?85:58)){
-lastMoteT=elapsed;
-try{spawnVortexMote(chamber,cx,cy,rx,ry)}catch{}
-}
-if(spot){spot.style.transform=`translateX(-50%) rotate(${(Math.sin(elapsed*0.0065)*32*(1-p*0.55)).toFixed(1)}deg)`}
-const tickStep=Math.floor(Math.pow(p,0.65)*(fast?8:16));
-if(tickStep!==lastTickStep){
-lastTickStep=tickStep;
-if(lastLit>=0&&orbs[lastLit])orbs[lastLit].classList.remove('scan-lit');
-const litIdx=(p>0.82)?pickedIdxs[0]:Math.floor(Math.random()*orbs.length);
-if(orbs[litIdx])orbs[litIdx].classList.add('scan-lit');lastLit=litIdx;
-try{SoundFX.reelTick(tickStep)}catch{}
+if(spot)spot.style.transform=`translateX(-50%) rotate(${(Math.sin(elapsed*0.008)*36*intensity).toFixed(1)}deg)`;
+const tick=Math.floor(p*(fast?7:13));
+if(tick!==lastTick){
+lastTick=tick;
+orbs.forEach(o=>o.classList.remove('scan-lit'));
+const lit=(p>0.78)?pickedIdxs[0]:Math.floor(Math.random()*orbs.length);
+if(orbs[lit])orbs[lit].classList.add('scan-lit');
+try{SoundFX.reelTick(tick)}catch{}
 try{triggerHaptic('light')}catch{}
-if(p>0.72&&lbl)lbl.textContent='Захват шара...';
+if(p>0.55&&lbl)lbl.textContent='Капсула выбрана...';
 }
-if(p<1){activeVortexRaf=requestAnimationFrame(stepVortex);return}
-finishVortex();
+if(p<1){activeVortexRaf=requestAnimationFrame(stepShake);return}
+finishShake();
 };
-activeVortexRaf=requestAnimationFrame(stepVortex);
-activeLotteryTimers.push(setTimeout(finishVortex,vortexDur+220));
+activeVortexRaf=requestAnimationFrame(stepShake);
+activeLotteryTimers.push(setTimeout(finishShake,shakeDur+220));
 }
 async function shareTgCaseMessage(){
-const shareUrl=`https://t.me/share/url?url=${encodeURIComponent('https://t.me/BrainrotAero')}&text=${encodeURIComponent('Привет, нашел кейсы по Steal a Brainrot\nЗаходи тоже!')}`;
+const shareUrl=`https://t.me/share/url?url=${encodeURIComponent('https://t.me/BrainrotAero')}&text=${encodeURIComponent('Привет, нашел автоматы по Steal a Brainrot\nЗаходи тоже!')}`;
 try{const tg=window.Telegram?.WebApp;if(tg?.openTelegramLink)tg.openTelegramLink(shareUrl);else window.open(shareUrl,'_blank')}catch{window.open(shareUrl,'_blank')}
 try{const r=await api('/api/cases/tg-share',{method:'POST'}),d=await r.json();if(r.ok){applyServerState(d,false);SoundFX.click(820,.025,.06);triggerHaptic('light');renderCaseOpenerView()}}catch{}
 }
@@ -2092,12 +2134,12 @@ const op=$('case-opener-view'),c=CASES_DATA.find(x=>x.id===appState.activeCaseId
 const sc=escapeHtml(sanitizeUrl(COIN_IMG));
 if(c.bonusType){
 const isTg=c.bonusType==='tg_channel',la=isTg?appState.tgBonusLastAt:appState.nickBonusLastAt,df=Date.now()-(la||0),cd=!!(la&&df<appState.bonusCooldownMs),rt=cd?formatCooldownRemaining(appState.bonusCooldownMs-df):'',scount=Math.min(3,Number(appState.tgShareCount)||0);
-const shareBlock=isTg&&!cd?`<div style="display:flex;flex-direction:column;gap:7px;max-width:440px;width:100%;margin:0 auto"><div style="padding:10px 12px;border-radius:14px;background:rgba(7,20,38,.92);border:1px solid rgba(59,130,246,.34);font-size:10px;color:#E2E8F0;line-height:1.45;white-space:pre-line;text-align:left">Привет, нашел кейсы по Steal a Brainrot\nЗаходи тоже!\n@BrainrotAero</div><button class="back-cases-btn" style="width:100%;padding:11px;border-color:${scount>=3?'#C4B5FD':'rgba(59,130,246,.5)'};color:${scount>=3?'#C4B5FD':'#fff'}" onclick="shareTgCaseMessage()">${scount>=3?'Готово: переслано (3/3)':`Переслать другу (${scount}/3)`}</button></div>`:'';
+const shareBlock=isTg&&!cd?`<div style="display:flex;flex-direction:column;gap:7px;max-width:440px;width:100%;margin:0 auto"><div style="padding:10px 12px;border-radius:14px;background:rgba(7,20,38,.92);border:1px solid rgba(59,130,246,.34);font-size:10px;color:#E2E8F0;line-height:1.45;white-space:pre-line;text-align:left">Привет, нашел автоматы по Steal a Brainrot\nЗаходи тоже!\n@BrainrotAero</div><button class="back-cases-btn" style="width:100%;padding:11px;border-color:${scount>=3?'#C4B5FD':'rgba(59,130,246,.5)'};color:${scount>=3?'#C4B5FD':'#fff'}" onclick="shareTgCaseMessage()">${scount>=3?'Готово: переслано (3/3)':`Переслать другу (${scount}/3)`}</button></div>`:'';
 const btnDisabled=cd||(isTg&&scount<3);
-op.innerHTML=`<div class="case-scene-header"><button class="back-cases-btn" onclick="closeCaseScene()">‹ Назад к кейсам</button></div><div class="case-hero-stage" style="padding:20px 14px"><img class="case-hero-img" src="${escapeHtml(sanitizeUrl(c.img))}" alt="${escapeHtml(c.name)}" onerror="this.onerror=null;this.src=getMachineFallbackUrl('${escapeHtml(c.id)}')"><div class="case-hero-name">${escapeHtml(c.name)}</div><div style="font-size:11px;font-weight:700;color:#E9D5FF;text-align:center;max-width:340px;line-height:1.4">${escapeHtml(c.requirementText||'')}</div><div class="case-price-pill" style="margin-top:6px"><span class="aero-coin" style="width:15px;height:15px"><img src="${sc}" alt="C"></span><span>2–5 монет раз в 20 часов</span></div></div><div class="case-roulettes-stack"><div class="lottery-chamber" id="bonus-lottery-chamber"><div class="lottery-vortex-glow"></div><div class="lottery-spotlight"></div><div class="lottery-stage-label">Нажми на шар или проверь награду</div><div class="lottery-orb-field">${buildLotteryOrbsHtml([],true)}</div></div></div>${shareBlock}<div id="case-result-banner" style="text-align:center;font-size:11px;font-weight:700;color:#E2E8F0;min-height:22px"></div><button class="case-open-cta" id="case-spin-btn" ${btnDisabled?'disabled':''} onclick="claimBonusCase()">${cd?`Доступно через ${escapeHtml(rt)}`:isTg&&scount<3?`Перешлите ещё ${3-scount} друзьям`:'Проверить и разбить шар'}</button>`;return;
+op.innerHTML=`<div class="case-scene-header"><button class="back-cases-btn" onclick="closeCaseScene()">‹ Назад к автоматам</button></div><div class="case-hero-stage" style="padding:20px 14px"><img class="case-hero-img" src="${escapeHtml(sanitizeUrl(c.img))}" alt="${escapeHtml(c.name)}" onerror="this.onerror=null;this.src=getMachineFallbackUrl('${escapeHtml(c.id)}')"><div class="case-hero-name">${escapeHtml(c.name)}</div><div style="font-size:11px;font-weight:700;color:#E9D5FF;text-align:center;max-width:340px;line-height:1.4">${escapeHtml(c.requirementText||'')}</div><div class="case-price-pill" style="margin-top:6px"><span class="aero-coin" style="width:15px;height:15px"><img src="${sc}" alt="C"></span><span>2–5 монет раз в 20 часов</span></div></div><div class="case-roulettes-stack"><div class="lottery-chamber" id="bonus-lottery-chamber"><div class="lottery-vortex-glow"></div><div class="lottery-spotlight"></div><div class="lottery-stage-label">Нажми на капсулу или проверь награду</div><div class="lottery-orb-field">${buildLotteryOrbsHtml([],true)}</div></div></div>${shareBlock}<div id="case-result-banner" style="text-align:center;font-size:11px;font-weight:700;color:#E2E8F0;min-height:22px"></div><button class="case-open-cta" id="case-spin-btn" ${btnDisabled?'disabled':''} onclick="claimBonusCase()">${cd?`Доступно через ${escapeHtml(rt)}`:isTg&&scount<3?`Перешлите ещё ${3-scount} друзьям`:'Проверить и открыть капсулу'}</button>`;return;
 }
 const pool=getCasePool(c),tc=c.price*appState.caseOpenMult;
-op.innerHTML=`<div class="case-scene-header"><button class="back-cases-btn" onclick="closeCaseScene()">‹ Назад к кейсам</button><div class="case-price-pill"><span class="aero-coin" style="width:15px;height:15px"><img src="${sc}" alt="C"></span><span>${Number(c.price)||0} за 1 шт.</span></div></div><div class="case-hero-stage"><div class="case-bg-parade">${pool.slice(0,6).map(b=>`<img src="${escapeHtml(sanitizeUrl(b.img))}" alt="">`).join('')}</div><img class="case-hero-img" src="${escapeHtml(sanitizeUrl(c.img))}" alt="${escapeHtml(c.name)}" onerror="this.onerror=null;this.src=getMachineFallbackUrl('${escapeHtml(c.id)}')"><div class="case-hero-name">${escapeHtml(c.name)}</div></div><div class="case-roulettes-stack"><div class="lottery-chamber" id="case-lottery-chamber"><div class="lottery-vortex-glow"></div><div class="lottery-spotlight"></div><div class="lottery-stage-label">Нажми на шар или жми «Открыть»</div><div class="lottery-orb-field">${buildLotteryOrbsHtml(pool,false)}</div></div></div><div id="case-result-banner" style="text-align:center;font-size:11px;font-weight:700;color:#E2E8F0;min-height:22px"></div><div class="case-controls-stack"><div class="case-seg-row"><button class="case-seg-btn ${appState.caseSpinSpeed==='normal'?'active':''}" onclick="setCaseSpeed('normal')">Обычное</button><button class="case-seg-btn ${appState.caseSpinSpeed==='fast'?'active':''}" onclick="setCaseSpeed('fast')">Быстрое</button></div><div class="case-seg-row five-cols">${[1,2,3,5,10].map(m=>`<button class="case-seg-btn ${appState.caseOpenMult===m?'active':''}" onclick="setCaseMult(${m})">${m}X</button>`).join('')}</div></div><button class="case-open-cta" id="case-spin-btn" onclick="spinActiveCase()">Открыть за ${Number(tc)||0} монет</button><div class="case-loot-list-title">Содержимое кейса</div><div class="case-loot-grid">${pool.map(b=>`<div class="loot-preview-card"><img src="${escapeHtml(sanitizeUrl(b.img))}" alt="${escapeHtml(b.name)}" loading="lazy"><div class="loot-preview-name">${escapeHtml(b.name)}</div><div class="loot-preview-price"><span class="aero-coin" style="width:11px;height:11px;vertical-align:middle"><img src="${sc}" alt="C"></span>${Number(b.price)||0}</div></div>`).join('')}</div>`;
+op.innerHTML=`<div class="case-scene-header"><button class="back-cases-btn" onclick="closeCaseScene()">‹ Назад к автоматам</button><div class="case-price-pill"><span class="aero-coin" style="width:15px;height:15px"><img src="${sc}" alt="C"></span><span>${Number(c.price)||0} за 1 шт.</span></div></div><div class="case-hero-stage"><div class="case-bg-parade">${pool.slice(0,6).map(b=>`<img src="${escapeHtml(sanitizeUrl(b.img))}" alt="">`).join('')}</div><img class="case-hero-img" src="${escapeHtml(sanitizeUrl(c.img))}" alt="${escapeHtml(c.name)}" onerror="this.onerror=null;this.src=getMachineFallbackUrl('${escapeHtml(c.id)}')"><div class="case-hero-name">${escapeHtml(c.name)}</div></div><div class="case-roulettes-stack"><div class="lottery-chamber" id="case-lottery-chamber"><div class="lottery-vortex-glow"></div><div class="lottery-spotlight"></div><div class="lottery-stage-label">Нажми на капсулу или жми «Крутить»</div><div class="lottery-orb-field">${buildLotteryOrbsHtml(pool,false)}</div></div></div><div id="case-result-banner" style="text-align:center;font-size:11px;font-weight:700;color:#E2E8F0;min-height:22px"></div><div class="case-controls-stack"><div class="case-seg-row"><button class="case-seg-btn ${appState.caseSpinSpeed==='normal'?'active':''}" onclick="setCaseSpeed('normal')">Обычное</button><button class="case-seg-btn ${appState.caseSpinSpeed==='fast'?'active':''}" onclick="setCaseSpeed('fast')">Быстрое</button></div><div class="case-seg-row five-cols">${[1,2,3,5,10].map(m=>`<button class="case-seg-btn ${appState.caseOpenMult===m?'active':''}" onclick="setCaseMult(${m})">${m}X</button>`).join('')}</div></div><button class="case-open-cta" id="case-spin-btn" onclick="spinActiveCase()">Крутить за ${Number(tc)||0} монет</button><div class="case-loot-list-title">Содержимое автомата</div><div class="case-loot-grid">${pool.map(b=>`<div class="loot-preview-card"><img src="${escapeHtml(sanitizeUrl(b.img))}" alt="${escapeHtml(b.name)}" loading="lazy"><div class="loot-preview-name">${escapeHtml(b.name)}</div><div class="loot-preview-price"><span class="aero-coin" style="width:11px;height:11px;vertical-align:middle"><img src="${sc}" alt="C"></span>${Number(b.price)||0}</div></div>`).join('')}</div>`;
 }
 async function claimBonusCase(){
 const c=CASES_DATA.find(x=>x.id===appState.activeCaseId);if(!c?.bonusType||appState.isCaseOpening)return;
@@ -2390,6 +2432,13 @@ tc.innerHTML=`
 <div style="font-size:9.5px;color:#CBD5E1;margin-top:2px">${isOn?`Раздано сейчас: <b style="color:#FDE047">${liveTotal} м.</b> • Онлайн: <b>${Number(ab.onlineCount)||0}</b>`:'Включи, чтобы открыть live-чат и начать учёт монет по режимам'}</div>
 </div>
 <button class="mini-btn" style="flex-shrink:0;padding:9px 14px;font-weight:800;border-color:${isOn?'#FB7185':'#A855F7'};background:${isOn?'rgba(225,29,72,0.34)':'rgba(124,58,237,0.38)'};color:#fff" onclick="adminToggleAbuse(${!isOn})">${isOn?'ВЫКЛ':'ВКЛ'}</button>
+</div>
+<div class="admin-box" style="margin-bottom:10px;border-color:${ab.coinRainActive?'rgba(250,204,21,0.65)':'rgba(196,181,253,0.2)'};display:flex;align-items:center;justify-content:space-between;gap:10px">
+<div>
+<div style="font-size:10.5px;font-weight:800;color:${ab.coinRainActive?'#FDE047':'#E9D5FF'}">🪙 Дождь монет (1–3 м. / 10 сек)</div>
+<div style="font-size:9px;color:#CBD5E1;margin-top:2px">${ab.coinRainActive?'Сейчас активно: всем онлайн капает по 1–3 монетки каждые 10 сек':'Нажми ВКЛ, чтобы запустить раздачу падающих монет'}</div>
+</div>
+<button class="mini-btn" style="flex-shrink:0;padding:8px 13px;font-weight:800;border-color:${ab.coinRainActive?'#FDE047':'rgba(196,181,253,0.35)'};background:${ab.coinRainActive?'rgba(245,158,11,0.32)':'rgba(36,24,60,0.72)'};color:${ab.coinRainActive?'#FEF08A':'#fff'}" onclick="adminToggleCoinRain(${!ab.coinRainActive})">${ab.coinRainActive?'ВЫКЛ':'ВКЛ'}</button>
 </div>
 <div class="admin-box" style="margin-bottom:10px">
 <div style="font-size:10.5px;font-weight:800;color:#C4B5FD;margin-bottom:6px">Ивенты на экране (${ab.activeEvent?`активен: ${ab.activeEvent}`:'нет'})</div>
@@ -2789,16 +2838,14 @@ const ABUSE_EVENTS_META=[
 ['blizzard','❄️ Буран']
 ];
 const ABUSE_MODE_LABELS={
-cases:'Кейсы',
-upgrader:'Апгрейдер (бонус серии)',
-bonuses:'Бонус-кейсы',
-promos:'Промокоды',
 deposits:'Пополнения',
-inventory_sell:'Продажа предметов',
-admin_give:'Выдача админа'
+promos:'Промокоды',
+coin_rain:'Дождь монет',
+chat_drop:'Раздача в чате'
 };
-let abuseState={active:false,startedAt:0,activeEvent:null,depositMult:1,depositBannerId:0,onlineCount:0,chat:[],stats:null,lastReport:null};
+let abuseState={active:false,startedAt:0,activeEvent:null,coinRainActive:false,coinRainTickId:0,myCoinRainGain:0,depositMult:1,depositBannerId:0,onlineCount:0,chat:[],stats:null,lastReport:null};
 let lastSeenBannerId=Number(localStorage.getItem('bh_seen_xdep_banner')||0);
+let lastSeenCoinRainTick=0;
 let abuseChatCollapsed=false,abusePollTimer=null,abuseVfxEvent=null;
 function ensureAbuseChatDom(){
 let box=$('abuse-chat-box');
@@ -2810,6 +2857,7 @@ box.innerHTML=`
 <div class="abuse-chat-head" onclick="toggleAbuseChatCollapse()">
 <span class="abuse-live-badge"><span class="abuse-live-dot"></span>LIVE</span>
 <span class="abuse-online-pill" id="abuse-online-count">Онлайн: 0</span>
+<button type="button" class="abuse-drop-btn" id="abuse-chat-drop-btn" style="display:none" onclick="event.stopPropagation();openChatDropModal()" title="Раздать монеты в чате">Раздать</button>
 <button type="button" class="abuse-chat-toggle" id="abuse-chat-toggle-btn" aria-label="Свернуть чат">–</button>
 </div>
 <div class="abuse-chat-feed" id="abuse-chat-feed"></div>
@@ -2831,12 +2879,15 @@ const box=ensureAbuseChatDom();
 box.style.display=abuseState.active?'flex':'none';
 const oc=$('abuse-online-count');
 if(oc)oc.textContent=`Онлайн: ${Number(abuseState.onlineCount)||0}`;
+const db=$('abuse-chat-drop-btn');
+if(db)db.style.display=(abuseState.active&&appState.isAdmin)?'inline-flex':'none';
 if(!abuseState.active)return;
 const feed=$('abuse-chat-feed');
 if(!feed)return;
 const atBottom=feed.scrollHeight-feed.scrollTop-feed.clientHeight<48;
 const msgs=Array.isArray(abuseState.chat)?abuseState.chat:[];
 const html=msgs.map(m=>{
+if(m.isSystem)return `<div class="abuse-msg is-system">${escapeHtml(m.text||'')}</div>`;
 const nick=m.username?`@${m.username}`:(m.fullName||'Игрок');
 const badge=m.isAdmin?`<span class="abuse-adm-tag">ADMIN</span>`:'';
 return `<div class="abuse-msg${m.isAdmin?' is-admin':''}">${badge}<span class="abuse-msg-nick">${escapeHtml(nick)}:</span> <span class="abuse-msg-txt">${escapeHtml(m.text||'')}</span></div>`;
@@ -2846,6 +2897,37 @@ feed.innerHTML=html;
 feed.dataset.lastHash=String(msgs.length)+'_'+(msgs[msgs.length-1]?.id||'');
 if(atBottom||msgs.length<=5)feed.scrollTop=feed.scrollHeight;
 }
+}
+function openChatDropModal(){
+const m=$('hub-modal'),ti=$('modal-title'),body=$('modal-body');
+if(!m||!ti||!body)return;
+ti.textContent='Раздать монеты в чате';
+body.innerHTML=`<div class="dep-req-card">
+<div style="font-size:10.5px;color:#E2E8F0;line-height:1.45;margin-bottom:10px">Сервер случайно выберет игроков из тех, кто писал в live-чате, и разделит сумму между ними.</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<label style="display:flex;flex-direction:column;gap:4px;font-size:10px;color:#C4B5FD;font-weight:700">Сумма монет<input type="number" id="chat-drop-amount" value="50" min="1" max="1000000" class="dep-input" style="margin:0"></label>
+<label style="display:flex;flex-direction:column;gap:4px;font-size:10px;color:#C4B5FD;font-weight:700">Скольким людям<input type="number" id="chat-drop-count" value="3" min="1" max="100" class="dep-input" style="margin:0"></label>
+</div>
+<div id="chat-drop-status" style="font-size:10px;color:#FDE047;margin-top:8px;min-height:16px"></div>
+<button class="upgrade-cta" style="width:100%;margin-top:8px" onclick="submitChatDrop()">Раздать случайно</button>
+</div>`;
+m.classList.add('open');
+}
+async function submitChatDrop(){
+const totalAmount=Number($('chat-drop-amount')?.value||0);
+const winnersCount=Number($('chat-drop-count')?.value||1);
+const st=$('chat-drop-status');
+try{
+const r=await api('/api/admin/abuse/chat-drop',{method:'POST',body:JSON.stringify({totalAmount,winnersCount})});
+const d=await r.json();
+if(!r.ok){if(st){st.style.color='#FDA4AF';st.textContent=d.error||'Ошибка раздачи'}return}
+if(Array.isArray(d.chat))abuseState.chat=d.chat;
+if(d.stats)abuseState.stats=d.stats;
+renderAbuseChat();
+SoundFX.win();triggerHaptic('success');
+if(st){st.style.color='#86EFAC';st.textContent=`Раздано ${d.distributed} м. (${(d.winners||[]).length} чел.)!`}
+setTimeout(()=>closeModal(),900);
+}catch{if(st){st.style.color='#FDA4AF';st.textContent='Ошибка соединения с сервером'}}
 }
 async function sendAbuseChat(){
 const inp=$('abuse-chat-input');
@@ -2862,6 +2944,20 @@ const feed=$('abuse-chat-feed');
 if(feed)feed.scrollTop=feed.scrollHeight;
 }
 }catch{}
+}
+function spawnCoinRainBurst(gain){
+const layer=document.createElement('div');
+layer.className='coin-rain-burst';
+const count=Math.min(18,8+gain*3);
+let html='';
+for(let i=0;i<count;i++){
+const l=(Math.random()*94+3).toFixed(1),dl=(Math.random()*0.9).toFixed(2),dur=(1.5+Math.random()*0.9).toFixed(2),sz=(18+Math.random()*12).toFixed(0);
+html+=`<span class="falling-gold-coin" style="left:${l}%;width:${sz}px;height:${sz}px;animation-delay:${dl}s;animation-duration:${dur}s">BH</span>`;
+}
+layer.innerHTML=html;
+document.body.appendChild(layer);
+setTimeout(()=>layer.remove(),3200);
+setStatusToast(`Дождь монет: +${gain} м. зачислено!`,'win');
 }
 function applyAbuseEventVfx(ev){
 if(abuseVfxEvent===ev)return;
@@ -2943,12 +3039,34 @@ document.body.appendChild(ov);
 try{SoundFX.win()}catch{}
 try{triggerHaptic('success')}catch{}
 }
+async function adminToggleCoinRain(active){
+try{
+const r=await api('/api/admin/abuse/coin-rain',{method:'POST',body:JSON.stringify({active:Boolean(active)})});
+if(r.ok){
+const d=await r.json();
+abuseState.coinRainActive=!!d.coinRainActive;
+SoundFX.click(active?900:520,.03,.06);
+renderAdminModal();
+}
+}catch{}
+}
 async function pollAbuseState(){
 try{
 const r=await api('/api/abuse/state');
 if(!r.ok)return;
 const d=await r.json();
 abuseState=d;
+if(typeof d.myBalance==='number'&&d.myBalance!==appState.balance){
+appState.balance=d.myBalance;
+renderBalance(true);
+}
+const crTick=Number(d.coinRainTickId)||0;
+if(crTick>lastSeenCoinRainTick&&Number(d.myCoinRainGain)>0){
+lastSeenCoinRainTick=crTick;
+spawnCoinRainBurst(Number(d.myCoinRainGain));
+}else if(crTick>lastSeenCoinRainTick){
+lastSeenCoinRainTick=crTick;
+}
 renderAbuseChat();
 applyAbuseEventVfx(d.activeEvent||null);
 const bid=Number(d.depositBannerId)||0;
