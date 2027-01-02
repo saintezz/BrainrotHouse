@@ -21,8 +21,8 @@
             .map(s => Number(s.trim()))
             .filter(Boolean)
     ].filter(Boolean));
-    const BONUS_CHANNEL = '@BrainrotAero';
-    const BONUS_COOLDOWN_MS = 20 * 60 * 60 * 1000;
+    const BONUS_CHANNEL = '@BrainHouse1';
+    const BONUS_COOLDOWN_MS = 24 * 60 * 60 * 1000;
     const MIN_DEPOSIT_FOR_WITHDRAW = 41;
     const RTP_FACTOR = 0.94;
     const MAX_UPGRADE_CHANCE = 75;
@@ -326,6 +326,8 @@
                 photoUrl: tgUser.photo_url || '',
                 balance: 0,
                 totalDeposited: 0,
+                wagerRequired: 0,
+                wagered: 0,
                 inventory: [],
                 bestDrop: null,
                 tgBonusLastAt: 0,
@@ -383,7 +385,10 @@
             user: { id: u.id, username: u.username || '', fullName, photoUrl: u.photoUrl || '' },
             balance: Math.round(Number(u.balance) || 0),
             totalDeposited: Math.round(Number(u.totalDeposited) || 0),
-            canWithdrawByDeposit: Number(u.totalDeposited || 0) >= MIN_DEPOSIT_FOR_WITHDRAW,
+            wagerRequired: Math.round(Number(u.wagerRequired) || 0),
+            wagered: Math.round(Number(u.wagered) || 0),
+            wagerRemaining: Math.max(0, Math.round((Number(u.wagerRequired) || 0) - (Number(u.wagered) || 0))),
+            canWithdrawByDeposit: Number(u.totalDeposited || 0) >= MIN_DEPOSIT_FOR_WITHDRAW && (Number(u.wagered) || 0) >= (Number(u.wagerRequired) || 0),
             inventory: u.inventory || [],
             bestDrop: u.bestDrop || null,
             tgBonusLastAt: Number(u.tgBonusLastAt) || 0,
@@ -602,6 +607,7 @@
             const totalCost = caseObj.price * count;
             if (u.balance < totalCost) return res.status(400).json({ error: `Недостаточно монет (нужно ${totalCost} м.)` });
             u.balance -= totalCost;
+            if ((Number(u.wagerRequired) || 0) > (Number(u.wagered) || 0)) u.wagered = (Number(u.wagered) || 0) + Math.max(0, Math.round(Number(totalCost) || 0));
             const wonItems = [];
             for (let i = 0; i < count; i++) {
                 const drop = rollCaseDrop(caseObj);
@@ -634,28 +640,25 @@
             const type = String(req.body.type || '');
             const now = Date.now();
             if (type === 'tg_channel') {
-                if (now - (u.tgBonusLastAt || 0) < BONUS_COOLDOWN_MS) return res.status(400).json({ error: 'Кейс доступен раз в 20 часов' });
-                const shareCount = Number(u.tgShareCount) || 0;
-                if (shareCount < 3) return res.status(400).json({ error: `Перешлите сообщение 3 друзьям (${shareCount}/3)` });
+                if (now - (u.tgBonusLastAt || 0) < BONUS_COOLDOWN_MS) return res.status(400).json({ error: 'Автомат доступен раз в 24 часа' });
                 if (!(await checkChannelSubscription(u.id))) return res.status(400).json({ error: `Подпишитесь на канал ${BONUS_CHANNEL} для получения` });
-                const reward = 2 + crypto.randomInt(0, 4);
+                const reward = 2 + crypto.randomInt(0, 6);
                 u.balance += reward;
                 recordAbuseCoins('bonuses', reward);
                 u.tgBonusLastAt = now;
-                u.tgShareCount = 0;
-                addLog(`@${u.username || u.id} забрал ТГК кейс (+${reward} м.)`);
+                addLog(`@${u.username || u.id} открыл бесплатный автомат ТГК (+${reward} м.)`);
                 scheduleSave();
                 return res.json({ ...buildPublicState(u), reward });
             }
             if (type === 'tg_nickname') {
-                if (now - (u.nickBonusLastAt || 0) < BONUS_COOLDOWN_MS) return res.status(400).json({ error: 'Кейс доступен раз в 20 часов' });
-                const displayStr = `${req.tgUser.first_name || ''} ${req.tgUser.last_name || ''}`.toLowerCase();
-                if (!displayStr.includes('@brainrotaero')) return res.status(400).json({ error: 'Добавьте @BrainrotAero в имя профиля Telegram' });
-                const reward = 2 + crypto.randomInt(0, 4);
+                if (now - (u.nickBonusLastAt || 0) < BONUS_COOLDOWN_MS) return res.status(400).json({ error: 'Автомат доступен раз в 24 часа' });
+                const displayStr = `${req.tgUser.first_name || ''} ${req.tgUser.last_name || ''} ${req.tgUser.username || ''}`.toLowerCase();
+                if (!displayStr.includes('@brainhouse1')) return res.status(400).json({ error: 'Добавьте @BrainHouse1 в имя или ник профиля Telegram' });
+                const reward = 2 + crypto.randomInt(0, 6);
                 u.balance += reward;
                 recordAbuseCoins('bonuses', reward);
                 u.nickBonusLastAt = now;
-                addLog(`@${u.username || u.id} забрал Юзернейм кейс (+${reward} м.)`);
+                addLog(`@${u.username || u.id} открыл бесплатный автомат за ник (+${reward} м.)`);
                 scheduleSave();
                 return res.json({ ...buildPublicState(u), reward });
             }
@@ -688,6 +691,7 @@
                 totalSrcPrice += b.price;
             }
             if (tgt.price <= totalSrcPrice) return res.status(400).json({ error: 'Цель должна быть дороже суммы ставки' });
+            if ((Number(u.wagerRequired) || 0) > (Number(u.wagered) || 0)) u.wagered = (Number(u.wagered) || 0) + Math.max(0, Math.round(Number(totalSrcPrice) || 0));
             const chance = Math.max(1, Math.min(MAX_UPGRADE_CHANCE, Number(((totalSrcPrice / tgt.price) * RTP_FACTOR * 100).toFixed(2))));
             const goldChance = Number(Math.max(1.2, Math.min(8, chance * 0.14)).toFixed(2));
             const riggedGold = isAdminUser(u) && Boolean(u.rigGoldZone);
@@ -905,6 +909,8 @@
         return withUserLock(String(u.id), () => {
             if (store.withdrawalsEnabled === false) return res.status(400).json({ error: 'Выводы временно закрыты' });
             if (Number(u.totalDeposited || 0) < MIN_DEPOSIT_FOR_WITHDRAW) return res.status(400).json({ error: `Требуется пополнение от ${MIN_DEPOSIT_FOR_WITHDRAW} монет` });
+            const wagerRem = Math.max(0, Math.round((Number(u.wagerRequired) || 0) - (Number(u.wagered) || 0)));
+            if (wagerRem > 0) return res.status(400).json({ error: `Для вывода нужно отыграть ещё ${wagerRem} монет` });
             const robloxNick = String(req.body.robloxNick || '').trim().slice(0, 40);
             if (robloxNick.length < 3) return res.status(400).json({ error: 'Ник в Roblox должен быть от 3 символов' });
             const activeUids = new Set();
@@ -1104,6 +1110,8 @@
         if (user) {
             user.balance += creditedCoins;
             user.totalDeposited = (Number(user.totalDeposited) || 0) + creditedCoins;
+            const wagerMult = liveMult >= 10 ? 3 : 1.5;
+            user.wagerRequired = (Number(user.wagerRequired) || 0) + Math.round(baseCoins * wagerMult);
         }
         recordAbuseCoins('deposits', creditedCoins);
         addLog(`Подтверждено пополнение #${dep.id} (+${creditedCoins} м.${liveMult > 1 ? `, x${liveMult}` : ''})`);
@@ -1193,6 +1201,33 @@
         }
     }, 10000);
 
+    const LIVE_STALE_MS = 8000;
+    let abuseLiveStream = { active: false, frame: '', updatedAt: 0, adminName: '', seq: 0 };
+    function isLiveStreamOn() {
+        return abuseLiveStream.active && (Date.now() - abuseLiveStream.updatedAt) < LIVE_STALE_MS && !!abuseLiveStream.frame;
+    }
+
+    app.get('/api/abuse/stream/frame', authMiddleware, (req, res) => {
+        if (!isLiveStreamOn()) return res.json({ active: false, frame: '', seq: abuseLiveStream.seq, adminName: '' });
+        res.json({ active: true, frame: abuseLiveStream.frame, seq: abuseLiveStream.seq, adminName: abuseLiveStream.adminName || '' });
+    });
+
+    app.post('/api/admin/abuse/stream/frame', authMiddleware, adminMiddleware, (req, res) => {
+        const active = Boolean(req.body.active);
+        if (!active) {
+            abuseLiveStream = { active: false, frame: '', updatedAt: 0, adminName: '', seq: abuseLiveStream.seq + 1 };
+            return res.json({ ok: true, active: false });
+        }
+        const frame = String(req.body.frame || '');
+        if (!frame.startsWith('data:image/jpeg;base64,') || frame.length > 180000) {
+            return res.status(400).json({ error: 'Некорректный кадр' });
+        }
+        const u = req.dbUser;
+        const adminName = [u.firstName, u.lastName].filter(Boolean).join(' ').trim() || u.username || 'Админ';
+        abuseLiveStream = { active: true, frame, updatedAt: Date.now(), adminName, seq: abuseLiveStream.seq + 1 };
+        res.json({ ok: true, active: true, seq: abuseLiveStream.seq });
+    });
+
     app.get('/api/abuse/state', authMiddleware, (req, res) => {
         const ab = ensureAbuseStore();
         const isAdmin = isAdminUser(req.dbUser);
@@ -1209,6 +1244,9 @@
             myBalance: Math.round(Number(req.dbUser.balance) || 0),
             depositMult: Number(ab.depositMult) || 1,
             depositBannerId: Number(ab.depositBannerId) || 0,
+            liveActive: isLiveStreamOn(),
+            liveSeq: abuseLiveStream.seq,
+            liveAdminName: abuseLiveStream.adminName || '',
             onlineCount: getOnlineCount(),
             chat: abuseChat.slice(-40),
             stats: isAdmin ? ab.stats : null,
@@ -1255,6 +1293,7 @@
         } else if (!enable && ab.active) {
             ab.active = false;
             ab.endedAt = now;
+            abuseLiveStream = { active: false, frame: '', updatedAt: 0, adminName: '', seq: abuseLiveStream.seq + 1 };
             ab.activeEvent = null;
             ab.eventStartedAt = 0;
             ab.coinRainActive = false;
@@ -1409,6 +1448,192 @@
                 }
             });
         }
+    });
+
+    const MINES_ALLOWED = new Set([2, 3, 5, 10, 24]);
+    const activeMinesGames = new Map();
+
+    function calcMinesMult(minesCount, safePicks) {
+        const m = Number(minesCount) || 2;
+        const k = Number(safePicks) || 0;
+        if (k <= 0) return 1;
+        if (m === 2 && k === 1) return 0.87;
+        if (m === 2 && k === 2) return 0.97;
+        if (m === 2 && k === 3) return 1.03;
+        let fair = 1;
+        for (let i = 0; i < k; i++) {
+            fair *= (25 - i) / Math.max(1, 25 - m - i);
+        }
+        const rtp = m >= 24 ? 0.90 : m >= 10 ? 0.90 : m >= 5 ? 0.85 : m === 3 ? 0.85 : 0.82;
+        return Math.max(0.87, Math.round(fair * rtp * 100) / 100);
+    }
+
+    function publicMinesState(g) {
+        if (!g) return null;
+        const safePicks = g.revealed.length;
+        const currentMult = safePicks > 0 ? calcMinesMult(g.minesCount, safePicks) : 0;
+        const nextMult = (safePicks + 1 <= 25 - g.minesCount) ? calcMinesMult(g.minesCount, safePicks + 1) : currentMult;
+        return {
+            active: g.status === 'active',
+            status: g.status,
+            minesCount: g.minesCount,
+            betType: g.betType,
+            stakeValue: g.stakeValue,
+            stakeBrainrot: g.stakeBrainrot || null,
+            revealed: g.revealed,
+            currentMult,
+            nextMult,
+            potentialWin: safePicks > 0 ? Math.max(1, Math.floor(g.stakeValue * currentMult)) : 0,
+            minePositions: g.status !== 'active' ? Array.from(g.mines) : [],
+            hitIndex: g.hitIndex ?? null,
+            payout: g.payout || null
+        };
+    }
+
+    function findNearestBrainrot(targetVal) {
+        const sorted = [...BRAINROTS].sort((a, b) => a.price - b.price);
+        let best = null;
+        for (const b of sorted) {
+            if (b.price <= targetVal) best = b;
+        }
+        return best;
+    }
+
+    app.get('/api/mines/state', authMiddleware, (req, res) => {
+        const g = activeMinesGames.get(String(req.dbUser.id)) || null;
+        res.json({ game: publicMinesState(g) });
+    });
+
+    app.post('/api/mines/start', authMiddleware, (req, res) => {
+        const u = req.dbUser;
+        return withUserLock(String(u.id), () => {
+            const existing = activeMinesGames.get(String(u.id));
+            if (existing && existing.status === 'active') return res.status(400).json({ error: 'Сначала завершите текущую игру' });
+            const minesCount = Number(req.body.minesCount);
+            if (!MINES_ALLOWED.has(minesCount)) return res.status(400).json({ error: 'Выберите 2, 3, 5, 10 или 24 мины' });
+            const betType = req.body.betType === 'brainrot' ? 'brainrot' : 'coins';
+            let stakeValue = 0;
+            let stakeBrainrot = null;
+            if (betType === 'coins') {
+                const amt = Math.floor(Number(req.body.coinAmount) || 0);
+                if (amt < 5) return res.status(400).json({ error: 'Минимальная ставка — 5 монет' });
+                if (u.balance < amt) return res.status(400).json({ error: `Недостаточно монет (нужно ${amt})` });
+                u.balance -= amt;
+                stakeValue = amt;
+            } else {
+                const uid = String(req.body.brainrotUid || '').trim();
+                if (!uid) return res.status(400).json({ error: 'Выберите браинрота для ставки' });
+                const activeWithdrawUids = new Set();
+                store.withdrawals.forEach(w => {
+                    if (w.status === 'queued' || w.status === 'waiting_trade') (w.items || []).forEach(it => activeWithdrawUids.add(it.uid));
+                });
+                if (activeWithdrawUids.has(uid)) return res.status(400).json({ error: 'Этот браинрот сейчас в очереди на вывод' });
+                const idx = u.inventory.findIndex(i => i.uid === uid);
+                if (idx === -1) return res.status(400).json({ error: 'Браинрот не найден в инвентаре' });
+                const entry = u.inventory[idx];
+                const b = BRAINROT_MAP.get(entry.brainrotId);
+                if (!b) return res.status(400).json({ error: 'Неизвестный браинрот' });
+                u.inventory.splice(idx, 1);
+                stakeValue = b.price;
+                stakeBrainrot = { id: b.id, name: b.name, price: b.price };
+            }
+            const mineSet = new Set();
+            while (mineSet.size < minesCount) mineSet.add(crypto.randomInt(0, 25));
+            const game = {
+                status: 'active',
+                minesCount,
+                betType,
+                stakeValue,
+                stakeBrainrot,
+                mines: mineSet,
+                revealed: [],
+                hitIndex: null,
+                payout: null,
+                startedAt: Date.now()
+            };
+            if ((Number(u.wagerRequired) || 0) > (Number(u.wagered) || 0)) u.wagered = (Number(u.wagered) || 0) + Math.max(0, Math.round(Number(stakeValue) || 0));
+            activeMinesGames.set(String(u.id), game);
+            addLog(`@${u.username || u.id} начал Мины (${minesCount} мин, ставка ${stakeValue} м.)`);
+            scheduleSave();
+            res.json({ ...buildPublicState(u), game: publicMinesState(game) });
+        });
+    });
+
+    app.post('/api/mines/pick', authMiddleware, (req, res) => {
+        const u = req.dbUser;
+        return withUserLock(String(u.id), () => {
+            const game = activeMinesGames.get(String(u.id));
+            if (!game || game.status !== 'active') return res.status(400).json({ error: 'Нет активной игры' });
+            const index = Number(req.body.index);
+            if (!Number.isInteger(index) || index < 0 || index > 24) return res.status(400).json({ error: 'Некорректная клетка' });
+            if (game.revealed.includes(index)) return res.json({ ...buildPublicState(u), game: publicMinesState(game), result: 'repeat' });
+            if (game.mines.has(index)) {
+                game.status = 'lost';
+                game.hitIndex = index;
+                addLog(`@${u.username || u.id} подорвался на мине (${game.minesCount} мин, -${game.stakeValue} м.)`);
+                return res.json({ ...buildPublicState(u), game: publicMinesState(game), result: 'mine' });
+            }
+            game.revealed.push(index);
+            const maxSafe = 25 - game.minesCount;
+            let autoCashout = false;
+            if (game.revealed.length >= maxSafe) {
+                autoCashout = true;
+                const mult = calcMinesMult(game.minesCount, game.revealed.length);
+                const winVal = Math.max(1, Math.floor(game.stakeValue * mult));
+                if (game.betType === 'brainrot') {
+                    const best = findNearestBrainrot(winVal);
+                    if (best && u.inventory.length < 100) {
+                        const change = Math.max(0, winVal - best.price);
+                        const uid = crypto.randomBytes(6).toString('hex');
+                        u.inventory.push({ uid, brainrotId: best.id, obtainedAt: Date.now() });
+                        u.balance += change;
+                        game.payout = { type: 'brainrot', brainrot: { uid, id: best.id, name: best.name, price: best.price }, change, totalValue: winVal, mult };
+                        if (!u.bestDrop || best.price > u.bestDrop.price) u.bestDrop = { id: best.id, name: best.name, price: best.price };
+                    } else {
+                        u.balance += winVal;
+                        game.payout = { type: 'coins', coins: winVal, totalValue: winVal, mult };
+                    }
+                } else {
+                    u.balance += winVal;
+                    game.payout = { type: 'coins', coins: winVal, totalValue: winVal, mult };
+                }
+                game.status = 'won';
+                scheduleSave();
+            }
+            res.json({ ...buildPublicState(u), game: publicMinesState(game), result: autoCashout ? 'won' : 'safe' });
+        });
+    });
+
+    app.post('/api/mines/cashout', authMiddleware, (req, res) => {
+        const u = req.dbUser;
+        return withUserLock(String(u.id), () => {
+            const game = activeMinesGames.get(String(u.id));
+            if (!game || game.status !== 'active') return res.status(400).json({ error: 'Нет активной игры' });
+            if (game.revealed.length < 1) return res.status(400).json({ error: 'Откройте хотя бы 1 клетку' });
+            const mult = calcMinesMult(game.minesCount, game.revealed.length);
+            const winVal = Math.max(1, Math.floor(game.stakeValue * mult));
+            if (game.betType === 'brainrot') {
+                const best = findNearestBrainrot(winVal);
+                if (best && u.inventory.length < 100) {
+                    const change = Math.max(0, winVal - best.price);
+                    const uid = crypto.randomBytes(6).toString('hex');
+                    u.inventory.push({ uid, brainrotId: best.id, obtainedAt: Date.now() });
+                    u.balance += change;
+                    game.payout = { type: 'brainrot', brainrot: { uid, id: best.id, name: best.name, price: best.price }, change, totalValue: winVal, mult };
+                    if (!u.bestDrop || best.price > u.bestDrop.price) u.bestDrop = { id: best.id, name: best.name, price: best.price };
+                } else {
+                    u.balance += winVal;
+                    game.payout = { type: 'coins', coins: winVal, totalValue: winVal, mult };
+                }
+            } else {
+                u.balance += winVal;
+                game.payout = { type: 'coins', coins: winVal, totalValue: winVal, mult };
+            }
+            game.status = 'won';
+            addLog(`@${u.username || u.id} забрал Мины x${mult} (+${winVal} м.)`);
+            scheduleSave();
+            res.json({ ...buildPublicState(u), game: publicMinesState(game), result: 'won' });
+        });
     });
 
     app.use((req, res, next) => {
